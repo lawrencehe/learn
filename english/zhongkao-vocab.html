@@ -461,7 +461,10 @@ const SYNC = { state: API ? 'loading' : 'local' };
 function applyOp(st, op) {                             // 与服务器同样的规则，先在本机生效
   if (op.op === 'miss') st.wrong[op.id] = 2;
   else if (op.op === 'hit') { if (st.wrong[op.id] && --st.wrong[op.id] <= 0) delete st.wrong[op.id]; }
-  else if (op.op === 'log') { const a = st.log[op.batch] || op.base || []; if (a[a.length - 1] !== op.day) a.push(op.day); st.log[op.batch] = a; }
+  else if (op.op === 'log') {
+    const a = st.log[op.batch] || op.base || []; if (a[a.length - 1] !== op.day) a.push(op.day); st.log[op.batch] = a;
+    for (const [id, o] of Object.entries(st.open || {})) { o.batches = o.batches.filter(b => b !== op.batch); if (!o.batches.length) delete st.open[id]; }
+  }
   else if (op.op === 'merge') {
     for (const [b, a] of Object.entries(op.log || {})) if (!st.log[b] || a.length > st.log[b].length) st.log[b] = a;
     for (const [id, n] of Object.entries(op.wrong || {})) st.wrong[id] = Math.max(st.wrong[id] || 0, n);
@@ -658,7 +661,8 @@ function startQuiz(items, mark = [], kind = 'review', title = '') {
   drawQuiz(); quiz.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 const reviewTitle = () => BATCHES.filter(b => R.sel.has(b.date)).map(b => { const st = status(b); return `第 ${b.idx} 批${st.due || st.paper ? `第 ${st.round} 次` : '（加练）'}`; }).join(' + ');
-$('start').onclick = () => startQuiz(sessionItems(), BATCHES.filter(b => R.sel.has(b.date) && status(b).due), 'review', reviewTitle());
+const dueSel = () => BATCHES.filter(b => { const st = status(b); return R.sel.has(b.date) && (st.due || st.paper); });
+$('start').onclick = () => startQuiz(sessionItems(), dueSel(), 'review', reviewTitle());
 $('wrongStart').onclick = () => { const wb = WB.get(); startQuiz(ALL_ITEMS.filter(it => wb[it.id]), [], 'wrong', '易错本'); };
 // 一条答错记录（报告里显示）
 const wrongInfo = it => ({ id: it.id, label: it.qz ? `练习题：${htmlText(it.qz.q)}` : `#${it.w.no} ${it.w.w} · ${it.tag}`,
@@ -797,7 +801,7 @@ function printSheet(sh) {
   setTimeout(() => window.print(), 50);
 }
 window.addEventListener('afterprint', () => document.body.classList.remove('printing'));
-$('print').onclick = () => makeSheet('review', `复习卷：${reviewTitle()}`, sessionItems(), BATCHES.filter(b => R.sel.has(b.date) && status(b).due));
+$('print').onclick = () => makeSheet('review', `复习卷：${reviewTitle()}`, sessionItems(), dueSel());
 $('printWrong').onclick = () => { const wb = WB.get(); makeSheet('wrong', '易错本专练卷', ALL_ITEMS.filter(it => wb[it.id])); };
 
 

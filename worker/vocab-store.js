@@ -42,10 +42,17 @@ export class VocabStore extends DurableObject {
       };
       const miss = id => { s.wrong[id] = 2; };
       const hit = id => { if (s.wrong[id]) { if (--s.wrong[id] <= 0) delete s.wrong[id]; } };
+      const release = batch => {                       // 这批的这一轮已经完成：从还没批改的旧复习卷里拿掉
+        for (const [id, o] of Object.entries(s.open)) {
+          o.batches = o.batches.filter(b => b !== batch);
+          if (!o.batches.length) delete s.open[id];
+        }
+      };
       const log = (batch, day, base) => {
         const arr = s.log[batch] || base || [];
         if (arr[arr.length - 1] !== day) arr.push(day);
         s.log[batch] = arr;
+        release(batch);
       };
       for (const op of body.ops) {
         if (op.op === 'miss') miss(op.id);
@@ -56,13 +63,25 @@ export class VocabStore extends DurableObject {
           for (const [id, n] of Object.entries(op.wrong || {})) s.wrong[id] = Math.max(s.wrong[id] || 0, n);
         } else if (op.op === 'event') await addEvent(op.event);
         else if (op.op === 'sheet') {
-          const sh = op.sheet, seqKey = 'seq:' + sh.day, seq = ((await st.get(seqKey)) || 0) + 1;
-          await st.put(seqKey, seq);
-          sh.id = `${sh.day.slice(5, 7)}${sh.day.slice(8, 10)}-${seq}`;
-          sh.created = Date.now();
-          await st.put('sheet:' + sh.id, sh);
-          if (sh.kind === 'review') s.open[sh.id] = { day: sh.day, batches: sh.mark.map(m => m.batch) };
-          out.id = sh.id;
+          const sh = op.sheet, seqKey = 'seq:' + sh.day, seq = (await st.get(seqKey)) || 0;
+          const pre = `${sh.day.slice(5, 7)}${sh.day.slice(8, 10)}-`, sig = JSON.stringify([sh.kind, sh.items.map(it => it.id)]);
+          // 同一天重复打印同一张卷（比如打印对话框取消后重打）：沿用原来的卷号
+          for (let i = seq; i >= 1 && !out.id; i--) {
+            const old = await st.get('sheet:' + pre + i);
+            if (old && !old.graded && JSON.stringify([old.kind, old.items.map(it => it.id)]) === sig) out.id = old.id;
+          }
+          if (!out.id) {
+            await st.put(seqKey, seq + 1);
+            sh.id = pre + (seq + 1);
+            sh.created = Date.now();
+            await st.put('sheet:' + sh.id, sh);
+            out.id = sh.id;
+          }
+          const fresh = await st.get('sheet:' + out.id);
+          if (fresh.kind === 'review' && fresh.mark.length) {
+            fresh.mark.forEach(m => release(m.batch));     // 新卷接管这些批次，旧的未批改卷不再占着
+            s.open[fresh.id] = { day: fresh.day, batches: fresh.mark.map(m => m.batch) };
+          }
         } else if (op.op === 'cancel') {
           delete s.open[op.id];                          // 打印了但不做的复习卷：撤销后批次重新显示到期
         } else if (op.op === 'grade') {
@@ -75,7 +94,9 @@ export class VocabStore extends DurableObject {
             if (wrongNos.has(i + 1)) { miss(it.id); wrong.push({ no: i + 1, id: it.id, label: it.label, q: it.q, ans: it.ans, typed: typed[i + 1] || '' }); }
             else hit(it.id);
           });
-          if (sh.kind === 'review') sh.mark.forEach(m => log(m.batch, day, m.base));
+          // 只记这张卷还占着的批次（被后来的复习接管过的批次不重复记轮次）
+          const still = s.open[sh.id]?.batches || [];
+          if (sh.kind === 'review') sh.mark.filter(m => still.includes(m.batch)).forEach(m => log(m.batch, day, m.base));
           delete s.open[sh.id];
           sh.graded = { day, wrong: [...wrongNos], typed, at: Date.now() };
           await st.put('sheet:' + sh.id, sh);
