@@ -525,8 +525,8 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 /* ---------- 易错本：答错进来，答对两次移出 ---------- */
 const WB = {
   get: () => STORE.wrong,
-  miss: id => send({ op: 'miss', id }),
-  hit: id => { if (STORE.wrong[id]) send({ op: 'hit', id }); },
+  miss: (id, typed = '', retry = false) => send({ op: 'miss', id, day: todayStr(), typed, retry }),
+  hit: id => { if (STORE.wrong[id]) send({ op: 'hit', id, day: todayStr() }); },
 };
 
 /* ---------- 复习记录：每批每轮实际完成的日期，下一轮从实际完成那天往后排 ---------- */
@@ -725,7 +725,7 @@ function judge(ok) {
   const given = it.qz?.opts ? htmlText(it.qz.opts[QZ.pick] ?? '') : it.recall ? '没想起来' : (QZ.typed || '（空）');
   if (!it.retry) { QZ.first++; if (ok) QZ.right++; else QZ.wrong.push({ ...it, given }); }
   if (ok) WB.hit(it.id);
-  else { WB.miss(it.id); if (!it.retry) QZ.queue.push({ ...it, retry: true }); }
+  else { WB.miss(it.id, given, !!it.retry); if (!it.retry) QZ.queue.push({ ...it, retry: true }); }
   drawQuiz(); drawReview();
   if (SET.auto && it.say) play(it.say, it.w.date);
 }
@@ -856,7 +856,7 @@ syncLoad();
   const titleOf = q => { const b = BATCHES.find(x => x.date === q.id.split(':')[1]); return `第 ${b.idx} 批练习`; };
   window.lqOnAnswer = (q, ok, given) => {
     if (!q.id) return;
-    send(ok ? { op: 'hit', id: q.id } : { op: 'miss', id: q.id },
+    send(ok ? { op: 'hit', id: q.id, day: todayStr() } : { op: 'miss', id: q.id, day: todayStr(), typed: given },
       { op: 'event', event: { kind: 'practice', src: 'screen', day: todayStr(), title: titleOf(q), id: q.id, label: htmlText(q.q), ans: htmlText(qzAns(q)), ok, typed: given } });
     drawReview();
   };

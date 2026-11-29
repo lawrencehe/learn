@@ -1,5 +1,6 @@
 // 中考词汇（english/zhongkao-vocab.html）的学习记录，存在一个 Durable Object 里，所有设备共用一份：
-//   state      { log: {批次日期: [各轮完成日期]}, wrong: {题目id: 还要答对几次}, open: {卷号: 待批改的纸质复习卷} }
+//   state      { log: {批次日期: [各轮完成日期]}, wrong: {题目id: 还要答对几次}, open: {卷号: 待批改的纸质复习卷},
+//                hist: {题目id: {n 错过几次, first, last, typed: [写错的答案], cleared 移出易错本的日期}}（永久保留，家长记录页用） }
 //   ev:<日期>  当天的做题记录（屏幕复习、易错本、练习、纸质卷批改）
 //   sheet:<卷号> 打印的纸质卷（题目、答案快照），批改时按题号对答案
 // API（都在 /api/vocab/ 下，需要登录或管理口令）：
@@ -7,12 +8,14 @@
 //   GET  events?days=14           → {日期: [记录…]}
 //   GET  sheet/<卷号>              → 纸质卷
 //   POST ops {ops: [...]}          → 依次执行，返回 {state, id?}
-//     {op:'miss'|'hit', id}  {op:'log', batch, day, base}  {op:'merge', log, wrong}
+//     {op:'miss', id, day?, typed?, retry?}  {op:'hit', id, day?}  {op:'histset', hist}  {op:'log', batch, day, base}  {op:'merge', log, wrong}
 //     {op:'event', event}    {op:'sheet', sheet} → 返回卷号    {op:'grade', id, wrong:[题号], typed:{题号:写的答案}, day?, force?}  {op:'cancel', id}
 import { DurableObject } from 'cloudflare:workers';
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { 'Content-Type': 'application/json; charset=utf-8' } });
-const EMPTY = () => ({ log: {}, wrong: {}, open: {} });
+const EMPTY = () => ({ log: {}, wrong: {}, open: {}, hist: {} });
+// 北京时间的日期（客户端没传日期时用）
+const today = () => new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10);
 
 export class VocabStore extends DurableObject {
   async fetch(req) {
@@ -40,8 +43,18 @@ export class VocabStore extends DurableObject {
         arr.push({ ...ev, at: Date.now() });
         await st.put(k, arr.slice(-300));
       };
-      const miss = id => { s.wrong[id] = 2; };
-      const hit = id => { if (s.wrong[id]) { if (--s.wrong[id] <= 0) delete s.wrong[id]; } };
+      const miss = (id, day = today(), typed = '', count = true) => {
+        s.wrong[id] = 2;
+        const h = s.hist[id] ||= { n: 0, first: day, typed: [] };
+        if (count) h.n++;                                // 同一次复习里重做又错，不重复计数
+        if (!h.first || day < h.first) h.first = day;
+        if (!h.last || day > h.last) h.last = day;
+        delete h.cleared;
+        if (typed && !h.typed.includes(typed)) h.typed = [...h.typed, typed].slice(-5);
+      };
+      const hit = (id, day = today()) => {
+        if (s.wrong[id] && --s.wrong[id] <= 0) { delete s.wrong[id]; if (s.hist[id]) s.hist[id].cleared = day; }
+      };
       const release = batch => {                       // 这批的这一轮已经完成：从还没批改的旧复习卷里拿掉
         for (const [id, o] of Object.entries(s.open)) {
           o.batches = o.batches.filter(b => b !== batch);
@@ -55,8 +68,9 @@ export class VocabStore extends DurableObject {
         release(batch);
       };
       for (const op of body.ops) {
-        if (op.op === 'miss') miss(op.id);
-        else if (op.op === 'hit') hit(op.id);
+        if (op.op === 'miss') miss(op.id, op.day, op.typed, !op.retry);
+        else if (op.op === 'hit') hit(op.id, op.day);
+        else if (op.op === 'histset') { for (const [id, h] of Object.entries(op.hist || {})) if (!s.hist[id]) s.hist[id] = h; }
         else if (op.op === 'log') log(op.batch, op.day, op.base);
         else if (op.op === 'merge') {
           for (const [b, arr] of Object.entries(op.log || {})) if (!s.log[b] || arr.length > s.log[b].length) s.log[b] = arr;
@@ -91,8 +105,8 @@ export class VocabStore extends DurableObject {
           const wrongNos = new Set((op.wrong || []).map(Number)), typed = op.typed || {}, day = op.day || sh.day;
           const wrong = [];
           sh.items.forEach((it, i) => {
-            if (wrongNos.has(i + 1)) { miss(it.id); wrong.push({ no: i + 1, id: it.id, label: it.label, q: it.q, ans: it.ans, typed: typed[i + 1] || '' }); }
-            else hit(it.id);
+            if (wrongNos.has(i + 1)) { miss(it.id, day, typed[i + 1] || ''); wrong.push({ no: i + 1, id: it.id, label: it.label, q: it.q, ans: it.ans, typed: typed[i + 1] || '' }); }
+            else hit(it.id, day);
           });
           // 只记这张卷还占着的批次（被后来的复习接管过的批次不重复记轮次）
           const still = s.open[sh.id]?.batches || [];

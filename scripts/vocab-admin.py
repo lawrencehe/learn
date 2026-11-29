@@ -8,6 +8,7 @@
   python3 scripts/vocab-admin.py grade <卷号> --wrong 3,7,12 [--typed "3=caculator|7=..."] [--day YYYY-MM-DD] [--force]
       批改纸质卷：列出的题号进易错本，其余算答对；复习卷同时记一轮复习（日期默认用打印那天）。
       全对就写 --wrong ""。
+  python3 scripts/vocab-admin.py backfill-hist [易错本卷号…] 用以前的做题记录补全“所有错过的题”（只补还没有的条目）
   python3 scripts/vocab-admin.py cancel <卷号>          打印了但不做的复习卷：撤销，批次重新显示到期
 """
 import json, sys, urllib.request, urllib.error
@@ -83,6 +84,34 @@ def main():
         r = call("/ops", {"ops": [op]})
         g = r["graded"]
         print(f"已批改 {g['id']}：对 {g['total'] - len(g['wrong'])}/{g['total']}，进易错本 {len(g['wrong'])} 题；易错本现有 {len(r['state']['wrong'])} 题")
+    elif a[0] == "backfill-hist":
+        ev, st = call("/events?days=90"), call("/state")
+        hist = {}
+        def add(id, day, typed=""):
+            h = hist.setdefault(id, {"n": 0, "first": day, "last": day, "typed": []})
+            h["n"] += 1
+            if day and (not h["first"] or day < h["first"]): h["first"] = day
+            if day and day > (h["last"] or ""): h["last"] = day
+            if typed and typed not in h["typed"]: h["typed"].append(typed)
+        for day in sorted(ev):
+            for e in ev[day]:
+                if e.get("kind") == "practice" and e.get("src") == "screen":
+                    if not e.get("ok"): add(e["id"], day, e.get("typed", ""))
+                else:
+                    for w in e.get("wrong", []):
+                        if w.get("id"): add(w["id"], day, w.get("typed", ""))
+        # 开始同步记录之前就在易错本里的题（批改过的纸质卷 / 现在的易错本）：错过至少一次，日期不详
+        # 参数里给出的易错本卷号（打印时的易错本快照）+ 现在易错本里却没有任何记录的题
+        earlier = {id for id in st["wrong"] if id not in hist}
+        for sid in sys.argv[2:]:
+            earlier |= {it["id"] for it in call("/sheet/" + sid)["items"]}
+        for id in earlier:
+            if id in hist: hist[id]["n"] += 1; hist[id]["first"] = ""
+            else: hist[id] = {"n": 1, "first": "", "last": "", "typed": []}
+        for id, h in hist.items():
+            if id not in st["wrong"]: h["cleared"] = "?"
+        r = call("/ops", {"ops": [{"op": "histset", "hist": hist}]})
+        print(f"补全 {len(hist)} 条；现在共 {len(r['state'].get('hist', {}))} 条错题历史")
     elif a[0] == "cancel":
         call("/ops", {"ops": [{"op": "cancel", "id": a[1]}]})
         print(f"已撤销 {a[1]}")
