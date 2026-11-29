@@ -1,0 +1,184 @@
+{
+  "date": "2026-11-29",
+  "pages": "p60-62",
+  "phonemes": {
+    "live broadcast": {"us": "laɪv ˈbrɔdkæst", "gb": "laɪv ˈbrɔːdkɑːst"}
+  },
+  "quiz": [
+    {"type": "选择", "q": "Neither Tom nor his parents ______ at home now.", "opts": ["is", "are", "am"], "ans": 1, "why": "neither … nor … 连接两个主语时，谓语和<b>靠近它的那个</b>主语一致（就近原则）。离 are 最近的是 his parents（复数），所以用 are（#383 dance 的例句：neither my father nor my mother likes it）。"},
+    {"type": "选择", "q": "He dare not ______ to her.", "opts": ["speak", "to speak", "speaking"], "ans": 0, "why": "dare 作情态动词时，后面接不带 to 的动词原形：dare not speak（#387 dare）。"},
+    {"type": "填空", "q": "She didn't dare ______ ______ (go) out alone at night.（填两个词）", "ans": ["to go"], "placeholder": "两个词", "why": "这里有助动词 didn't，dare 是实义动词，后面接 to do：didn't dare to go（#387 dare 的第二个例句）。"},
+    {"type": "选择", "q": "The boy fell into the river. His life was ______.", "opts": ["in danger", "dangerous", "dangerously"], "ans": 0, "why": "“处于危险中”用 in danger（#385 danger 的常用词组）。dangerous 是“危险的、会带来危险的”，说生命本身危险不合逻辑。"},
+    {"type": "填空", "q": "It's ______ (danger) to play with fire.", "ans": ["dangerous"], "placeholder": "用 danger 的适当形式", "why": "be 后面用形容词：danger（n.）→ dangerous（adj. 危险的）。It's + 形容词 + to do sth. 做某事是……的。"},
+    {"type": "填空", "q": "Tom drives too ______ (danger). He often gets into trouble.", "ans": ["dangerously"], "placeholder": "用 danger 的适当形式", "why": "修饰动词 drives 要用副词：dangerous → dangerously 危险地（#385 danger 的词形拓展）。"},
+    {"type": "判断", "q": "I do my homework everyday. 这句里的 everyday 用得对。", "opts": ["对", "错"], "ans": 1, "why": "常见错误。everyday 是一个词时是形容词“日常的”（everyday life）；“每天”要分开写成 every day，或者用副词 daily（#381 daily）。"},
+    {"type": "填空", "q": "How will you deal ______ the problem?", "ans": ["with"], "placeholder": "填一个介词", "why": "deal with 处理、对付（#393 deal 的常用词组）。deal 的过去式和过去分词是 dealt。"},
+    {"type": "选择", "q": "He spent a great deal of ______ on the new computer.", "opts": ["money", "books", "friends"], "ans": 0, "why": "a great deal of（= a great amount of）后面只接不可数名词，money 不可数。a lot of / lots of / plenty of 后面可数、不可数都可以（#393 deal 的课堂笔记）。"},
+    {"type": "填空", "q": "The ______ (die) of his pet dog made him very sad.", "ans": ["death"], "placeholder": "用 die 的适当形式", "why": "The ___ of … 要用名词：die（v. 死）→ death（n. 死亡）。dead 是形容词“死的”，dying 是“垂死的”（#392 dead 的词形拓展）。"},
+    {"type": "选择", "q": "The fish is still ______. Put it back into the water!", "opts": ["dead", "alive", "death"], "ans": 1, "why": "鱼还“活着”才要放回水里：alive。dead 是反义词“死的”，death 是名词（#392 dead 的反义词 alive; live; living）。"},
+    {"type": "选择", "q": "—What's the ______ today?　—It's December 1st.", "opts": ["day", "date", "data"], "ans": 1, "why": "问“几月几号”用 What's the date today?（#389 date 的课堂笔记）。问“星期几”才用 What day is it today?"}
+  ],
+  "words": [
+    {
+      "no": 380, "w": "dad", "ipa": "/dæd/", "star": false, "unit": "",
+      "senses": [{"pos": "n.", "zh": "〈口〉爸爸"}],
+      "ex": [{"en": "How do you feel, [Dad]?", "zh": "爸爸，你感觉怎么样？"}]
+    },
+    {
+      "no": 381, "w": "daily", "ipa": "/ˈdeɪli/", "star": false, "unit": "G6下U5",
+      "senses": [{"pos": "adj.", "zh": "每日的；日常的"}, {"pos": "adv.", "zh": "每天"}, {"pos": "n.", "zh": "日报"}],
+      "ex": [
+        {"en": "He does [daily] exercises to help control his weight.", "zh": "他为控制体重，每天坚持锻炼。"},
+        {"en": "The Visitor Centre is open [daily] from 8:30 a.m. to 4:30 p.m.", "zh": "游客中心每天上午 8:30 至下午 4:30 开放。"}
+      ],
+      "ph": [{"en": "China [Daily]", "zh": "《中国日报》"}],
+      "syn": ["everyday"],
+      "ntip": ["daily 来自 day：y 变 i，加 -ly", "daily exercises ≈ daily workouts（每天的锻炼）", "“每天”作副词时 = every day（两个词）；连写的 everyday 是形容词“日常的”"]
+    },
+    {
+      "no": 382, "w": "damage", "ipa": "/ˈdæmɪdʒ/", "star": true, "unit": "G7下U6",
+      "senses": [{"pos": "n.", "zh": "（有形的）损坏，破坏，损失"}, {"pos": "v.", "zh": "破坏，损害"}],
+      "ex": [
+        {"en": "The forest fires kill many plants and animals in an ecosystem so they cause [damage] to a forest.", "zh": "森林火灾烧死生态系统中的许多动物和植物，所以会给森林带来毁灭性破坏。"},
+        {"en": "He [damaged] a car with a baseball bat.", "zh": "他用棒球棍损坏了一辆汽车。"}
+      ],
+      "nph": [{"en": "cause [damage] to sth.", "zh": "对……造成损害（cause 是动词，damage 是名词）"}]
+    },
+    {
+      "no": 383, "w": "dance", "ipa": "/dɑːns/", "star": 3, "unit": "",
+      "senses": [{"pos": "n. & v.", "zh": "跳舞"}],
+      "ex": [
+        {"en": "I enjoy the popular [dance] “hip-hop”, but neither my father nor my mother likes it.", "zh": "我喜欢流行的“嘻哈”舞蹈，但我父亲和母亲都不喜欢。"},
+        {"en": "It was unusual for such old people to [dance] Swan Lake.", "zh": "对于这个年纪的老年人来说，跳《天鹅湖》是不寻常的。"}
+      ],
+      "der": [{"w": "dancer", "pos": "n.", "zh": "跳舞者，舞蹈演员"}],
+      "nph": [{"en": "[neither] … nor …", "zh": "既不……也不……；两者都不"}],
+      "ntip": ["neither … nor … 连接两个主语时，谓语和靠近它的主语一致（就近原则）：neither my father nor my mother likes it"]
+    },
+    {
+      "no": 384, "w": "dancer", "ipa": "/ˈdɑːnsə(r)/", "star": false, "unit": "",
+      "senses": [{"pos": "n.", "zh": "跳舞者，舞蹈演员"}],
+      "ex": [{"en": "She is the best [dancer] in Shanghai.", "zh": "她是上海最好的舞蹈演员。"}]
+    },
+    {
+      "no": 385, "w": "danger", "ipa": "/ˈdeɪndʒə(r)/", "star": true, "unit": "G7下U5",
+      "senses": [{"pos": "n.", "zh": "危险；风险"}],
+      "ex": [{"en": "Sadly, some drivers are still unaware of the [danger] of using phones while driving.", "zh": "令人遗憾的是，一些司机仍然没有意识到开车时使用手机的危险性。"}],
+      "der": [
+        {"w": "dangerous", "pos": "adj.", "zh": "危险的"},
+        {"w": "dangerously", "pos": "adv.", "zh": "危险地"}
+      ],
+      "ph": [{"en": "in [danger]", "zh": "处于危险中"}],
+      "syn": ["risk"],
+      "ant": ["safety"],
+      "nph": [
+        {"en": "[risk]", "zh": "n. 风险"},
+        {"en": "safety [belt]", "zh": "安全带"}
+      ],
+      "ntip": ["in danger 在句中相当于形容词：be in danger 处于危险中"]
+    },
+    {
+      "no": 386, "w": "dangerous", "ipa": "/ˈdeɪndʒərəs/", "star": false, "unit": "G7下U5",
+      "senses": [{"pos": "adj.", "zh": "危险的"}],
+      "ex": [{"en": "The peace-keeping armies from different countries work together in [dangerous] areas.", "zh": "来自不同国家的维和部队在危险地区协同工作。"}],
+      "ant": ["safe"],
+      "nph": [{"en": "[army]", "zh": "n. 军队；部队（复数 armies）"}]
+    },
+    {
+      "no": 387, "w": "dare", "ipa": "/deə(r)/", "star": false, "unit": "",
+      "senses": [{"pos": "aux. v. & v.", "zh": "（作情态动词时，后接不带 to 的不定式；主要用于疑问、否定或条件句）敢，敢于"}],
+      "ex": [
+        {"en": "He [dare] not speak to her.", "zh": "他不敢和她说话。"},
+        {"en": "He didn't [dare] to speak to her.", "zh": "他不敢和她说话。"}
+      ],
+      "ntip": ["情态动词：dare not do（不加 to）；实义动词：don't / didn't dare to do"]
+    },
+    {
+      "no": 388, "w": "dark", "ipa": "/dɑːk/", "star": true, "unit": "G6上U2",
+      "senses": [{"pos": "n.", "zh": "黑暗；暗处；深色"}, {"pos": "adj.", "zh": "黑暗的；暗淡的；深色的"}],
+      "ex": [
+        {"en": "Cats have a remarkable ability to see in the [dark].", "zh": "猫拥有在黑暗中视物的非凡能力。"},
+        {"en": "That was a [dark], moonless night.", "zh": "那是一个黑暗的、无月光的夜晚。"}
+      ],
+      "der": [{"w": "darkness", "pos": "n.", "zh": "黑暗"}],
+      "ant": ["bright; light"],
+      "ntip": ["in the dark 里 dark 是名词；a dark night 里 dark 是形容词"]
+    },
+    {
+      "no": 389, "w": "date", "ipa": "/deɪt/", "star": true, "unit": "G6上U4",
+      "senses": [{"pos": "n.", "zh": "日期；约会"}],
+      "ex": [{"en": "March 6th is the [date] of his death.", "zh": "他去世的日期是 3 月 6 日。"}],
+      "nph": [{"en": "What's the [date] today?", "zh": "今天几月几号？"}]
+    },
+    {
+      "no": 390, "w": "daughter", "ipa": "/ˈdɔːtə(r)/", "star": true, "unit": "G6上U2",
+      "senses": [{"pos": "n.", "zh": "女儿"}],
+      "ex": [{"en": "Kathy was delighted to find that her [daughter] had cleaned the room by herself.", "zh": "凯茜很高兴地发现，她的女儿已经自己打扫了房间。"}],
+      "ntip": ["had cleaned 是过去完成时，表示“过去的过去”：发现之前，女儿已经打扫好了"]
+    },
+    {
+      "no": 391, "w": "day", "ipa": "/deɪ/", "star": true, "unit": "",
+      "senses": [{"pos": "n.", "zh": "（一）天，（一）日；白天"}],
+      "ex": [
+        {"en": "Let's enjoy the [days] with our classmates. We will finish junior high school in two months.", "zh": "让我们好好享受和同班同学在一起的日子。我们将在两个月内完成初中学业。"},
+        {"en": "The [days] are getting longer in summer.", "zh": "夏天，白昼变长了。"}
+      ],
+      "ant": ["night"],
+      "nph": [{"en": "day and [night]", "zh": "日日夜夜；一直不停地"}],
+      "ntip": ["will … in two months：in + 一段时间，和将来时连用，表示“……之后”"]
+    },
+    {
+      "no": 392, "w": "dead", "ipa": "/ded/", "star": true, "unit": "G8下U6",
+      "senses": [{"pos": "adj.", "zh": "死的；无生命的；枯萎的"}],
+      "ex": [{"en": "Qingming Festival is an important Chinese festival to remember people's [dead] relatives.", "zh": "清明节是中国的一个重要节日，是缅怀已故亲人的节日。"}],
+      "der": [
+        {"w": "death", "pos": "n.", "zh": "死；死亡"},
+        {"w": "die", "pos": "v.", "zh": "死"},
+        {"w": "dying", "pos": "adj.", "zh": "垂死的"}
+      ],
+      "ant": ["alive; live; living"],
+      "nph": [
+        {"en": "[life]", "zh": "n. 生命"},
+        {"en": "live [broadcast]", "zh": "现场直播（这里 live 是形容词，读 /laɪv/）"}
+      ],
+      "ntip": ["live 读 /lɪv/ 是动词“活着；居住”；读 /laɪv/ 是形容词“活的；现场直播的”"]
+    },
+    {
+      "no": 393, "w": "deal", "ipa": "/diːl/", "star": false, "unit": "G7上U2 G8下U3",
+      "forms": "dealt /delt/，dealt",
+      "senses": [{"pos": "v.", "zh": "对付；分配，分给；给予；经营；处理"}, {"pos": "n.", "zh": "交易；协议"}],
+      "ex": [
+        {"en": "How will you [deal] with these things?", "zh": "你将如何处理这些事情？"},
+        {"en": "We lost a lot of money on that [deal].", "zh": "我们在那笔交易中亏损了许多钱。"},
+        {"en": "The two armies stopped fighting and agreed to a peace [deal].", "zh": "这两支军队停止了交战，达成了和平协议。"}
+      ],
+      "ph": [
+        {"en": "deal [with]", "zh": "处理"},
+        {"en": "a great [deal] of", "zh": "很多；大量"}
+      ],
+      "nph": [
+        {"en": "lose / [lost] / lost", "zh": "失去；输（过去式和过去分词都是 lost）"},
+        {"en": "a great [amount] of", "zh": "大量（= a great deal of）"},
+        {"en": "[plenty] of", "zh": "大量；充足（= a lot of = lots of）"}
+      ],
+      "ntip": ["a great deal of / a great amount of 后面接不可数名词；a lot of / lots of / plenty of 后面可数、不可数都能接"]
+    },
+    {
+      "no": 394, "w": "dear", "ipa": "/dɪə(r)/", "star": false, "unit": "",
+      "senses": [{"pos": "adj.", "zh": "亲爱的；贵的"}],
+      "ex": [{"en": "He lost everything that was [dear] to him.", "zh": "他失去了他所珍惜的一切。"}],
+      "syn": ["expensive"],
+      "ant": ["cheap"],
+      "nph": [
+        {"en": "[luxurious]", "zh": "adj. 奢侈的"},
+        {"en": "[luxury]", "zh": "n. 奢侈品"}
+      ],
+      "ntip": ["dear 除了“亲爱的”，还有“贵的”（= expensive）"]
+    },
+    {
+      "no": 395, "w": "death", "ipa": "/deθ/", "star": true, "unit": "G8下U5",
+      "senses": [{"pos": "n.", "zh": "死；死亡"}],
+      "ex": [{"en": "Diego Maradona's [death] made the football fans from all over the world very sad.", "zh": "迭戈·马拉多纳的去世使得全世界的足球迷都很伤心。"}]
+    }
+  ]
+}
