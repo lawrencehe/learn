@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>act 一家：action / active / actively</title>
+<meta name="description" content="act、actor、actress、action、activity、active、actively 一家人：用「词根长树枝」看后缀怎样改变词性，“的”用 active、“地”用 actively，拆解 take an active part in。">
+<style>
+:root{
+  --bg:var(--up-bg); --surface:var(--up-surface); --surface2:var(--up-surface-2); --ink:var(--up-ink); --muted:var(--up-muted); --line:var(--up-line);
+  --accent:var(--up-accent); --soft:var(--up-accent-soft); --ok:var(--up-ok); --bad:var(--up-bad);
+  /* 词性颜色：名词蓝、动词橙、形容词紫、副词青 */
+  --n:#1c7ed6; --v:#e8590c; --adj:#9c36b5; --adv:#0c8599; --prep:#c2255c;
+  --n-soft:#e7f1fc; --v-soft:#fdeee4; --adj-soft:#f6e8fa; --adv-soft:#e3f6f8; --prep-soft:#fce4ee;
+  --hl:#fff1b8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --n:#74c0fc; --v:#ffa94d; --adj:#da77f2; --adv:#66d9e8; --prep:#f783ac;
+    --n-soft:#16283d; --v-soft:#3a2414; --adj-soft:#33193b; --adv-soft:#123438; --prep-soft:#3b1626; --hl:#3d3514; }
+}
+:root[data-theme="dark"]{ --n:#74c0fc; --v:#ffa94d; --adj:#da77f2; --adv:#66d9e8; --prep:#f783ac;
+  --n-soft:#16283d; --v-soft:#3a2414; --adj-soft:#33193b; --adv-soft:#123438; --prep-soft:#3b1626; --hl:#3d3514; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--up-font);padding:24px 16px 96px}
+main{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.25;margin:0 0 8px}
+h2{font-size:1.4rem;margin:0 0 8px}
+h3{font-size:1.05rem;margin:0 0 6px}
+p{margin:0}
+.lead,.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--up-radius);box-shadow:var(--up-shadow);padding:16px}
+.analogy{border-left:4px solid var(--accent)}
+.sum{border:2px solid var(--accent);background:var(--soft)}
+.btn{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.right{border-color:var(--ok);color:var(--ok);font-weight:700;opacity:1}
+.btn.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:1}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.stepno{font-family:var(--up-mono);color:var(--muted);font-size:.9rem;min-width:56px;text-align:center}
+.caption{min-height:3.4em;margin-top:10px}
+.stage{background:var(--surface2);border-radius:10px;padding:14px;margin-top:4px;position:relative;overflow:hidden}
+.en{font-family:var(--up-font)}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+.pos{display:inline-block;font:600 12px/1.7 var(--up-mono);padding:0 8px;border-radius:999px;color:var(--up-surface);vertical-align:2px}
+.pos.n{background:var(--n)} .pos.v{background:var(--v)} .pos.adj{background:var(--adj)} .pos.adv{background:var(--adv)} .pos.prep{background:var(--prep)}
+.c-n{color:var(--n)} .c-v{color:var(--v)} .c-adj{color:var(--adj)} .c-adv{color:var(--adv)} .c-prep{color:var(--prep)}
+.tw{overflow-x:auto}
+table.rule{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
+table.rule th,table.rule td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+table.rule th{color:var(--muted);font-weight:600;font-size:.85rem}
+.mis{display:grid;gap:10px}
+.mis div{border-left:3px solid var(--bad);padding:4px 0 4px 12px}
+.mis s{color:var(--bad)} .mis b.okw{color:var(--ok)}
+/* 自己试试 */
+.prow{padding:10px 0;border-top:1px dashed var(--line)}
+.prow:first-child{border-top:0}
+.prow .s{font-size:1.05rem}
+.gap{display:inline-block;min-width:3em;text-align:center;border-bottom:2px solid var(--accent);font-weight:700}
+.gap.ok{color:var(--ok);border-color:var(--ok)} .gap.bad{color:var(--bad);border-color:var(--bad)}
+.popts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pfb{font-size:.92rem;color:var(--muted);margin-top:6px}
+.phead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.pscore{font-family:var(--up-mono);color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+.tree{width:100%;height:auto;display:block}
+.tree .ln{stroke:var(--line);stroke-width:2.5;fill:none;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1s ease}
+.tree .ln.on{stroke-dashoffset:0}
+.tree .nd{opacity:0;transition:opacity .9s,transform .9s;transform:translateY(8px)}
+.tree .nd.on{opacity:1;transform:none}
+.tree .nd.cur rect{stroke-width:3.5}
+.tree rect{rx:10px;stroke-width:2}
+.tree .n rect{fill:var(--n-soft);stroke:var(--n)} .tree .v rect{fill:var(--v-soft);stroke:var(--v)}
+.tree .adj rect{fill:var(--adj-soft);stroke:var(--adj)} .tree .adv rect{fill:var(--adv-soft);stroke:var(--adv)}
+.tree text{font:700 15px var(--up-font);fill:var(--ink);text-anchor:middle}
+.tree text.p{font:500 11px var(--up-mono);fill:var(--muted)}
+.tree text.g{font:600 12px var(--up-font);fill:var(--muted)}
+.acard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:10px;min-height:110px}
+.acard .zh{color:var(--muted);font-size:.92rem}
+.phr{display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;margin-top:6px}
+.phr div{border-radius:8px;padding:6px 10px;text-align:center;border:1.5px solid var(--line)}
+.phr div b{display:block;font-size:1.15rem}
+.phr div span{font-size:.78rem;color:var(--muted)}
+.phr .v{border-color:var(--v);background:var(--v-soft)} .phr .adj{border-color:var(--adj);background:var(--adj-soft)}
+.phr .n{border-color:var(--n);background:var(--n-soft)} .phr .prep{border-color:var(--prep);background:var(--prep-soft);outline:3px dashed var(--prep);outline-offset:3px}
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:560px){.dd{grid-template-columns:1fr}}
+.dd>div{border-radius:10px;padding:10px 12px}
+
+:root{--lq-surface:var(--surface);--lq-ink:var(--ink);--lq-muted:var(--muted);--lq-line:var(--line);--lq-accent:var(--accent);--lq-ok:var(--ok);--lq-bad:var(--bad)}
+/* ---------- 练习题（learn 通用组件，颜色由上方 --lq-* 映射） ---------- */
+.lq{display:grid;gap:12px;margin-bottom:56px}
+.lq-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.lq-head h2{margin:0;font-size:var(--lq-h2,22px);letter-spacing:normal;color:var(--lq-ink);text-transform:none}
+.lq-sub{margin:0;color:var(--lq-muted);font-size:14px}
+.lq-score{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--lq-muted);font-variant-numeric:tabular-nums}
+.lq-list{display:grid;gap:10px}
+.lq-item{background:var(--lq-surface);border:1.5px solid var(--lq-line);border-radius:10px;padding:12px 16px;display:grid;gap:10px;min-width:0;color:var(--lq-ink);text-align:left}
+.lq-item.lq-is-ok{border-color:var(--lq-ok)}
+.lq-item.lq-is-bad{border-color:var(--lq-bad)}
+.lq-q{font-size:15px;font-weight:600;line-height:1.6}
+.lq-tag{display:inline-block;font-size:11px;font-weight:500;line-height:1.6;color:var(--lq-muted);border:1px solid var(--lq-line);border-radius:999px;padding:0 8px;margin-right:8px;vertical-align:1px}
+.lq-opts,.lq-fill{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lq .lq-opt,.lq .lq-redo{font:inherit;font-size:14px;line-height:1.4;padding:6px 14px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);cursor:pointer;text-align:left;opacity:1}
+.lq .lq-opt:hover:not(:disabled),.lq .lq-redo:hover{border-color:var(--lq-accent)}
+.lq .lq-opt:disabled{cursor:default;opacity:1}
+.lq .lq-opt.lq-right{border-color:var(--lq-ok);color:var(--lq-ok);font-weight:700}
+.lq .lq-opt.lq-wrong{border-color:var(--lq-bad);color:var(--lq-bad);text-decoration:line-through}
+.lq-fill input{font:inherit;font-size:14px;padding:6px 10px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);width:min(100%,200px)}
+.lq-fill input.lq-right{border-color:var(--lq-ok)}
+.lq-fill input.lq-wrong{border-color:var(--lq-bad)}
+.lq-why{font-size:14px;line-height:1.65;color:var(--lq-muted)}
+.lq-why:empty{display:none}
+.lq-why .lq-ok{color:var(--lq-ok)}
+.lq-why .lq-bad{color:var(--lq-bad)}
+</style>
+</head>
+<body>
+<!-- up-shell:begin（由 scripts/shell.mjs 自动生成，勿手改） -->
+<nav id="up-nav" aria-label="网站导航">
+<a class="up-home" href="/" title="Up 学习站首页"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="up-nav-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c6ef5"/><stop offset="1" stop-color="#7048e8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#up-nav-g)"/><path d="M12 52V42a2 2 0 0 1 2-2h10V32a2 2 0 0 1 2-2h10v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v30z" fill="#fff"/><circle cx="43" cy="13" r="5.5" fill="#ffa94d"/></svg><span>Up 学习站</span></a>
+<span class="up-sep" aria-hidden="true">›</span><a class="up-cat" href="/english">英语</a>
+<span class="up-sep" aria-hidden="true">›</span><span class="up-title">act 一家：action / active / actively</span>
+<button id="up-reset" type="button" title="把整页恢复到刚打开时的样子">↺ 重置</button>
+</nav>
+<style>
+:root{--up-bg:#f5f6f8;--up-surface:#ffffff;--up-surface-2:#eef0f4;--up-ink:#1d2127;--up-muted:#626b78;--up-line:#dfe2e8;--up-ok:#2b8a3e;--up-bad:#d6336c;--up-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);--up-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;--up-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--up-radius:12px;--up-accent:#2f9e44;--up-accent-soft:#ebfbee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#69db7c;--up-accent-soft:#1b3222;color-scheme:dark}}
+:root[data-theme="dark"]{--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#69db7c;--up-accent-soft:#1b3222;color-scheme:dark}
+html{padding-top:52px;scroll-padding-top:64px}
+#up-nav{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;
+padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-top:3px solid var(--up-accent);
+border-bottom:1px solid var(--up-line);background:color-mix(in srgb,var(--up-surface) 88%,transparent);
+-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 14px/1.2 var(--up-font);color:var(--up-ink);text-align:left}
+#up-nav a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+#up-nav a:hover{color:var(--up-accent)}
+#up-nav svg{width:24px;height:24px;flex:none;display:block}
+#up-nav .up-home span{font-weight:700}
+#up-nav .up-cat{color:var(--up-accent);font-weight:600}
+#up-nav .up-sep{color:var(--up-muted);flex:none}
+#up-nav .up-title{color:var(--up-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#up-reset{margin:0 0 0 auto;flex:none;font:600 14px/1 var(--up-font);padding:8px 14px;border-radius:999px;cursor:pointer;
+border:1.5px solid var(--up-accent);background:transparent;color:var(--up-accent);transition:background .2s,color .2s}
+#up-reset:hover,#up-reset:focus-visible{background:var(--up-accent);color:var(--up-surface)}
+#up-reset:focus-visible,#up-nav a:focus-visible{outline:2px solid var(--up-accent);outline-offset:2px}
+@media (max-width:560px){#up-nav .up-home span{display:none}}
+@media print{#up-nav{display:none}html{padding-top:0}}
+</style>
+<script>
+document.getElementById('up-reset').addEventListener('click', function () {
+  if (typeof window.resetPage === 'function') window.resetPage();
+  else console.warn('本页没有定义 window.resetPage()，重置按钮无效');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+});
+</script>
+<!-- up-shell:end -->
+<main>
+
+<section>
+  <h1>act 一家：action / active / actively</h1>
+  <p class="lead">act、action、active、actively、activity 都从 act 来。记住一个规律：<b>词尾决定词性</b>，词性决定它在句子里放在哪儿。</p>
+</section>
+
+<section class="card analogy">
+  <b>生活比喻：act 是一棵树的根，意思是“做、行动”。</b><br>
+  给它接上不同的“尾巴”，就长出不同的树枝：接 -or / -ress 变成<b>人</b>，接 -ion / -ity / -ing 变成<b>事</b>，接 -ive 变成“……<b>的</b>”，再接 -ly 变成“……<b>地</b>”。
+</section>
+
+<section>
+  <h2>看这棵树一枝一枝长出来</h2>
+  <div class="card" id="demo">
+    <div class="stage">
+      <svg class="tree" viewBox="0 0 640 300" id="tree" role="img" aria-label="act 词族树"></svg>
+      <div class="acard" id="acard"></div>
+    </div>
+    <p class="caption"></p>
+    <div class="ctrl">
+      <button type="button" class="btn" data-act="prev">◀ 上一步</button>
+      <span class="stepno"></span>
+      <button type="button" class="btn" data-act="next">下一步 ▶</button>
+      <button type="button" class="btn primary" data-act="play">▶ 播放</button>
+      <button type="button" class="btn" data-act="reset">↺ 重置本模块</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>“的”用 active，“地”用 actively</h2>
+  <div class="dd">
+    <div style="background:var(--adj-soft)"><span class="pos adj">adj.</span> <b>active 积极的</b><br>修饰名词，或放在 be / keep 后面：<br>an <mark>active</mark> boy　keep <mark>active</mark>　be <mark>active</mark> in class</div>
+    <div style="background:var(--adv-soft)"><span class="pos adv">adv.</span> <b>actively 积极地</b><br>修饰动词，说“怎么做”：<br>She <mark>actively</mark> answers questions.<br>They work <mark>actively</mark>.</div>
+  </div>
+</section>
+
+<section>
+  <h2>拆开 take an active part in</h2>
+  <div class="card">
+    <div class="phr">
+      <div class="v"><b>take</b><span>动词</span></div>
+      <div><b>an</b><span>冠词</span></div>
+      <div class="adj"><b>active</b><span>形容词：修饰 part</span></div>
+      <div class="n"><b>part</b><span>名词：部分</span></div>
+      <div class="prep"><b>in</b><span>介词 ← 常考的空</span></div>
+      <div><b>sth.</b><span>参加的事</span></div>
+    </div>
+    <p style="margin-top:12px">take part in 是“参加”。在中间插进 an active，就变成“<b>积极</b>参加”。<br>
+    “积极”这个意思已经由 <b class="c-adj">active</b> 表达了，所以 take an active part ___ 的空只能填介词 <b class="c-prep">in</b>，不能再填 actively。</p>
+    <p class="muted small" style="margin-top:8px">同家族的固定搭配：take action 采取行动　act out 表演出来　keep active and healthy 保持活跃健康　live an active life 过积极的生活</p>
+  </div>
+</section>
+
+<section>
+  <h2>自己试试：选对家族成员</h2>
+  <div class="card" id="pick">
+    <div class="phead"><b>看空格的位置：修饰名词？修饰动词？还是需要一个名词？</b><span class="pscore"></span></div>
+    <div class="plist"></div>
+    <div class="ctrl"><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>
+  </div>
+</section>
+
+<section>
+  <h2>常见错误</h2>
+  <div class="card mis">
+    <div><s>take an active part actively</s> → <b class="okw">take an active part in</b><br>空格要的是介词 in。“积极”已经由 active 表达了。</div>
+    <div><s>take an actively part in</s> → <b class="okw">take an active part in</b><br>修饰名词 part 要用形容词 active。</div>
+    <div><s>She active answers questions.</s> → <b class="okw">She actively answers questions.</b><br>修饰动词 answers，说“积极地”，要用副词。</div>
+    <div><s>My mother is a famous actor.</s> → <b class="okw">actress</b><br>女演员用 actress，男演员用 actor。</div>
+    <div>action 还是 activity？<b>action</b> 是“行动”（take action 采取行动）；<b>activity</b> 是“活动”（school activities 学校活动，常用复数）。</div>
+  </div>
+</section>
+
+<section class="card sum">
+  <b>一句话记住：</b>人是 actor / actress，事是 action / activity；“的”用 <b class="c-adj">active</b>，“地”用 <b class="c-adv">actively</b>；take an active part 后面接 <b class="c-prep">in</b>。
+</section>
+
+<section class="lq" id="lq" aria-label="练习">
+  <div class="lq-head"><h2>练习</h2><span class="lq-score"></span></div>
+  <p class="lq-sub">每题作答后马上看到解析；点「重做练习」清空重来。</p>
+  <div class="lq-list"></div>
+  <div><button type="button" class="lq-redo">↻ 重做练习</button></div>
+</section>
+
+</main>
+
+<script>
+const resets = [];
+window.pageReset = () => resets.forEach(f => f());
+const $ = id => document.getElementById(id);
+/* 分步动画：steps 是每步的说明，draw(i) 画第 i 步 */
+function stepper(id, steps, draw, ms = 2600) {
+  const root = $(id), cap = root.querySelector('.caption'), no = root.querySelector('.stepno');
+  const btn = a => root.querySelector(`[data-act="${a}"]`);
+  let step = 0, timer = null, playing = false;
+  const show = () => {
+    draw(step); cap.innerHTML = steps[step]; no.textContent = `${step + 1} / ${steps.length}`;
+    btn('prev').disabled = step === 0; btn('next').disabled = step === steps.length - 1;
+    btn('play').textContent = playing ? '⏸ 暂停' : '▶ 播放';
+  };
+  const stop = () => { clearInterval(timer); timer = null; playing = false; };
+  const go = d => { step = Math.max(0, Math.min(steps.length - 1, step + d)); show(); };
+  btn('prev').onclick = () => { stop(); go(-1); };
+  btn('next').onclick = () => { stop(); go(1); };
+  btn('play').onclick = () => {
+    if (playing) { stop(); show(); return; }
+    if (step === steps.length - 1) step = 0;
+    playing = true; show();
+    timer = setInterval(() => { go(1); if (step === steps.length - 1) { stop(); show(); } }, ms);
+  };
+  const reset = () => { stop(); step = 0; show(); };
+  btn('reset').onclick = reset; resets.push(reset); reset();
+}
+/* 自己试试：句子 + 选项，点了马上判对错 */
+function picker(id, items) {
+  const root = $(id), list = root.querySelector('.plist'), score = root.querySelector('.pscore');
+  let ans = {};
+  const draw = () => {
+    list.innerHTML = items.map((it, i) => {
+      const a = ans[i], done = a !== undefined;
+      const gap = done ? `<span class="gap ${a === it.ans ? 'ok' : 'bad'}">${it.opts[a]}</span>` : '<span class="gap">？</span>';
+      return `<div class="prow"><div class="s">${i + 1}. ${it.s.replace('___', gap)}</div>
+        <div class="popts">${it.opts.map((o, j) => `<button type="button" class="btn${done && j === it.ans ? ' right' : ''}${done && a === j && j !== it.ans ? ' wrong' : ''}" data-i="${i}" data-j="${j}"${done ? ' disabled' : ''}>${o}</button>`).join('')}</div>
+        ${done ? `<div class="pfb">${a === it.ans ? '✓ 对。' : `✗ 应该是 <b>${it.opts[it.ans]}</b>。`}${it.why}</div>` : ''}</div>`;
+    }).join('');
+    const n = Object.keys(ans).length, r = Object.entries(ans).filter(([i, a]) => items[i].ans === a).length;
+    score.textContent = n ? `做了 ${n} / ${items.length}，对 ${r}` : `共 ${items.length} 句`;
+  };
+  list.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; ans[b.dataset.i] = +b.dataset.j; draw(); };
+  const reset = () => { ans = {}; draw(); };
+  root.querySelector('[data-act="reset"]').onclick = reset; resets.push(reset); reset();
+}
+
+
+{
+  // 词族树：每个节点在第几步出现、从谁长出来
+  const N = [
+    { w: 'act', p: 'v. / n.', c: 'v', x: 320, y: 262, s: 0 },
+    { w: 'actor', p: 'n. 男演员', c: 'n', x: 92, y: 200, s: 1, from: 0 },
+    { w: 'actress', p: 'n. 女演员', c: 'n', x: 92, y: 118, s: 1, from: 0 },
+    { w: 'action', p: 'n. 行动', c: 'n', x: 245, y: 48, s: 2, from: 0 },
+    { w: 'acting', p: 'n. 表演', c: 'n', x: 225, y: 150, s: 2, from: 0 },
+    { w: 'activity', p: 'n. 活动', c: 'n', x: 410, y: 48, s: 3, from: 0 },
+    { w: 'active', p: 'adj. 积极的', c: 'adj', x: 470, y: 170, s: 4, from: 0 },
+    { w: 'actively', p: 'adv. 积极地', c: 'adv', x: 560, y: 70, s: 5, from: 6 },
+  ];
+  const W = n => Math.max(n.w.length * 10 + 30, n.p.length * 7 + 20);
+  const svg = $('tree');
+  svg.innerHTML =
+    '<text class="g" x="40" y="160">人</text><text class="g" x="320" y="20">事</text><text class="g" x="610" y="160">样子</text>' +
+    N.map((n, i) => n.from === undefined ? '' : `<path class="ln" pathLength="1" data-i="${i}" d="M${N[n.from].x},${N[n.from].y - 18} L${n.x},${n.y + 18}"/>`).join('') +
+    N.map((n, i) => `<g class="nd ${n.c}" data-i="${i}"><rect x="${n.x - W(n) / 2}" y="${n.y - 22}" width="${W(n)}" height="44"/><text x="${n.x}" y="${n.y - 2}">${n.w}</text><text class="p" x="${n.x}" y="${n.y + 14}">${n.p}</text></g>`).join('');
+  const CARDS = [
+    `<b>act</b> <span class="pos v">v.</span> 行动；表演　<span class="pos n">n.</span> 行动<br>Think well before you <mark>act</mark>. <span class="zh">三思而后行。</span>`,
+    `<b>actor</b> 男演员 / <b>actress</b> 女演员<br>Nowadays too many boys want to become <mark>actors</mark>. <span class="zh">现在太多男孩想当演员。</span>`,
+    `<b>action</b> 行动 / <b>acting</b> 表演<br>We must <mark>take action</mark> now. <span class="zh">我们必须马上采取行动。</span>`,
+    `<b>activity</b> 活动（复数 activities）<br>Our school club offers various <mark>activities</mark>. <span class="zh">学校社团提供各种各样的活动。</span>`,
+    `<b>active</b> <span class="pos adj">adj.</span> 积极的；活跃的 → 说“……<b>的</b>”<br>They took an <mark>active</mark> part in the singing competition. <span class="zh">他们积极参加了唱歌比赛。</span>`,
+    `<b>actively</b> <span class="pos adv">adv.</span> 积极地 → 说“……<b>地</b>”，修饰动词<br>She <mark>actively</mark> answers questions in class. <span class="zh">她上课积极地回答问题。</span>`,
+  ];
+  stepper('demo', [
+    '第 1 步：树根 <b>act</b>：做、行动、表演。',
+    '第 2 步：接 -or 变成“做这件事的人”：actor；女演员用 actress。',
+    '第 3 步：接 -ion / -ing 变成“事”：action 行动，acting 表演。',
+    '第 4 步：接 -ity 也是“事”：activity 活动，常说 school activities。',
+    '第 5 步：接 -ive 变形容词 active，中文是“积极<b>的</b>”，修饰名词。',
+    '第 6 步：active 再接 -ly 变副词 actively，中文是“积极<b>地</b>”，修饰动词。',
+  ], i => {
+    svg.querySelectorAll('.nd').forEach(g => { const n = N[g.dataset.i]; g.classList.toggle('on', n.s <= i); g.classList.toggle('cur', n.s === i); });
+    svg.querySelectorAll('.ln').forEach(l => l.classList.toggle('on', N[l.dataset.i].s <= i));
+    $('acard').innerHTML = CARDS[i];
+  });
+}
+const OPTS = ['act', 'action', 'active', 'actively', 'activities'];
+picker('pick', [
+  { s: 'Tom is very ___ in class. He always puts up his hand.', opts: OPTS, ans: 2, why: '放在 be 后面说“积极的”，用形容词 active。' },
+  { s: 'She ___ takes part in school activities.', opts: OPTS, ans: 3, why: '修饰动词 takes，说“积极地”，用副词 actively。' },
+  { s: 'We must take ___ to protect the environment.', opts: OPTS, ans: 1, why: 'take action 采取行动，固定搭配。' },
+  { s: 'Our club has many interesting ___ every week.', opts: OPTS, ans: 4, why: 'many 后面要复数名词：activities 活动。' },
+  { s: 'They took an ___ part in the sports meeting.', opts: OPTS, ans: 2, why: '修饰名词 part，用形容词 active：take an active part in。' },
+  { s: 'Think well before you ___.', opts: OPTS, ans: 0, why: 'you 后面要动词：act 行动。三思而后行。' },
+]);
+
+
+window.LQ_ITEMS = [
+ {
+  "type": "选择",
+  "q": "They took an ______ part in the school concert.",
+  "opts": [
+   "active",
+   "actively",
+   "action"
+  ],
+  "ans": 0,
+  "why": "修饰名词 part 要用形容词 active：take an active part in 积极参加。"
+ },
+ {
+  "type": "填空",
+  "q": "Everyone took an active part ______ the class discussion.",
+  "ans": [
+   "in"
+  ],
+  "placeholder": "填一个词",
+  "why": "常见错误。“积极”已经由 active 表达了，空格要的是介词 in。不能填 actively。"
+ },
+ {
+  "type": "选择",
+  "q": "She ______ answered the teacher's questions.",
+  "opts": [
+   "active",
+   "actively",
+   "activity"
+  ],
+  "ans": 1,
+  "why": "修饰动词 answered，说“积极地”，用副词 actively。"
+ },
+ {
+  "type": "填空",
+  "q": "There are lots of after-school ______ (activity) in our school.",
+  "ans": [
+   "activities"
+  ],
+  "placeholder": "用 activity 的适当形式",
+  "why": "lots of 后面用复数：activity 变 y 为 i 加 -es → activities。"
+ },
+ {
+  "type": "选择",
+  "q": "We should take ______ to stop pollution.",
+  "opts": [
+   "act",
+   "action",
+   "active"
+  ],
+  "ans": 1,
+  "why": "take action 采取行动，action 是名词。"
+ },
+ {
+  "type": "判断",
+  "q": "take an actively part in 是正确的说法。",
+  "opts": [
+   "对",
+   "错"
+  ],
+  "ans": 1,
+  "why": "修饰名词 part 要用形容词 active，正确说法是 take an active part in。"
+ },
+ {
+  "type": "填空",
+  "q": "Her mother is a famous ______ (act). She has been in many films.",
+  "ans": [
+   "actress"
+  ],
+  "placeholder": "用 act 的适当形式",
+  "why": "母亲是女性，女演员是 actress；actor 是男演员。"
+ },
+ {
+  "type": "选择",
+  "q": "My grandma is 80, but she still keeps ______.",
+  "opts": [
+   "active",
+   "actively",
+   "activity"
+  ],
+  "ans": 0,
+  "why": "迁移：keep + 形容词，表示保持某种状态，和 keep calm、keep healthy 一样：keep active。"
+ }
+];
+</script>
+<script>
+/* ---------- 练习题（learn 通用组件） ----------
+   题目来自 window.LQ_ITEMS：{type, q, opts, ans: 选项下标, why} 或填空题 {type, q, ans: [可接受答案…], why}
+   定义 window.resetPage()（导航条「重置」按钮调用）：先调用页面自己的 window.pageReset()，再清空练习 */
+(() => {
+  const box = document.getElementById('lq');
+  const items = window.LQ_ITEMS || [];
+  const list = box.querySelector('.lq-list'), score = box.querySelector('.lq-score');
+  const norm = s => String(s).trim().toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '');
+  let answered = 0, right = 0;
+
+  function update() {
+    const all = answered === items.length;
+    score.textContent = `已答 ${answered} / ${items.length} · 答对 ${right}` +
+      (all ? (right === items.length ? ' · 全对！' : ' · 看看解析，再重做一次') : '');
+  }
+
+  function render() {
+    answered = 0; right = 0; list.innerHTML = '';
+    items.forEach((it, i) => {
+      const el = document.createElement('div');
+      el.className = 'lq-item';
+      el.innerHTML = `<div class="lq-q"><span class="lq-tag">${it.type}</span>${i + 1}. ${it.q}</div><div class="lq-a"></div><div class="lq-why"></div>`;
+      const a = el.querySelector('.lq-a'), why = el.querySelector('.lq-why');
+      const judge = (ok, answer) => {
+        answered++; if (ok) right++;
+        el.classList.add(ok ? 'lq-is-ok' : 'lq-is-bad');
+        why.innerHTML = (ok ? '<b class="lq-ok">✓ 正确。</b>' : `<b class="lq-bad">✗ 不对，正确答案：${answer}。</b>`) + it.why;
+        update();
+      };
+      if (it.opts) {
+        a.classList.add('lq-opts');
+        it.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'lq-opt'; b.innerHTML = o;
+          b.onclick = () => {
+            a.querySelectorAll('button').forEach(x => x.disabled = true);
+            a.children[it.ans].classList.add('lq-right');
+            if (j !== it.ans) b.classList.add('lq-wrong');
+            judge(j === it.ans, it.opts[it.ans]);
+          };
+          a.append(b);
+        });
+      } else {
+        a.classList.add('lq-fill');
+        a.innerHTML = `<input type="text" autocomplete="off" spellcheck="false" placeholder="${it.placeholder || '输入答案'}" aria-label="第 ${i + 1} 题答案"><button type="button" class="lq-opt">确定</button>`;
+        const inp = a.querySelector('input'), go = a.querySelector('button');
+        const submit = () => {
+          if (!inp.value.trim()) { inp.focus(); return; }
+          inp.disabled = go.disabled = true;
+          const ok = it.ans.some(x => norm(x) === norm(inp.value));
+          inp.classList.add(ok ? 'lq-right' : 'lq-wrong');
+          judge(ok, it.ans[0]);
+        };
+        go.onclick = submit;
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      }
+      list.append(el);
+    });
+    update();
+  }
+
+  box.querySelector('.lq-redo').addEventListener('click', render);
+  // 导航条的「重置」按钮调用它：页面各模块 + 练习题一起恢复初始状态
+  window.resetPage = () => {
+    if (typeof window.pageReset === 'function') window.pageReset();
+    render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>base 一家：base / based / basic</title>
+<meta name="description" content="base、based、basic、basically、basics 分不清？用「地基和房子」看懂每个词的词性：the ___ 用 base，be ___ on 用 based，___ + 名词用 basic，附看位置选词练习。">
+<style>
+:root{
+  --bg:var(--up-bg); --surface:var(--up-surface); --surface2:var(--up-surface-2); --ink:var(--up-ink); --muted:var(--up-muted); --line:var(--up-line);
+  --accent:var(--up-accent); --soft:var(--up-accent-soft); --ok:var(--up-ok); --bad:var(--up-bad);
+  /* 词性颜色：名词蓝、动词橙、形容词紫、副词青 */
+  --n:#1c7ed6; --v:#e8590c; --adj:#9c36b5; --adv:#0c8599; --prep:#c2255c;
+  --n-soft:#e7f1fc; --v-soft:#fdeee4; --adj-soft:#f6e8fa; --adv-soft:#e3f6f8; --prep-soft:#fce4ee;
+  --hl:#fff1b8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --n:#74c0fc; --v:#ffa94d; --adj:#da77f2; --adv:#66d9e8; --prep:#f783ac;
+    --n-soft:#16283d; --v-soft:#3a2414; --adj-soft:#33193b; --adv-soft:#123438; --prep-soft:#3b1626; --hl:#3d3514; }
+}
+:root[data-theme="dark"]{ --n:#74c0fc; --v:#ffa94d; --adj:#da77f2; --adv:#66d9e8; --prep:#f783ac;
+  --n-soft:#16283d; --v-soft:#3a2414; --adj-soft:#33193b; --adv-soft:#123438; --prep-soft:#3b1626; --hl:#3d3514; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--up-font);padding:24px 16px 96px}
+main{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.25;margin:0 0 8px}
+h2{font-size:1.4rem;margin:0 0 8px}
+h3{font-size:1.05rem;margin:0 0 6px}
+p{margin:0}
+.lead,.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--up-radius);box-shadow:var(--up-shadow);padding:16px}
+.analogy{border-left:4px solid var(--accent)}
+.sum{border:2px solid var(--accent);background:var(--soft)}
+.btn{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.right{border-color:var(--ok);color:var(--ok);font-weight:700;opacity:1}
+.btn.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:1}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.stepno{font-family:var(--up-mono);color:var(--muted);font-size:.9rem;min-width:56px;text-align:center}
+.caption{min-height:3.4em;margin-top:10px}
+.stage{background:var(--surface2);border-radius:10px;padding:14px;margin-top:4px;position:relative;overflow:hidden}
+.en{font-family:var(--up-font)}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+.pos{display:inline-block;font:600 12px/1.7 var(--up-mono);padding:0 8px;border-radius:999px;color:var(--up-surface);vertical-align:2px}
+.pos.n{background:var(--n)} .pos.v{background:var(--v)} .pos.adj{background:var(--adj)} .pos.adv{background:var(--adv)} .pos.prep{background:var(--prep)}
+.c-n{color:var(--n)} .c-v{color:var(--v)} .c-adj{color:var(--adj)} .c-adv{color:var(--adv)} .c-prep{color:var(--prep)}
+.tw{overflow-x:auto}
+table.rule{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
+table.rule th,table.rule td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+table.rule th{color:var(--muted);font-weight:600;font-size:.85rem}
+.mis{display:grid;gap:10px}
+.mis div{border-left:3px solid var(--bad);padding:4px 0 4px 12px}
+.mis s{color:var(--bad)} .mis b.okw{color:var(--ok)}
+/* 自己试试 */
+.prow{padding:10px 0;border-top:1px dashed var(--line)}
+.prow:first-child{border-top:0}
+.prow .s{font-size:1.05rem}
+.gap{display:inline-block;min-width:3em;text-align:center;border-bottom:2px solid var(--accent);font-weight:700}
+.gap.ok{color:var(--ok);border-color:var(--ok)} .gap.bad{color:var(--bad);border-color:var(--bad)}
+.popts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pfb{font-size:.92rem;color:var(--muted);margin-top:6px}
+.phead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.pscore{font-family:var(--up-mono);color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+.fam{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fam span{border:1.5px solid var(--line);border-radius:999px;padding:2px 12px;font-weight:600;transition:all .7s;opacity:.45}
+.fam span.on{opacity:1;transform:scale(1.08)}
+.fam span.n.on{border-color:var(--n);background:var(--n-soft)} .fam span.v.on{border-color:var(--v);background:var(--v-soft)}
+.fam span.adj.on{border-color:var(--adj);background:var(--adj-soft)} .fam span.adv.on{border-color:var(--adv);background:var(--adv-soft)}
+.bstage{display:grid;grid-template-columns:minmax(0,300px) 1fr;gap:14px;align-items:center}
+@media (max-width:620px){.bstage{grid-template-columns:1fr}}
+.house{width:100%;height:auto;display:block}
+.house text{font:600 13px var(--up-font);fill:var(--ink);text-anchor:middle}
+.house .fd{fill:var(--n-soft);stroke:var(--n);stroke-width:2;transition:all .8s}
+.house .hs{transition:transform .9s ease,opacity .9s}
+.house .hs rect,.house .hs polygon{fill:var(--v-soft);stroke:var(--v);stroke-width:2}
+.house .arl{fill:var(--v);font-size:12px;transition:opacity .8s;text-anchor:end}
+.wcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:150px}
+.wcard .big{font-size:1.7rem;font-weight:700}
+.wcard .ex{margin-top:8px}
+.wcard .zh{color:var(--muted);font-size:.92rem}
+.mini td{padding:3px 8px 3px 0;font-size:.92rem;border:0}
+
+:root{--lq-surface:var(--surface);--lq-ink:var(--ink);--lq-muted:var(--muted);--lq-line:var(--line);--lq-accent:var(--accent);--lq-ok:var(--ok);--lq-bad:var(--bad)}
+/* ---------- 练习题（learn 通用组件，颜色由上方 --lq-* 映射） ---------- */
+.lq{display:grid;gap:12px;margin-bottom:56px}
+.lq-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.lq-head h2{margin:0;font-size:var(--lq-h2,22px);letter-spacing:normal;color:var(--lq-ink);text-transform:none}
+.lq-sub{margin:0;color:var(--lq-muted);font-size:14px}
+.lq-score{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--lq-muted);font-variant-numeric:tabular-nums}
+.lq-list{display:grid;gap:10px}
+.lq-item{background:var(--lq-surface);border:1.5px solid var(--lq-line);border-radius:10px;padding:12px 16px;display:grid;gap:10px;min-width:0;color:var(--lq-ink);text-align:left}
+.lq-item.lq-is-ok{border-color:var(--lq-ok)}
+.lq-item.lq-is-bad{border-color:var(--lq-bad)}
+.lq-q{font-size:15px;font-weight:600;line-height:1.6}
+.lq-tag{display:inline-block;font-size:11px;font-weight:500;line-height:1.6;color:var(--lq-muted);border:1px solid var(--lq-line);border-radius:999px;padding:0 8px;margin-right:8px;vertical-align:1px}
+.lq-opts,.lq-fill{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lq .lq-opt,.lq .lq-redo{font:inherit;font-size:14px;line-height:1.4;padding:6px 14px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);cursor:pointer;text-align:left;opacity:1}
+.lq .lq-opt:hover:not(:disabled),.lq .lq-redo:hover{border-color:var(--lq-accent)}
+.lq .lq-opt:disabled{cursor:default;opacity:1}
+.lq .lq-opt.lq-right{border-color:var(--lq-ok);color:var(--lq-ok);font-weight:700}
+.lq .lq-opt.lq-wrong{border-color:var(--lq-bad);color:var(--lq-bad);text-decoration:line-through}
+.lq-fill input{font:inherit;font-size:14px;padding:6px 10px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);width:min(100%,200px)}
+.lq-fill input.lq-right{border-color:var(--lq-ok)}
+.lq-fill input.lq-wrong{border-color:var(--lq-bad)}
+.lq-why{font-size:14px;line-height:1.65;color:var(--lq-muted)}
+.lq-why:empty{display:none}
+.lq-why .lq-ok{color:var(--lq-ok)}
+.lq-why .lq-bad{color:var(--lq-bad)}
+</style>
+</head>
+<body>
+<!-- up-shell:begin（由 scripts/shell.mjs 自动生成，勿手改） -->
+<nav id="up-nav" aria-label="网站导航">
+<a class="up-home" href="/" title="Up 学习站首页"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="up-nav-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c6ef5"/><stop offset="1" stop-color="#7048e8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#up-nav-g)"/><path d="M12 52V42a2 2 0 0 1 2-2h10V32a2 2 0 0 1 2-2h10v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v30z" fill="#fff"/><circle cx="43" cy="13" r="5.5" fill="#ffa94d"/></svg><span>Up 学习站</span></a>
+<span class="up-sep" aria-hidden="true">›</span><a class="up-cat" href="/english">英语</a>
+<span class="up-sep" aria-hidden="true">›</span><span class="up-title">base 一家：base / based / basic</span>
+<button id="up-reset" type="button" title="把整页恢复到刚打开时的样子">↺ 重置</button>
+</nav>
+<style>
+:root{--up-bg:#f5f6f8;--up-surface:#ffffff;--up-surface-2:#eef0f4;--up-ink:#1d2127;--up-muted:#626b78;--up-line:#dfe2e8;--up-ok:#2b8a3e;--up-bad:#d6336c;--up-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);--up-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;--up-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--up-radius:12px;--up-accent:#2f9e44;--up-accent-soft:#ebfbee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#69db7c;--up-accent-soft:#1b3222;color-scheme:dark}}
+:root[data-theme="dark"]{--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#69db7c;--up-accent-soft:#1b3222;color-scheme:dark}
+html{padding-top:52px;scroll-padding-top:64px}
+#up-nav{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;
+padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-top:3px solid var(--up-accent);
+border-bottom:1px solid var(--up-line);background:color-mix(in srgb,var(--up-surface) 88%,transparent);
+-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 14px/1.2 var(--up-font);color:var(--up-ink);text-align:left}
+#up-nav a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+#up-nav a:hover{color:var(--up-accent)}
+#up-nav svg{width:24px;height:24px;flex:none;display:block}
+#up-nav .up-home span{font-weight:700}
+#up-nav .up-cat{color:var(--up-accent);font-weight:600}
+#up-nav .up-sep{color:var(--up-muted);flex:none}
+#up-nav .up-title{color:var(--up-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#up-reset{margin:0 0 0 auto;flex:none;font:600 14px/1 var(--up-font);padding:8px 14px;border-radius:999px;cursor:pointer;
+border:1.5px solid var(--up-accent);background:transparent;color:var(--up-accent);transition:background .2s,color .2s}
+#up-reset:hover,#up-reset:focus-visible{background:var(--up-accent);color:var(--up-surface)}
+#up-reset:focus-visible,#up-nav a:focus-visible{outline:2px solid var(--up-accent);outline-offset:2px}
+@media (max-width:560px){#up-nav .up-home span{display:none}}
+@media print{#up-nav{display:none}html{padding-top:0}}
+</style>
+<script>
+document.getElementById('up-reset').addEventListener('click', function () {
+  if (typeof window.resetPage === 'function') window.resetPage();
+  else console.warn('本页没有定义 window.resetPage()，重置按钮无效');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+});
+</script>
+<!-- up-shell:end -->
+<main>
+
+<section>
+  <h1>base 一家：base / based / basic</h1>
+  <p class="lead">base、based、basic 长得像，意思也连在一起，最容易写混。分辨的办法只有一个：<b>先看空格在句子里的位置</b>，再决定用哪个词。</p>
+</section>
+
+<section class="card analogy">
+  <b>生活比喻：base 是房子的地基。</b><br>
+  地基本身就叫 <b class="c-n">base</b>；房子「建在」地基上，就是 <b class="c-v">be based on</b>；「地基那一层的、最基本的」就是 <b class="c-adj">basic</b>。
+</section>
+
+<section>
+  <h2>一家五口，一个一个看</h2>
+  <div class="card" id="demo">
+    <div class="stage">
+      <div class="fam" id="fam"><span class="n">base</span><span class="v">based</span><span class="adj">basic</span><span class="adv">basically</span><span class="n">basics</span></div>
+      <div class="bstage">
+        <svg class="house" viewBox="0 0 300 175" role="img" aria-label="地基和房子">
+          <line x1="10" y1="152" x2="290" y2="152" stroke="var(--line)" stroke-width="2"/>
+          <g class="hs" id="hs"><polygon points="70,62 150,18 230,62"/><rect x="80" y="62" width="140" height="58" rx="3"/><text x="150" y="96" id="hsl">The film</text></g>
+          <rect class="fd" id="fd" x="30" y="120" width="240" height="32" rx="4"/>
+          <text x="150" y="141" id="fdl">base 地基</text>
+          <text class="arl" id="arl" x="298" y="112">↓ is based on</text>
+        </svg>
+        <div class="wcard" id="wcard"></div>
+      </div>
+    </div>
+    <p class="caption"></p>
+    <div class="ctrl">
+      <button type="button" class="btn" data-act="prev">◀ 上一步</button>
+      <span class="stepno"></span>
+      <button type="button" class="btn" data-act="next">下一步 ▶</button>
+      <button type="button" class="btn primary" data-act="play">▶ 播放</button>
+      <button type="button" class="btn" data-act="reset">↺ 重置本模块</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>看位置选词（最重要）</h2>
+  <div class="card tw">
+    <table class="rule">
+      <tr><th>空格在哪里</th><th>用哪个</th><th>例子</th></tr>
+      <tr><td>the / a / their / its 后面，<b>后面没有名词了</b></td><td><span class="pos n">n.</span> <b>base</b></td><td>have sth. as the <mark>base</mark><br>The company has its <mark>base</mark> in Shanghai.</td></tr>
+      <tr><td><b>be</b>（is / are / was…）后面，<b>再接 on</b></td><td><span class="pos v">过去分词</span> <b>based</b></td><td>The film <mark>is based on</mark> a true story.</td></tr>
+      <tr><td><b>后面紧跟一个名词</b></td><td><span class="pos adj">adj.</span> <b>basic</b></td><td><mark>basic</mark> knowledge / <mark>basic</mark> skills</td></tr>
+      <tr><td>句首加逗号，说“基本上”</td><td><span class="pos adv">adv.</span> <b>basically</b></td><td><mark>Basically</mark>, I agree with you.</td></tr>
+      <tr><td>the ___ of …，说“基础知识、基本要素”</td><td><span class="pos n">n. 复数</span> <b>basics</b></td><td>the <mark>basics</mark> of cooking</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>自己试试：看位置选词</h2>
+  <div class="card" id="pick">
+    <div class="phead"><b>先看空格前后是什么，再点一个词</b><span class="pscore"></span></div>
+    <div class="plist"></div>
+    <div class="ctrl"><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>
+  </div>
+</section>
+
+<section>
+  <h2>常见错误（卷子上真出现过）</h2>
+  <div class="card mis">
+    <div><s>have sth. as the basic</s> → <b class="okw">have sth. as the base</b><br>basic 是形容词，后面必须跟名词。the 后面空着、没有名词了，就要用名词 base。</div>
+    <div><s>The film is base on a true story.</s> → <b class="okw">is based on</b><br>be 后面要用过去分词 based：电影是“被建在”故事上的。</div>
+    <div><s>The film based on a true story.</s> → <b class="okw">The film is based on …</b><br>based 前面的 be 不能丢。</div>
+  </div>
+</section>
+
+<section class="card sum">
+  <b>一句话记住：</b>后面有名词用 <b class="c-adj">basic</b>；be ___ on 用 <b class="c-v">based</b>；the ___ 后面空着用 <b class="c-n">base</b>。
+</section>
+
+<section class="lq" id="lq" aria-label="练习">
+  <div class="lq-head"><h2>练习</h2><span class="lq-score"></span></div>
+  <p class="lq-sub">每题作答后马上看到解析；点「重做练习」清空重来。</p>
+  <div class="lq-list"></div>
+  <div><button type="button" class="lq-redo">↻ 重做练习</button></div>
+</section>
+
+</main>
+
+<script>
+const resets = [];
+window.pageReset = () => resets.forEach(f => f());
+const $ = id => document.getElementById(id);
+/* 分步动画：steps 是每步的说明，draw(i) 画第 i 步 */
+function stepper(id, steps, draw, ms = 2600) {
+  const root = $(id), cap = root.querySelector('.caption'), no = root.querySelector('.stepno');
+  const btn = a => root.querySelector(`[data-act="${a}"]`);
+  let step = 0, timer = null, playing = false;
+  const show = () => {
+    draw(step); cap.innerHTML = steps[step]; no.textContent = `${step + 1} / ${steps.length}`;
+    btn('prev').disabled = step === 0; btn('next').disabled = step === steps.length - 1;
+    btn('play').textContent = playing ? '⏸ 暂停' : '▶ 播放';
+  };
+  const stop = () => { clearInterval(timer); timer = null; playing = false; };
+  const go = d => { step = Math.max(0, Math.min(steps.length - 1, step + d)); show(); };
+  btn('prev').onclick = () => { stop(); go(-1); };
+  btn('next').onclick = () => { stop(); go(1); };
+  btn('play').onclick = () => {
+    if (playing) { stop(); show(); return; }
+    if (step === steps.length - 1) step = 0;
+    playing = true; show();
+    timer = setInterval(() => { go(1); if (step === steps.length - 1) { stop(); show(); } }, ms);
+  };
+  const reset = () => { stop(); step = 0; show(); };
+  btn('reset').onclick = reset; resets.push(reset); reset();
+}
+/* 自己试试：句子 + 选项，点了马上判对错 */
+function picker(id, items) {
+  const root = $(id), list = root.querySelector('.plist'), score = root.querySelector('.pscore');
+  let ans = {};
+  const draw = () => {
+    list.innerHTML = items.map((it, i) => {
+      const a = ans[i], done = a !== undefined;
+      const gap = done ? `<span class="gap ${a === it.ans ? 'ok' : 'bad'}">${it.opts[a]}</span>` : '<span class="gap">？</span>';
+      return `<div class="prow"><div class="s">${i + 1}. ${it.s.replace('___', gap)}</div>
+        <div class="popts">${it.opts.map((o, j) => `<button type="button" class="btn${done && j === it.ans ? ' right' : ''}${done && a === j && j !== it.ans ? ' wrong' : ''}" data-i="${i}" data-j="${j}"${done ? ' disabled' : ''}>${o}</button>`).join('')}</div>
+        ${done ? `<div class="pfb">${a === it.ans ? '✓ 对。' : `✗ 应该是 <b>${it.opts[it.ans]}</b>。`}${it.why}</div>` : ''}</div>`;
+    }).join('');
+    const n = Object.keys(ans).length, r = Object.entries(ans).filter(([i, a]) => items[i].ans === a).length;
+    score.textContent = n ? `做了 ${n} / ${items.length}，对 ${r}` : `共 ${items.length} 句`;
+  };
+  list.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; ans[b.dataset.i] = +b.dataset.j; draw(); };
+  const reset = () => { ans = {}; draw(); };
+  root.querySelector('[data-act="reset"]').onclick = reset; resets.push(reset); reset();
+}
+
+
+{
+  const CARDS = [
+    `<div class="big">base <span class="pos n">n.</span></div><div>地基；基础；基地</div>
+     <div class="ex">Many languages have Latin as their <mark>base</mark>.<div class="zh">许多语言都是以拉丁语为基础的。</div></div>`,
+    `<div class="big">be based on</div><div><span class="pos v">过去分词</span> 以……为基础；根据……（改编）</div>
+     <div class="ex">The film <mark>is based on</mark> a true story.<div class="zh">这部电影是根据真实故事改编的。</div></div>`,
+    `<div class="big">basic <span class="pos adj">adj.</span></div><div>基本的；基础的（base + -ic）</div>
+     <div class="ex">You need the <mark>basic</mark> knowledge of IT.<div class="zh">你需要具备基本的信息技术知识。</div></div>`,
+    `<div class="big">basically <span class="pos adv">adv.</span></div><div>基本上；主要地（basic + -ally）</div>
+     <div class="ex"><mark>Basically</mark>, the plan is good.<div class="zh">基本上，这个计划是好的。</div></div>`,
+    `<div class="big">basics <span class="pos n">n. 复数</span></div><div>基础知识；基本要素</div>
+     <div class="ex">Let's learn the <mark>basics</mark> of cooking first.<div class="zh">我们先学做饭的基础知识。</div></div>`,
+    `<table class="mini"><tr><td>the ___（后面空着）</td><td>→ <b class="c-n">base</b></td></tr>
+     <tr><td>be ___ on</td><td>→ <b class="c-v">based</b></td></tr><tr><td>___ + 名词</td><td>→ <b class="c-adj">basic</b></td></tr>
+     <tr><td>___, 句子</td><td>→ <b class="c-adv">basically</b></td></tr><tr><td>the ___ of …</td><td>→ <b class="c-n">basics</b></td></tr></table>`,
+  ];
+  // 每步：亮哪个家庭成员、房子是否盖上、地基/房子上的字
+  const S = [
+    { on: [0], house: false, fd: 'base 地基' },
+    { on: [1], house: true, fd: 'a true story（地基）', hs: 'The film' },
+    { on: [2], house: false, fd: 'basic knowledge 基础知识' },
+    { on: [3], house: false, fd: 'Basically, …' },
+    { on: [4], house: false, fd: 'the basics 基础知识' },
+    { on: [0, 1, 2, 3, 4], house: true, fd: 'base', hs: 'be based on' },
+  ];
+  const fam = [...$('fam').children];
+  stepper('demo', [
+    '第 1 步：<b>base</b> 是名词，就是“地基、基础”。它前面常有 the / a / their 这类词，后面没有别的名词了。',
+    '第 2 步：电影“建在”真实故事这块地基上 → <b>be based on</b>。based 是过去分词，前面一定要有 be（is / are / was）。',
+    '第 3 步：<b>basic</b> 是形容词“基础的”，后面<b>必须跟一个名词</b>：basic knowledge、basic skills。',
+    '第 4 步：<b>basically</b> 是副词“基本上”，常放在句首加逗号。-ic 结尾的形容词变副词，加 -ally。',
+    '第 5 步：<b>basics</b> 是名词复数“基础知识、基本要素”，常说 the basics of …',
+    '第 6 步：总结一下，<b>先看空格的位置</b>，再选词。',
+  ], i => {
+    const s = S[i];
+    fam.forEach((el, j) => el.classList.toggle('on', s.on.includes(j)));
+    $('hs').style.transform = s.house ? 'translateY(0)' : 'translateY(-30px)';
+    $('hs').style.opacity = s.house ? 1 : 0;
+    $('arl').style.opacity = s.house ? 1 : 0;
+    $('hsl').textContent = s.hs || '';
+    $('fdl').textContent = s.fd;
+    $('wcard').innerHTML = CARDS[i];
+  });
+}
+picker('pick', [
+  { s: 'This story is ___ on his own life.', opts: ['base', 'based', 'basic', 'basically', 'basics'], ans: 1, why: '前面有 be 动词 is，后面是 on：be based on 以……为基础。' },
+  { s: 'The company has its ___ in Shanghai.', opts: ['base', 'based', 'basic', 'basically', 'basics'], ans: 0, why: 'its 后面要一个名词，空格后面没有别的名词了：base 基地、总部。' },
+  { s: 'Reading is a ___ skill for every student.', opts: ['base', 'based', 'basic', 'basically', 'basics'], ans: 2, why: '空格后面紧跟名词 skill，要用形容词 basic 去修饰它。' },
+  { s: '___, I agree with you, but I have one question.', opts: ['Base', 'Based', 'Basic', 'Basically', 'Basics'], ans: 3, why: '句首加逗号，说“基本上”，用副词 Basically。' },
+  { s: 'We learned the ___ of swimming in the first lesson.', opts: ['base', 'based', 'basic', 'basically', 'basics'], ans: 4, why: 'the ___ of …，表示“……的基础知识”，用复数名词 basics。' },
+  { s: 'The novel has a real event as its ___.', opts: ['base', 'based', 'basic', 'basically', 'basics'], ans: 0, why: 'have sth. as its/the base 以……为基础。its 后面空着，要名词 base，不能用形容词 basic。' },
+]);
+
+
+window.LQ_ITEMS = [
+ {
+  "type": "选择",
+  "q": "The film is ______ on a true story.",
+  "opts": [
+   "base",
+   "based",
+   "basic"
+  ],
+  "ans": 1,
+  "why": "be based on 以……为基础，be 后面用过去分词 based。"
+ },
+ {
+  "type": "填空",
+  "q": "Many languages have Latin as their ______.",
+  "ans": [
+   "base"
+  ],
+  "placeholder": "base / based / basic",
+  "why": "their 后面要名词，空格后面没有别的名词了，用 base（基础）。"
+ },
+ {
+  "type": "选择",
+  "q": "You need some ______ computer skills for this job.",
+  "opts": [
+   "base",
+   "based",
+   "basic"
+  ],
+  "ans": 2,
+  "why": "空格后面紧跟名词 skills，要用形容词 basic。"
+ },
+ {
+  "type": "判断",
+  "q": "have sth. as the basic（以某物为基础）这个说法是对的。",
+  "opts": [
+   "对",
+   "错"
+  ],
+  "ans": 1,
+  "why": "常见错误。basic 是形容词，后面必须跟名词；the 后面空着，要用名词：have sth. as the base。"
+ },
+ {
+  "type": "填空",
+  "q": "______ (basic), I agree with you, but I have one question.",
+  "ans": [
+   "Basically"
+  ],
+  "placeholder": "用 basic 的适当形式",
+  "why": "句首加逗号说“基本上”，用副词 basically。-ic 结尾的形容词加 -ally 变副词。"
+ },
+ {
+  "type": "选择",
+  "q": "This story ______ on his own life.",
+  "opts": [
+   "based",
+   "is based",
+   "bases"
+  ],
+  "ans": 1,
+  "why": "故事是“被建在”他的经历上的，要 be + based：is based on。只写 based 会漏掉 be。"
+ },
+ {
+  "type": "填空",
+  "q": "Our school's new rules ______ ______ (base) on students' ideas.（填两个词）",
+  "ans": [
+   "are based"
+  ],
+  "placeholder": "两个词",
+  "why": "迁移：rules 是复数，用 are；再加过去分词 based：are based on。"
+ },
+ {
+  "type": "选择",
+  "q": "Let's learn the ______ of cooking first.",
+  "opts": [
+   "basic",
+   "basics",
+   "base"
+  ],
+  "ans": 1,
+  "why": "the ___ of … 表示“……的基础知识”，用复数名词 basics。"
+ }
+];
+</script>
+<script>
+/* ---------- 练习题（learn 通用组件） ----------
+   题目来自 window.LQ_ITEMS：{type, q, opts, ans: 选项下标, why} 或填空题 {type, q, ans: [可接受答案…], why}
+   定义 window.resetPage()（导航条「重置」按钮调用）：先调用页面自己的 window.pageReset()，再清空练习 */
+(() => {
+  const box = document.getElementById('lq');
+  const items = window.LQ_ITEMS || [];
+  const list = box.querySelector('.lq-list'), score = box.querySelector('.lq-score');
+  const norm = s => String(s).trim().toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '');
+  let answered = 0, right = 0;
+
+  function update() {
+    const all = answered === items.length;
+    score.textContent = `已答 ${answered} / ${items.length} · 答对 ${right}` +
+      (all ? (right === items.length ? ' · 全对！' : ' · 看看解析，再重做一次') : '');
+  }
+
+  function render() {
+    answered = 0; right = 0; list.innerHTML = '';
+    items.forEach((it, i) => {
+      const el = document.createElement('div');
+      el.className = 'lq-item';
+      el.innerHTML = `<div class="lq-q"><span class="lq-tag">${it.type}</span>${i + 1}. ${it.q}</div><div class="lq-a"></div><div class="lq-why"></div>`;
+      const a = el.querySelector('.lq-a'), why = el.querySelector('.lq-why');
+      const judge = (ok, answer) => {
+        answered++; if (ok) right++;
+        el.classList.add(ok ? 'lq-is-ok' : 'lq-is-bad');
+        why.innerHTML = (ok ? '<b class="lq-ok">✓ 正确。</b>' : `<b class="lq-bad">✗ 不对，正确答案：${answer}。</b>`) + it.why;
+        update();
+      };
+      if (it.opts) {
+        a.classList.add('lq-opts');
+        it.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'lq-opt'; b.innerHTML = o;
+          b.onclick = () => {
+            a.querySelectorAll('button').forEach(x => x.disabled = true);
+            a.children[it.ans].classList.add('lq-right');
+            if (j !== it.ans) b.classList.add('lq-wrong');
+            judge(j === it.ans, it.opts[it.ans]);
+          };
+          a.append(b);
+        });
+      } else {
+        a.classList.add('lq-fill');
+        a.innerHTML = `<input type="text" autocomplete="off" spellcheck="false" placeholder="${it.placeholder || '输入答案'}" aria-label="第 ${i + 1} 题答案"><button type="button" class="lq-opt">确定</button>`;
+        const inp = a.querySelector('input'), go = a.querySelector('button');
+        const submit = () => {
+          if (!inp.value.trim()) { inp.focus(); return; }
+          inp.disabled = go.disabled = true;
+          const ok = it.ans.some(x => norm(x) === norm(inp.value));
+          inp.classList.add(ok ? 'lq-right' : 'lq-wrong');
+          judge(ok, it.ans[0]);
+        };
+        go.onclick = submit;
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      }
+      list.append(el);
+    });
+    update();
+  }
+
+  box.querySelector('.lq-redo').addEventListener('click', render);
+  // 导航条的「重置」按钮调用它：页面各模块 + 练习题一起恢复初始状态
+  window.resetPage = () => {
+    if (typeof window.pageReset === 'function') window.pageReset();
+    render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

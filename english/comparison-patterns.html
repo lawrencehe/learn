@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>比较级与最高级句型</title>
+<meta name="description" content="什么时候用原级、比较级、最高级？看信号词：as…as、than、even/much + 比较级、越来越、the 比较级 the 比较级、the + 最高级 + of/in、one of the、I have ever seen，附不规则变化和变化规则。">
+<style>
+:root{
+  --bg:var(--up-bg); --surface:var(--up-surface); --surface2:var(--up-surface-2); --ink:var(--up-ink); --muted:var(--up-muted); --line:var(--up-line);
+  --accent:var(--up-accent); --soft:var(--up-accent-soft); --ok:var(--up-ok); --bad:var(--up-bad);
+  /* 词性颜色：名词蓝、动词橙、形容词紫、副词青 */
+  --n:#1c7ed6; --v:#e8590c; --adj:#9c36b5; --adv:#0c8599; --prep:#c2255c;
+  --n-soft:#e7f1fc; --v-soft:#fdeee4; --adj-soft:#f6e8fa; --adv-soft:#e3f6f8; --prep-soft:#fce4ee;
+  --hl:#fff1b8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --n:#74c0fc; --v:#ffa94d; --adj:#da77f2; --adv:#66d9e8; --prep:#f783ac;
+    --n-soft:#16283d; --v-soft:#3a2414; --adj-soft:#33193b; --adv-soft:#123438; --prep-soft:#3b1626; --hl:#3d3514; }
+}
+:root[data-theme="dark"]{ --n:#74c0fc; --v:#ffa94d; --adj:#da77f2; --adv:#66d9e8; --prep:#f783ac;
+  --n-soft:#16283d; --v-soft:#3a2414; --adj-soft:#33193b; --adv-soft:#123438; --prep-soft:#3b1626; --hl:#3d3514; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--up-font);padding:24px 16px 96px}
+main{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.25;margin:0 0 8px}
+h2{font-size:1.4rem;margin:0 0 8px}
+h3{font-size:1.05rem;margin:0 0 6px}
+p{margin:0}
+.lead,.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--up-radius);box-shadow:var(--up-shadow);padding:16px}
+.analogy{border-left:4px solid var(--accent)}
+.sum{border:2px solid var(--accent);background:var(--soft)}
+.btn{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.right{border-color:var(--ok);color:var(--ok);font-weight:700;opacity:1}
+.btn.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:1}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.stepno{font-family:var(--up-mono);color:var(--muted);font-size:.9rem;min-width:56px;text-align:center}
+.caption{min-height:3.4em;margin-top:10px}
+.stage{background:var(--surface2);border-radius:10px;padding:14px;margin-top:4px;position:relative;overflow:hidden}
+.en{font-family:var(--up-font)}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+.pos{display:inline-block;font:600 12px/1.7 var(--up-mono);padding:0 8px;border-radius:999px;color:var(--up-surface);vertical-align:2px}
+.pos.n{background:var(--n)} .pos.v{background:var(--v)} .pos.adj{background:var(--adj)} .pos.adv{background:var(--adv)} .pos.prep{background:var(--prep)}
+.c-n{color:var(--n)} .c-v{color:var(--v)} .c-adj{color:var(--adj)} .c-adv{color:var(--adv)} .c-prep{color:var(--prep)}
+.tw{overflow-x:auto}
+table.rule{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
+table.rule th,table.rule td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+table.rule th{color:var(--muted);font-weight:600;font-size:.85rem}
+.mis{display:grid;gap:10px}
+.mis div{border-left:3px solid var(--bad);padding:4px 0 4px 12px}
+.mis s{color:var(--bad)} .mis b.okw{color:var(--ok)}
+/* 自己试试 */
+.prow{padding:10px 0;border-top:1px dashed var(--line)}
+.prow:first-child{border-top:0}
+.prow .s{font-size:1.05rem}
+.gap{display:inline-block;min-width:3em;text-align:center;border-bottom:2px solid var(--accent);font-weight:700}
+.gap.ok{color:var(--ok);border-color:var(--ok)} .gap.bad{color:var(--bad);border-color:var(--bad)}
+.popts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pfb{font-size:.92rem;color:var(--muted);margin-top:6px}
+.phead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.pscore{font-family:var(--up-mono);color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+.bars{width:100%;height:auto;display:block}
+.bars rect.b{fill:var(--n-soft);stroke:var(--n);stroke-width:2;transition:opacity .8s,fill .8s}
+.bars g.dim rect.b{opacity:.3}
+.bars g.hi rect.b{fill:var(--adj-soft);stroke:var(--adj);stroke-width:3}
+.bars text{font:600 14px var(--up-font);fill:var(--ink);text-anchor:middle}
+.bars text.h{font:500 12px var(--up-mono);fill:var(--muted)}
+.bars .crown{font-size:22px;transition:opacity .8s}
+.say{font-size:1.25rem;font-weight:700;text-align:center;margin-top:6px;min-height:1.8em}
+.forms{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.forms div{border-radius:10px;padding:10px;text-align:center;background:var(--surface2);animation:pop .7s ease}
+.forms b{display:block;font-size:1.35rem}
+.forms span{font-size:.8rem;color:var(--muted)}
+@keyframes pop{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.wbtns .btn{margin:2px}
+.rulep{margin-top:8px;color:var(--muted)}
+.sig3{display:grid;gap:10px}
+.sig3>div{border-radius:10px;padding:10px 14px}
+.sig3 ul{margin:4px 0 0;padding-left:1.2em}
+
+:root{--lq-surface:var(--surface);--lq-ink:var(--ink);--lq-muted:var(--muted);--lq-line:var(--line);--lq-accent:var(--accent);--lq-ok:var(--ok);--lq-bad:var(--bad)}
+/* ---------- 练习题（learn 通用组件，颜色由上方 --lq-* 映射） ---------- */
+.lq{display:grid;gap:12px;margin-bottom:56px}
+.lq-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.lq-head h2{margin:0;font-size:var(--lq-h2,22px);letter-spacing:normal;color:var(--lq-ink);text-transform:none}
+.lq-sub{margin:0;color:var(--lq-muted);font-size:14px}
+.lq-score{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--lq-muted);font-variant-numeric:tabular-nums}
+.lq-list{display:grid;gap:10px}
+.lq-item{background:var(--lq-surface);border:1.5px solid var(--lq-line);border-radius:10px;padding:12px 16px;display:grid;gap:10px;min-width:0;color:var(--lq-ink);text-align:left}
+.lq-item.lq-is-ok{border-color:var(--lq-ok)}
+.lq-item.lq-is-bad{border-color:var(--lq-bad)}
+.lq-q{font-size:15px;font-weight:600;line-height:1.6}
+.lq-tag{display:inline-block;font-size:11px;font-weight:500;line-height:1.6;color:var(--lq-muted);border:1px solid var(--lq-line);border-radius:999px;padding:0 8px;margin-right:8px;vertical-align:1px}
+.lq-opts,.lq-fill{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lq .lq-opt,.lq .lq-redo{font:inherit;font-size:14px;line-height:1.4;padding:6px 14px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);cursor:pointer;text-align:left;opacity:1}
+.lq .lq-opt:hover:not(:disabled),.lq .lq-redo:hover{border-color:var(--lq-accent)}
+.lq .lq-opt:disabled{cursor:default;opacity:1}
+.lq .lq-opt.lq-right{border-color:var(--lq-ok);color:var(--lq-ok);font-weight:700}
+.lq .lq-opt.lq-wrong{border-color:var(--lq-bad);color:var(--lq-bad);text-decoration:line-through}
+.lq-fill input{font:inherit;font-size:14px;padding:6px 10px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);width:min(100%,200px)}
+.lq-fill input.lq-right{border-color:var(--lq-ok)}
+.lq-fill input.lq-wrong{border-color:var(--lq-bad)}
+.lq-why{font-size:14px;line-height:1.65;color:var(--lq-muted)}
+.lq-why:empty{display:none}
+.lq-why .lq-ok{color:var(--lq-ok)}
+.lq-why .lq-bad{color:var(--lq-bad)}
+</style>
+</head>
+<body>
+<!-- up-shell:begin（由 scripts/shell.mjs 自动生成，勿手改） -->
+<nav id="up-nav" aria-label="网站导航">
+<a class="up-home" href="/" title="Up 学习站首页"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="up-nav-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c6ef5"/><stop offset="1" stop-color="#7048e8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#up-nav-g)"/><path d="M12 52V42a2 2 0 0 1 2-2h10V32a2 2 0 0 1 2-2h10v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v30z" fill="#fff"/><circle cx="43" cy="13" r="5.5" fill="#ffa94d"/></svg><span>Up 学习站</span></a>
+<span class="up-sep" aria-hidden="true">›</span><a class="up-cat" href="/english">英语</a>
+<span class="up-sep" aria-hidden="true">›</span><span class="up-title">比较级与最高级句型</span>
+<button id="up-reset" type="button" title="把整页恢复到刚打开时的样子">↺ 重置</button>
+</nav>
+<style>
+:root{--up-bg:#f5f6f8;--up-surface:#ffffff;--up-surface-2:#eef0f4;--up-ink:#1d2127;--up-muted:#626b78;--up-line:#dfe2e8;--up-ok:#2b8a3e;--up-bad:#d6336c;--up-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);--up-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;--up-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--up-radius:12px;--up-accent:#2f9e44;--up-accent-soft:#ebfbee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#69db7c;--up-accent-soft:#1b3222;color-scheme:dark}}
+:root[data-theme="dark"]{--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#69db7c;--up-accent-soft:#1b3222;color-scheme:dark}
+html{padding-top:52px;scroll-padding-top:64px}
+#up-nav{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;
+padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-top:3px solid var(--up-accent);
+border-bottom:1px solid var(--up-line);background:color-mix(in srgb,var(--up-surface) 88%,transparent);
+-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 14px/1.2 var(--up-font);color:var(--up-ink);text-align:left}
+#up-nav a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+#up-nav a:hover{color:var(--up-accent)}
+#up-nav svg{width:24px;height:24px;flex:none;display:block}
+#up-nav .up-home span{font-weight:700}
+#up-nav .up-cat{color:var(--up-accent);font-weight:600}
+#up-nav .up-sep{color:var(--up-muted);flex:none}
+#up-nav .up-title{color:var(--up-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#up-reset{margin:0 0 0 auto;flex:none;font:600 14px/1 var(--up-font);padding:8px 14px;border-radius:999px;cursor:pointer;
+border:1.5px solid var(--up-accent);background:transparent;color:var(--up-accent);transition:background .2s,color .2s}
+#up-reset:hover,#up-reset:focus-visible{background:var(--up-accent);color:var(--up-surface)}
+#up-reset:focus-visible,#up-nav a:focus-visible{outline:2px solid var(--up-accent);outline-offset:2px}
+@media (max-width:560px){#up-nav .up-home span{display:none}}
+@media print{#up-nav{display:none}html{padding-top:0}}
+</style>
+<script>
+document.getElementById('up-reset').addEventListener('click', function () {
+  if (typeof window.resetPage === 'function') window.resetPage();
+  else console.warn('本页没有定义 window.resetPage()，重置按钮无效');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+});
+</script>
+<!-- up-shell:end -->
+<main>
+
+<section>
+  <h1>比较级与最高级句型</h1>
+  <p class="lead">什么时候用原级、比较级、最高级？不用凭感觉，<b>看句子里的信号词</b>。卷子上的 “the ___ film I have ever seen” 写成了 bad，就是没认出最高级的信号。</p>
+</section>
+
+<section class="card analogy">
+  <b>生活比喻：比身高。</b><br>
+  两个人一样高：<b>as tall as</b>（原级）；两个人比：<b>taller than</b>（比较级）；三个或更多人里挑第一：<b>the tallest</b>（最高级）。
+</section>
+
+<section>
+  <h2>一步一步看：谁和谁比</h2>
+  <div class="card" id="demo">
+    <div class="stage">
+      <svg class="bars" viewBox="0 0 640 250" id="bars" role="img" aria-label="四个人的身高"></svg>
+      <div class="say" id="say"></div>
+    </div>
+    <p class="caption"></p>
+    <div class="ctrl">
+      <button type="button" class="btn" data-act="prev">◀ 上一步</button>
+      <span class="stepno"></span>
+      <button type="button" class="btn" data-act="next">下一步 ▶</button>
+      <button type="button" class="btn primary" data-act="play">▶ 播放</button>
+      <button type="button" class="btn" data-act="reset">↺ 重置本模块</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>信号词：看到它就知道用哪一级</h2>
+  <div class="sig3">
+    <div style="background:var(--n-soft)"><b>原级</b>（一样……）
+      <ul><li><b>as</b> + 原级 + <b>as</b>：Lily runs <mark>as fast as</mark> Amy.</li>
+      <li><b>not as / so</b> + 原级 + <b>as</b>（不如）：Science fiction isn't <mark>as popular as</mark> cartoons.</li>
+      <li><b>as</b> + 原级 + <b>as possible</b>（尽可能）：Walk <mark>as gently as possible</mark>.</li></ul></div>
+    <div style="background:var(--adj-soft)"><b>比较级</b>（两者比）
+      <ul><li>后面有 <b>than</b>：Ben is <mark>taller than</mark> Amy.</li>
+      <li><b>much / even / a little / far / still</b> + 比较级（不能用 very）：The old man may become <mark>even worse</mark>.</li>
+      <li>比较级 <b>and</b> 比较级（越来越）：It's getting <mark>colder and colder</mark>. / <mark>more and more</mark> people</li>
+      <li><b>the</b> 比较级, <b>the</b> 比较级（越……越……）：<mark>The larger</mark> vocabulary you have, <mark>the more</mark> success you may achieve.</li>
+      <li><b>Which / Who is …, A or B?</b>（二选一）：Which is <mark>bigger</mark>, the apple or the orange?</li></ul></div>
+    <div style="background:var(--v-soft)"><b>最高级</b>（三者及以上里最……）
+      <ul><li><b>the</b> + 最高级 + <b>in / of</b> + 范围：Tom is <mark>the tallest</mark> of the four.</li>
+      <li><b>one of the</b> + 最高级 + 复数名词：Shanghai is <mark>one of the biggest</mark> cities in China.</li>
+      <li><b>the</b> + 最高级 + (that) <b>I have ever</b> seen / met / read：This is <mark>the worst</mark> film I have ever seen.</li>
+      <li><b>Which is …, A, B or C?</b>（三选一）：Which is <mark>the biggest</mark>, the sun, the moon or the earth?</li></ul></div>
+  </div>
+</section>
+
+<section>
+  <h2>自己试试：变一变</h2>
+  <div class="card" id="gen">
+    <p class="muted small">点一个词，看它的比较级和最高级，以及用的是哪条规则。</p>
+    <div class="ctrl wbtns" id="gWords"></div>
+    <div class="forms" id="gForms"></div>
+    <p class="rulep" id="gRule"></p>
+    <div class="ctrl"><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>
+  </div>
+</section>
+
+<section>
+  <h2>不规则变化（必须背）</h2>
+  <div class="card tw">
+    <table class="rule">
+      <tr><th>原级</th><th>比较级</th><th>最高级</th></tr>
+      <tr><td>good / well</td><td>better</td><td>best</td></tr>
+      <tr><td>bad / badly / ill</td><td>worse</td><td>worst</td></tr>
+      <tr><td>many / much</td><td>more</td><td>most</td></tr>
+      <tr><td>little</td><td>less</td><td>least</td></tr>
+      <tr><td>far</td><td>farther / further</td><td>farthest / furthest</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>自己试试：认信号词</h2>
+  <div class="card" id="pick">
+    <div class="phead"><b>先找信号词（than、as…as、the…of、I have ever…），再选</b><span class="pscore"></span></div>
+    <div class="plist"></div>
+    <div class="ctrl"><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>
+  </div>
+</section>
+
+<section>
+  <h2>常见错误</h2>
+  <div class="card mis">
+    <div><s>This is the bad film I have ever seen.</s> → <b class="okw">the worst</b><br>the + ___ + I have ever seen 是最高级的信号；bad 的最高级是不规则的 worst。</div>
+    <div><s>My English is very better now.</s> → <b class="okw">much better</b><br>修饰比较级用 much / even / a little / far，不能用 very。</div>
+    <div><s>more better / most biggest</s> → <b class="okw">better / biggest</b><br>已经变了形的词，前面不能再加 more / most。</div>
+    <div><s>Tom is taller than any boy in his class.</s> → <b class="okw">than any other boy</b><br>Tom 自己也是班里的男生，要和“其他”男生比。</div>
+  </div>
+</section>
+
+<section class="card sum">
+  <b>一句话记住：</b>as…as 用原级，than 用比较级，the…of / in / I have ever 用最高级；bad → worse → worst。
+</section>
+
+<section class="lq" id="lq" aria-label="练习">
+  <div class="lq-head"><h2>练习</h2><span class="lq-score"></span></div>
+  <p class="lq-sub">每题作答后马上看到解析；点「重做练习」清空重来。</p>
+  <div class="lq-list"></div>
+  <div><button type="button" class="lq-redo">↻ 重做练习</button></div>
+</section>
+
+</main>
+
+<script>
+const resets = [];
+window.pageReset = () => resets.forEach(f => f());
+const $ = id => document.getElementById(id);
+/* 分步动画：steps 是每步的说明，draw(i) 画第 i 步 */
+function stepper(id, steps, draw, ms = 2600) {
+  const root = $(id), cap = root.querySelector('.caption'), no = root.querySelector('.stepno');
+  const btn = a => root.querySelector(`[data-act="${a}"]`);
+  let step = 0, timer = null, playing = false;
+  const show = () => {
+    draw(step); cap.innerHTML = steps[step]; no.textContent = `${step + 1} / ${steps.length}`;
+    btn('prev').disabled = step === 0; btn('next').disabled = step === steps.length - 1;
+    btn('play').textContent = playing ? '⏸ 暂停' : '▶ 播放';
+  };
+  const stop = () => { clearInterval(timer); timer = null; playing = false; };
+  const go = d => { step = Math.max(0, Math.min(steps.length - 1, step + d)); show(); };
+  btn('prev').onclick = () => { stop(); go(-1); };
+  btn('next').onclick = () => { stop(); go(1); };
+  btn('play').onclick = () => {
+    if (playing) { stop(); show(); return; }
+    if (step === steps.length - 1) step = 0;
+    playing = true; show();
+    timer = setInterval(() => { go(1); if (step === steps.length - 1) { stop(); show(); } }, ms);
+  };
+  const reset = () => { stop(); step = 0; show(); };
+  btn('reset').onclick = reset; resets.push(reset); reset();
+}
+/* 自己试试：句子 + 选项，点了马上判对错 */
+function picker(id, items) {
+  const root = $(id), list = root.querySelector('.plist'), score = root.querySelector('.pscore');
+  let ans = {};
+  const draw = () => {
+    list.innerHTML = items.map((it, i) => {
+      const a = ans[i], done = a !== undefined;
+      const gap = done ? `<span class="gap ${a === it.ans ? 'ok' : 'bad'}">${it.opts[a]}</span>` : '<span class="gap">？</span>';
+      return `<div class="prow"><div class="s">${i + 1}. ${it.s.replace('___', gap)}</div>
+        <div class="popts">${it.opts.map((o, j) => `<button type="button" class="btn${done && j === it.ans ? ' right' : ''}${done && a === j && j !== it.ans ? ' wrong' : ''}" data-i="${i}" data-j="${j}"${done ? ' disabled' : ''}>${o}</button>`).join('')}</div>
+        ${done ? `<div class="pfb">${a === it.ans ? '✓ 对。' : `✗ 应该是 <b>${it.opts[it.ans]}</b>。`}${it.why}</div>` : ''}</div>`;
+    }).join('');
+    const n = Object.keys(ans).length, r = Object.entries(ans).filter(([i, a]) => items[i].ans === a).length;
+    score.textContent = n ? `做了 ${n} / ${items.length}，对 ${r}` : `共 ${items.length} 句`;
+  };
+  list.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; ans[b.dataset.i] = +b.dataset.j; draw(); };
+  const reset = () => { ans = {}; draw(); };
+  root.querySelector('[data-act="reset"]').onclick = reset; resets.push(reset); reset();
+}
+
+
+{
+  const P = [{ n: 'Amy', h: 150 }, { n: 'Lily', h: 150 }, { n: 'Ben', h: 160 }, { n: 'Tom', h: 168 }];
+  const X = i => 95 + i * 150, Y = h => 210 - (h - 110) * 3;
+  $('bars').innerHTML = '<line x1="20" y1="210" x2="620" y2="210" stroke="var(--line)" stroke-width="2"/>' +
+    P.map((p, i) => `<g data-i="${i}"><rect class="b" x="${X(i) - 40}" y="${Y(p.h)}" width="80" height="${210 - Y(p.h)}" rx="6"/>
+      <text x="${X(i)}" y="232">${p.n}</text><text class="h" x="${X(i)}" y="${Y(p.h) - 8}">${p.h} cm</text>
+      <text class="crown" x="${X(i)}" y="${Y(p.h) - 26}" opacity="0">👑</text></g>`).join('');
+  const S = [
+    { hi: [0, 1], say: 'Amy is <mark>as tall as</mark> Lily.' },
+    { hi: [2, 0], say: 'Ben is <mark>taller than</mark> Amy.' },
+    { hi: [3, 2], say: 'Tom is <mark>even taller than</mark> Ben.' },
+    { hi: [0, 1, 2, 3], crown: 3, say: 'Tom is <mark>the tallest</mark> of the four.' },
+    { hi: [0, 2], say: 'Amy <mark>isn\'t as tall as</mark> Ben.' },
+    { hi: [3], crown: 3, say: 'Tom is <mark>the tallest</mark> boy I have ever met.' },
+  ];
+  stepper('demo', [
+    '第 1 步：Amy 和 Lily 一样高（150 cm），用 <b>as + 原级 + as</b>。',
+    '第 2 步：两个人比，Ben 更高，用 <b>比较级 + than</b>。',
+    '第 3 步：Tom 比 Ben 还要高：比较级前面可以加 <b>even / much / a little</b>，但不能加 very。',
+    '第 4 步：四个人里 Tom 最高，三者及以上用 <b>the + 最高级 + of / in</b>。',
+    '第 5 步：Amy 没有 Ben 高：<b>not as + 原级 + as</b>，意思是“不如”。',
+    '第 6 步：“我见过的最……”：<b>the + 最高级 + I have ever …</b>。这就是卷子上 the worst film I have ever seen 的句型。',
+  ], i => {
+    const s = S[i];
+    $('bars').querySelectorAll('g[data-i]').forEach(g => {
+      const k = +g.dataset.i;
+      g.classList.toggle('hi', s.hi.includes(k) && (s.crown === undefined || s.crown === k || s.hi.length < 4) );
+      g.classList.toggle('dim', !s.hi.includes(k));
+      g.querySelector('.crown').setAttribute('opacity', s.crown === k ? 1 : 0);
+    });
+    $('say').innerHTML = s.say;
+  }, 2800);
+}
+{
+  const W = [
+    ['tall', 'taller', 'tallest', '一般直接加 -er / -est'],
+    ['nice', 'nicer', 'nicest', '以 e 结尾，只加 -r / -st'],
+    ['happy', 'happier', 'happiest', '辅音字母 + y 结尾，变 y 为 i 再加 -er / -est'],
+    ['big', 'bigger', 'biggest', '重读闭音节、末尾只有一个辅音字母：双写再加 -er / -est（hot、thin、fat 同理）'],
+    ['beautiful', 'more beautiful', 'most beautiful', '多音节的长词，前面加 more / most'],
+    ['interesting', 'more interesting', 'most interesting', '多音节的长词，前面加 more / most'],
+    ['carefully', 'more carefully', 'most carefully', '-ly 结尾的副词，前面加 more / most'],
+    ['early', 'earlier', 'earliest', '例外：early 变 y 为 i，加 -er / -est'],
+    ['good / well', 'better', 'best', '不规则，要背'],
+    ['bad / badly', 'worse', 'worst', '不规则，要背'],
+    ['many / much', 'more', 'most', '不规则，要背'],
+    ['little', 'less', 'least', '不规则，要背'],
+  ];
+  const INIT = 0;
+  let sel = INIT;
+  function draw() {
+    $('gWords').innerHTML = W.map((w, i) => `<button type="button" class="btn${sel === i ? ' on' : ''}" data-i="${i}">${w[0]}</button>`).join('');
+    const w = W[sel];
+    $('gForms').innerHTML = `<div><span>原级</span><b>${w[0]}</b></div><div><span>比较级</span><b>${w[1]}</b></div><div><span>最高级</span><b>the ${w[2]}</b></div>`;
+    $('gRule').textContent = '规则：' + w[3];
+  }
+  $('gWords').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { sel = +b.dataset.i; draw(); } };
+  const reset = () => { sel = INIT; draw(); };
+  $('gen').querySelector('[data-act="reset"]').onclick = reset; resets.push(reset); reset();
+}
+picker('pick', [
+  { s: 'Tom is ___ than his brother. (tall)', opts: ['tall', 'taller', 'tallest'], ans: 1, why: '有 than，两者比较：taller。' },
+  { s: 'This is the ___ film I have ever seen. (bad)', opts: ['bad', 'worse', 'worst'], ans: 2, why: 'the + ___ + I have ever seen 是最高级信号，bad 的最高级是 worst。' },
+  { s: 'Lily runs as ___ as Amy. (fast)', opts: ['fast', 'faster', 'fastest'], ans: 0, why: 'as … as 中间用原级：as fast as。' },
+  { s: 'It is getting ___ in winter. (cold)', opts: ['cold and cold', 'colder and colder', 'coldest and coldest'], ans: 1, why: '“越来越……”：比较级 and 比较级。' },
+  { s: 'Shanghai is one of the ___ cities in China. (big)', opts: ['big', 'bigger', 'biggest'], ans: 2, why: 'one of the + 最高级 + 复数名词。big 要双写 g：biggest。' },
+  { s: 'The more you read, the ___ you will know. (much)', opts: ['much', 'more', 'most'], ans: 1, why: 'the 比较级, the 比较级：越……越……。much 的比较级是 more。' },
+]);
+
+
+window.LQ_ITEMS = [
+ {
+  "type": "选择",
+  "q": "Which is ______, the sun, the moon or the earth?",
+  "opts": [
+   "bigger",
+   "biggest",
+   "the biggest"
+  ],
+  "ans": 2,
+  "why": "三个东西里选，用最高级，而且要加 the：the biggest。"
+ },
+ {
+  "type": "填空",
+  "q": "This is the ______ (bad) film I have ever seen.",
+  "ans": [
+   "worst"
+  ],
+  "placeholder": "用 bad 的适当形式",
+  "why": "the + 最高级 + I have ever seen 是最高级信号。bad → worse → worst。卷子上写成 bad 就是没看出这个信号。"
+ },
+ {
+  "type": "选择",
+  "q": "Without great care, the old man's condition may become even ______.",
+  "opts": [
+   "bad",
+   "worse",
+   "worst"
+  ],
+  "ans": 1,
+  "why": "even + 比较级，“更……”：even worse 更糟（care 的例句）。"
+ },
+ {
+  "type": "判断",
+  "q": "“My English is very better now.” 这句话是对的。",
+  "opts": [
+   "对",
+   "错"
+  ],
+  "ans": 1,
+  "why": "常见错误。修饰比较级不能用 very，要用 much / even / a little / far：much better。"
+ },
+ {
+  "type": "填空",
+  "q": "Nowadays science fiction isn't as ______ (popular) as cartoons among teenagers.",
+  "ans": [
+   "popular"
+  ],
+  "placeholder": "用 popular 的适当形式",
+  "why": "not as … as 中间用原级：as popular as（cartoon 的例句）。"
+ },
+ {
+  "type": "填空",
+  "q": "The larger vocabulary you have, the ______ (many) success you may achieve.",
+  "ans": [
+   "more"
+  ],
+  "placeholder": "用 many 的适当形式",
+  "why": "the 比较级, the 比较级：越……越……。many / much 的比较级是 more（achieve 的例句）。"
+ },
+ {
+  "type": "选择",
+  "q": "Shanghai is one of the ______ cities in the world.",
+  "opts": [
+   "big",
+   "bigger",
+   "biggest"
+  ],
+  "ans": 2,
+  "why": "one of the + 最高级 + 复数名词。big 双写 g 再加 -est：biggest。"
+ },
+ {
+  "type": "填空",
+  "q": "Please walk as ______ (gentle) as possible. The baby is sleeping.",
+  "ans": [
+   "gently"
+  ],
+  "placeholder": "用 gentle 的适当形式",
+  "why": "迁移：as … as possible 中间用原级；修饰动词 walk 要用副词 gently（baby 的例句）。"
+ },
+ {
+  "type": "选择",
+  "q": "My English is ______ than before.",
+  "opts": [
+   "much better",
+   "very better",
+   "more better"
+  ],
+  "ans": 0,
+  "why": "good / well 的比较级是不规则的 better，前面不能再加 more；修饰比较级用 much，不能用 very。"
+ }
+];
+</script>
+<script>
+/* ---------- 练习题（learn 通用组件） ----------
+   题目来自 window.LQ_ITEMS：{type, q, opts, ans: 选项下标, why} 或填空题 {type, q, ans: [可接受答案…], why}
+   定义 window.resetPage()（导航条「重置」按钮调用）：先调用页面自己的 window.pageReset()，再清空练习 */
+(() => {
+  const box = document.getElementById('lq');
+  const items = window.LQ_ITEMS || [];
+  const list = box.querySelector('.lq-list'), score = box.querySelector('.lq-score');
+  const norm = s => String(s).trim().toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '');
+  let answered = 0, right = 0;
+
+  function update() {
+    const all = answered === items.length;
+    score.textContent = `已答 ${answered} / ${items.length} · 答对 ${right}` +
+      (all ? (right === items.length ? ' · 全对！' : ' · 看看解析，再重做一次') : '');
+  }
+
+  function render() {
+    answered = 0; right = 0; list.innerHTML = '';
+    items.forEach((it, i) => {
+      const el = document.createElement('div');
+      el.className = 'lq-item';
+      el.innerHTML = `<div class="lq-q"><span class="lq-tag">${it.type}</span>${i + 1}. ${it.q}</div><div class="lq-a"></div><div class="lq-why"></div>`;
+      const a = el.querySelector('.lq-a'), why = el.querySelector('.lq-why');
+      const judge = (ok, answer) => {
+        answered++; if (ok) right++;
+        el.classList.add(ok ? 'lq-is-ok' : 'lq-is-bad');
+        why.innerHTML = (ok ? '<b class="lq-ok">✓ 正确。</b>' : `<b class="lq-bad">✗ 不对，正确答案：${answer}。</b>`) + it.why;
+        update();
+      };
+      if (it.opts) {
+        a.classList.add('lq-opts');
+        it.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'lq-opt'; b.innerHTML = o;
+          b.onclick = () => {
+            a.querySelectorAll('button').forEach(x => x.disabled = true);
+            a.children[it.ans].classList.add('lq-right');
+            if (j !== it.ans) b.classList.add('lq-wrong');
+            judge(j === it.ans, it.opts[it.ans]);
+          };
+          a.append(b);
+        });
+      } else {
+        a.classList.add('lq-fill');
+        a.innerHTML = `<input type="text" autocomplete="off" spellcheck="false" placeholder="${it.placeholder || '输入答案'}" aria-label="第 ${i + 1} 题答案"><button type="button" class="lq-opt">确定</button>`;
+        const inp = a.querySelector('input'), go = a.querySelector('button');
+        const submit = () => {
+          if (!inp.value.trim()) { inp.focus(); return; }
+          inp.disabled = go.disabled = true;
+          const ok = it.ans.some(x => norm(x) === norm(inp.value));
+          inp.classList.add(ok ? 'lq-right' : 'lq-wrong');
+          judge(ok, it.ans[0]);
+        };
+        go.onclick = submit;
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      }
+      list.append(el);
+    });
+    update();
+  }
+
+  box.querySelector('.lq-redo').addEventListener('click', render);
+  // 导航条的「重置」按钮调用它：页面各模块 + 练习题一起恢复初始状态
+  window.resetPage = () => {
+    if (typeof window.pageReset === 'function') window.pageReset();
+    render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

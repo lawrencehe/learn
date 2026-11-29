@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>被动语态什么时候用</title>
+<meta name="description" content="什么时候用被动语态？主语是“被做”的一方时用 be + 过去分词：分步动画把主动句变被动句，be 随时态和单复数变化，be called / be based on / be made of 等固定说法和常见错误。">
+<style>
+:root{
+  --bg:var(--up-bg); --surface:var(--up-surface); --surface2:var(--up-surface-2); --ink:var(--up-ink); --muted:var(--up-muted); --line:var(--up-line);
+  --accent:var(--up-accent); --soft:var(--up-accent-soft); --ok:var(--up-ok); --bad:var(--up-bad);
+  /* 词性颜色：名词蓝、动词橙、形容词紫、副词青 */
+  --n:#1c7ed6; --v:#e8590c; --adj:#9c36b5; --adv:#0c8599; --prep:#c2255c;
+  --n-soft:#e7f1fc; --v-soft:#fdeee4; --adj-soft:#f6e8fa; --adv-soft:#e3f6f8; --prep-soft:#fce4ee;
+  --hl:#fff1b8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --n:#74c0fc; --v:#ffa94d; --adj:#da77f2; --adv:#66d9e8; --prep:#f783ac;
+    --n-soft:#16283d; --v-soft:#3a2414; --adj-soft:#33193b; --adv-soft:#123438; --prep-soft:#3b1626; --hl:#3d3514; }
+}
+:root[data-theme="dark"]{ --n:#74c0fc; --v:#ffa94d; --adj:#da77f2; --adv:#66d9e8; --prep:#f783ac;
+  --n-soft:#16283d; --v-soft:#3a2414; --adj-soft:#33193b; --adv-soft:#123438; --prep-soft:#3b1626; --hl:#3d3514; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--up-font);padding:24px 16px 96px}
+main{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:44px}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.25;margin:0 0 8px}
+h2{font-size:1.4rem;margin:0 0 8px}
+h3{font-size:1.05rem;margin:0 0 6px}
+p{margin:0}
+.lead,.muted{color:var(--muted)}
+.small{font-size:.88rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--up-radius);box-shadow:var(--up-shadow);padding:16px}
+.analogy{border-left:4px solid var(--accent)}
+.sum{border:2px solid var(--accent);background:var(--soft)}
+.btn{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn.on{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.right{border-color:var(--ok);color:var(--ok);font-weight:700;opacity:1}
+.btn.wrong{border-color:var(--bad);color:var(--bad);text-decoration:line-through;opacity:1}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.stepno{font-family:var(--up-mono);color:var(--muted);font-size:.9rem;min-width:56px;text-align:center}
+.caption{min-height:3.4em;margin-top:10px}
+.stage{background:var(--surface2);border-radius:10px;padding:14px;margin-top:4px;position:relative;overflow:hidden}
+.en{font-family:var(--up-font)}
+mark{background:var(--hl);color:inherit;border-radius:3px;padding:0 2px}
+.pos{display:inline-block;font:600 12px/1.7 var(--up-mono);padding:0 8px;border-radius:999px;color:var(--up-surface);vertical-align:2px}
+.pos.n{background:var(--n)} .pos.v{background:var(--v)} .pos.adj{background:var(--adj)} .pos.adv{background:var(--adv)} .pos.prep{background:var(--prep)}
+.c-n{color:var(--n)} .c-v{color:var(--v)} .c-adj{color:var(--adj)} .c-adv{color:var(--adv)} .c-prep{color:var(--prep)}
+.tw{overflow-x:auto}
+table.rule{width:100%;border-collapse:collapse;font-size:.95rem;min-width:520px}
+table.rule th,table.rule td{border-bottom:1px solid var(--line);padding:8px 8px;text-align:left;vertical-align:top}
+table.rule th{color:var(--muted);font-weight:600;font-size:.85rem}
+.mis{display:grid;gap:10px}
+.mis div{border-left:3px solid var(--bad);padding:4px 0 4px 12px}
+.mis s{color:var(--bad)} .mis b.okw{color:var(--ok)}
+/* 自己试试 */
+.prow{padding:10px 0;border-top:1px dashed var(--line)}
+.prow:first-child{border-top:0}
+.prow .s{font-size:1.05rem}
+.gap{display:inline-block;min-width:3em;text-align:center;border-bottom:2px solid var(--accent);font-weight:700}
+.gap.ok{color:var(--ok);border-color:var(--ok)} .gap.bad{color:var(--bad);border-color:var(--bad)}
+.popts{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.pfb{font-size:.92rem;color:var(--muted);margin-top:6px}
+.phead{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.pscore{font-family:var(--up-mono);color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+
+.toks{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;min-height:92px;padding:8px 0}
+.tok{display:inline-flex;flex-direction:column;align-items:center;border-radius:10px;padding:8px 12px;border:2px solid var(--line);background:var(--surface)}
+.tok b{font-size:1.25rem;font-weight:700}
+.tok i{font-style:normal;font-size:.75rem;color:var(--muted);margin-top:2px}
+.tok.do{border-color:var(--n);background:var(--n-soft)}
+.tok.v{border-color:var(--v);background:var(--v-soft)}
+.tok.vbad{border-color:var(--bad);border-style:dashed}
+.tok.obj{border-color:var(--adj);background:var(--adj-soft)}
+.tok.gone{opacity:.35;text-decoration:line-through}
+.sig{display:grid;gap:10px}
+.sig>div{border-left:4px solid var(--accent);padding:4px 0 4px 12px}
+.tense .btn{margin:2px}
+.out{font-size:1.3rem;margin-top:12px;padding:12px;border-radius:10px;background:var(--surface2)}
+.out .be{color:var(--v);font-weight:700} .out .pp{color:var(--adj);font-weight:700}
+
+:root{--lq-surface:var(--surface);--lq-ink:var(--ink);--lq-muted:var(--muted);--lq-line:var(--line);--lq-accent:var(--accent);--lq-ok:var(--ok);--lq-bad:var(--bad)}
+/* ---------- 练习题（learn 通用组件，颜色由上方 --lq-* 映射） ---------- */
+.lq{display:grid;gap:12px;margin-bottom:56px}
+.lq-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.lq-head h2{margin:0;font-size:var(--lq-h2,22px);letter-spacing:normal;color:var(--lq-ink);text-transform:none}
+.lq-sub{margin:0;color:var(--lq-muted);font-size:14px}
+.lq-score{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--lq-muted);font-variant-numeric:tabular-nums}
+.lq-list{display:grid;gap:10px}
+.lq-item{background:var(--lq-surface);border:1.5px solid var(--lq-line);border-radius:10px;padding:12px 16px;display:grid;gap:10px;min-width:0;color:var(--lq-ink);text-align:left}
+.lq-item.lq-is-ok{border-color:var(--lq-ok)}
+.lq-item.lq-is-bad{border-color:var(--lq-bad)}
+.lq-q{font-size:15px;font-weight:600;line-height:1.6}
+.lq-tag{display:inline-block;font-size:11px;font-weight:500;line-height:1.6;color:var(--lq-muted);border:1px solid var(--lq-line);border-radius:999px;padding:0 8px;margin-right:8px;vertical-align:1px}
+.lq-opts,.lq-fill{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lq .lq-opt,.lq .lq-redo{font:inherit;font-size:14px;line-height:1.4;padding:6px 14px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);cursor:pointer;text-align:left;opacity:1}
+.lq .lq-opt:hover:not(:disabled),.lq .lq-redo:hover{border-color:var(--lq-accent)}
+.lq .lq-opt:disabled{cursor:default;opacity:1}
+.lq .lq-opt.lq-right{border-color:var(--lq-ok);color:var(--lq-ok);font-weight:700}
+.lq .lq-opt.lq-wrong{border-color:var(--lq-bad);color:var(--lq-bad);text-decoration:line-through}
+.lq-fill input{font:inherit;font-size:14px;padding:6px 10px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);width:min(100%,200px)}
+.lq-fill input.lq-right{border-color:var(--lq-ok)}
+.lq-fill input.lq-wrong{border-color:var(--lq-bad)}
+.lq-why{font-size:14px;line-height:1.65;color:var(--lq-muted)}
+.lq-why:empty{display:none}
+.lq-why .lq-ok{color:var(--lq-ok)}
+.lq-why .lq-bad{color:var(--lq-bad)}
+</style>
+</head>
+<body>
+<!-- up-shell:begin（由 scripts/shell.mjs 自动生成，勿手改） -->
+<nav id="up-nav" aria-label="网站导航">
+<a class="up-home" href="/" title="Up 学习站首页"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="up-nav-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c6ef5"/><stop offset="1" stop-color="#7048e8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#up-nav-g)"/><path d="M12 52V42a2 2 0 0 1 2-2h10V32a2 2 0 0 1 2-2h10v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v30z" fill="#fff"/><circle cx="43" cy="13" r="5.5" fill="#ffa94d"/></svg><span>Up 学习站</span></a>
+<span class="up-sep" aria-hidden="true">›</span><a class="up-cat" href="/english">英语</a>
+<span class="up-sep" aria-hidden="true">›</span><span class="up-title">被动语态什么时候用</span>
+<button id="up-reset" type="button" title="把整页恢复到刚打开时的样子">↺ 重置</button>
+</nav>
+<style>
+:root{--up-bg:#f5f6f8;--up-surface:#ffffff;--up-surface-2:#eef0f4;--up-ink:#1d2127;--up-muted:#626b78;--up-line:#dfe2e8;--up-ok:#2b8a3e;--up-bad:#d6336c;--up-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);--up-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;--up-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--up-radius:12px;--up-accent:#2f9e44;--up-accent-soft:#ebfbee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#69db7c;--up-accent-soft:#1b3222;color-scheme:dark}}
+:root[data-theme="dark"]{--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#69db7c;--up-accent-soft:#1b3222;color-scheme:dark}
+html{padding-top:52px;scroll-padding-top:64px}
+#up-nav{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;
+padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-top:3px solid var(--up-accent);
+border-bottom:1px solid var(--up-line);background:color-mix(in srgb,var(--up-surface) 88%,transparent);
+-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 14px/1.2 var(--up-font);color:var(--up-ink);text-align:left}
+#up-nav a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+#up-nav a:hover{color:var(--up-accent)}
+#up-nav svg{width:24px;height:24px;flex:none;display:block}
+#up-nav .up-home span{font-weight:700}
+#up-nav .up-cat{color:var(--up-accent);font-weight:600}
+#up-nav .up-sep{color:var(--up-muted);flex:none}
+#up-nav .up-title{color:var(--up-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#up-reset{margin:0 0 0 auto;flex:none;font:600 14px/1 var(--up-font);padding:8px 14px;border-radius:999px;cursor:pointer;
+border:1.5px solid var(--up-accent);background:transparent;color:var(--up-accent);transition:background .2s,color .2s}
+#up-reset:hover,#up-reset:focus-visible{background:var(--up-accent);color:var(--up-surface)}
+#up-reset:focus-visible,#up-nav a:focus-visible{outline:2px solid var(--up-accent);outline-offset:2px}
+@media (max-width:560px){#up-nav .up-home span{display:none}}
+@media print{#up-nav{display:none}html{padding-top:0}}
+</style>
+<script>
+document.getElementById('up-reset').addEventListener('click', function () {
+  if (typeof window.resetPage === 'function') window.resetPage();
+  else console.warn('本页没有定义 window.resetPage()，重置按钮无效');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+});
+</script>
+<!-- up-shell:end -->
+<main>
+
+<section>
+  <h1>被动语态什么时候用</h1>
+  <p class="lead">卷子上的 <b>be called</b> 写成了 call，是因为没看出这里要用被动。这一页讲清楚：什么时候用被动，被动怎么变，有哪些固定说法。</p>
+</section>
+
+<section class="card analogy">
+  <b>生活比喻：换一个主角讲同一件事。</b><br>
+  “有人取消了航班”，主角是“有人”，这是<b>主动</b>。“航班<b>被</b>取消了”，主角换成了航班，谁取消的不重要，这就是<b>被动</b>。<br>
+  被动的样子永远是：<b class="c-v">be</b> + <b class="c-adj">过去分词</b>。
+</section>
+
+<section>
+  <h2>什么时候用被动：三个信号</h2>
+  <div class="card sig">
+    <div><b>① 主语是“被做”的那一方</b>，它自己不会做这个动作。<br>The flight <mark>was cancelled</mark>.（航班不会自己取消自己）</div>
+    <div><b>② 句子里有 by + 人</b>，说明“由谁做的”。<br>Three banks <mark>were robbed</mark> by that robber.</div>
+    <div><b>③ 中文里有“被、由、受到、叫做、被称为、建于、是……写的/做的”</b>。注意：中文常常不说“被”字。<br>这座桥建于 1990 年 = The bridge <mark>was built</mark> in 1990.<br>他被称为最有趣的老师 = He <mark>is called</mark> the most interesting teacher.</div>
+  </div>
+</section>
+
+<section>
+  <h2>一步一步把主动句变成被动句</h2>
+  <div class="card" id="demo">
+    <div class="stage"><div class="toks" id="toks"></div></div>
+    <p class="caption"></p>
+    <div class="ctrl">
+      <button type="button" class="btn" data-act="prev">◀ 上一步</button>
+      <span class="stepno"></span>
+      <button type="button" class="btn" data-act="next">下一步 ▶</button>
+      <button type="button" class="btn primary" data-act="play">▶ 播放</button>
+      <button type="button" class="btn" data-act="reset">↺ 重置本模块</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>自己试试：be 跟着时态变</h2>
+  <div class="card" id="tense">
+    <p class="muted small">被动 = be + 过去分词。过去分词不变，<b>变的是 be</b>：看时间和主语单复数。</p>
+    <div class="ctrl tense" id="tVerb"></div>
+    <div class="ctrl tense" id="tTense"></div>
+    <div class="ctrl tense" id="tNum"></div>
+    <div class="out" id="tOut"></div>
+    <div class="ctrl"><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>
+  </div>
+</section>
+
+<section>
+  <h2>常考的固定说法</h2>
+  <div class="card tw">
+    <table class="rule">
+      <tr><th>说法</th><th>意思</th><th>例句</th></tr>
+      <tr><td><b>be called</b></td><td>被称为；叫做</td><td>He <mark>is called</mark> the most interesting teacher.</td></tr>
+      <tr><td><b>be based on</b></td><td>以……为基础</td><td>The film <mark>is based on</mark> a true story.</td></tr>
+      <tr><td><b>be made of / from</b></td><td>由……制成（看得出原料用 of，看不出用 from）</td><td>The desk <mark>is made of</mark> wood. Paper <mark>is made from</mark> wood.</td></tr>
+      <tr><td><b>be made in</b></td><td>在某地制造</td><td>This car <mark>was made in</mark> China.</td></tr>
+      <tr><td><b>It's known to all that …</b></td><td>众所周知</td><td><mark>It's known to all that</mark> careless drivers are a danger.</td></tr>
+      <tr><td><b>be born</b></td><td>出生</td><td>I <mark>was born</mark> in 2015.</td></tr>
+      <tr><td><b>be used for doing</b></td><td>被用来做</td><td>Knives <mark>are used for</mark> cutting.</td></tr>
+      <tr><td><b>be cancelled</b></td><td>被取消</td><td>The match <mark>was cancelled</mark> because of the rain.</td></tr>
+    </table>
+  </div>
+</section>
+
+<section>
+  <h2>自己试试：主动还是被动？</h2>
+  <div class="card" id="pick">
+    <div class="phead"><b>先问自己：主语是“做”的，还是“被做”的？</b><span class="pscore"></span></div>
+    <div class="plist"></div>
+    <div class="ctrl"><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>
+  </div>
+</section>
+
+<section>
+  <h2>常见错误</h2>
+  <div class="card mis">
+    <div><s>He is call "Little Einstein".</s> → <b class="okw">He is called …</b><br>be 后面要用过去分词 called。</div>
+    <div><s>The flight cancelled because of the fog.</s> → <b class="okw">The flight was cancelled …</b><br>航班不会自己取消，要用被动，be 不能丢。</div>
+    <div><s>The accident was happened last night.</s> → <b class="okw">The accident happened …</b><br>happen（发生）、take place 没有被动，事情自己“发生”。</div>
+    <div>不规则的过去分词要背：write → <b>written</b>，make → <b>made</b>，build → <b>built</b>，steal → <b>stolen</b>，know → <b>known</b>，take → <b>taken</b>，catch → <b>caught</b>。</div>
+  </div>
+</section>
+
+<section class="card sum">
+  <b>一句话记住：</b>主语是“被做”的，就用 <b class="c-v">be</b> + <b class="c-adj">过去分词</b>，be 跟着时间和单复数变。
+</section>
+
+<section class="lq" id="lq" aria-label="练习">
+  <div class="lq-head"><h2>练习</h2><span class="lq-score"></span></div>
+  <p class="lq-sub">每题作答后马上看到解析；点「重做练习」清空重来。</p>
+  <div class="lq-list"></div>
+  <div><button type="button" class="lq-redo">↻ 重做练习</button></div>
+</section>
+
+</main>
+
+<script>
+const resets = [];
+window.pageReset = () => resets.forEach(f => f());
+const $ = id => document.getElementById(id);
+/* 分步动画：steps 是每步的说明，draw(i) 画第 i 步 */
+function stepper(id, steps, draw, ms = 2600) {
+  const root = $(id), cap = root.querySelector('.caption'), no = root.querySelector('.stepno');
+  const btn = a => root.querySelector(`[data-act="${a}"]`);
+  let step = 0, timer = null, playing = false;
+  const show = () => {
+    draw(step); cap.innerHTML = steps[step]; no.textContent = `${step + 1} / ${steps.length}`;
+    btn('prev').disabled = step === 0; btn('next').disabled = step === steps.length - 1;
+    btn('play').textContent = playing ? '⏸ 暂停' : '▶ 播放';
+  };
+  const stop = () => { clearInterval(timer); timer = null; playing = false; };
+  const go = d => { step = Math.max(0, Math.min(steps.length - 1, step + d)); show(); };
+  btn('prev').onclick = () => { stop(); go(-1); };
+  btn('next').onclick = () => { stop(); go(1); };
+  btn('play').onclick = () => {
+    if (playing) { stop(); show(); return; }
+    if (step === steps.length - 1) step = 0;
+    playing = true; show();
+    timer = setInterval(() => { go(1); if (step === steps.length - 1) { stop(); show(); } }, ms);
+  };
+  const reset = () => { stop(); step = 0; show(); };
+  btn('reset').onclick = reset; resets.push(reset); reset();
+}
+/* 自己试试：句子 + 选项，点了马上判对错 */
+function picker(id, items) {
+  const root = $(id), list = root.querySelector('.plist'), score = root.querySelector('.pscore');
+  let ans = {};
+  const draw = () => {
+    list.innerHTML = items.map((it, i) => {
+      const a = ans[i], done = a !== undefined;
+      const gap = done ? `<span class="gap ${a === it.ans ? 'ok' : 'bad'}">${it.opts[a]}</span>` : '<span class="gap">？</span>';
+      return `<div class="prow"><div class="s">${i + 1}. ${it.s.replace('___', gap)}</div>
+        <div class="popts">${it.opts.map((o, j) => `<button type="button" class="btn${done && j === it.ans ? ' right' : ''}${done && a === j && j !== it.ans ? ' wrong' : ''}" data-i="${i}" data-j="${j}"${done ? ' disabled' : ''}>${o}</button>`).join('')}</div>
+        ${done ? `<div class="pfb">${a === it.ans ? '✓ 对。' : `✗ 应该是 <b>${it.opts[it.ans]}</b>。`}${it.why}</div>` : ''}</div>`;
+    }).join('');
+    const n = Object.keys(ans).length, r = Object.entries(ans).filter(([i, a]) => items[i].ans === a).length;
+    score.textContent = n ? `做了 ${n} / ${items.length}，对 ${r}` : `共 ${items.length} 句`;
+  };
+  list.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; ans[b.dataset.i] = +b.dataset.j; draw(); };
+  const reset = () => { ans = {}; draw(); };
+  root.querySelector('[data-act="reset"]').onclick = reset; resets.push(reset); reset();
+}
+
+
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* 词块换位：记下旧位置，重画后从旧位置滑到新位置 */
+function renderTokens(el, toks) {
+  const old = {};
+  el.querySelectorAll('[data-k]').forEach(t => { old[t.dataset.k] = t.getBoundingClientRect(); });
+  el.innerHTML = toks.map(t => `<span class="tok ${t.r}" data-k="${t.k}"><b>${t.t}</b><i>${t.l}</i></span>`).join('');
+  if (calm) return;
+  el.querySelectorAll('[data-k]').forEach(t => {
+    const o = old[t.dataset.k], n = t.getBoundingClientRect();
+    if (!o) t.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 800 });
+    else if (o.left !== n.left || o.top !== n.top) t.animate([{ transform: `translate(${o.left - n.left}px,${o.top - n.top}px)` }, { transform: 'none' }], { duration: 900, easing: 'ease' });
+  });
+}
+{
+  const T = (k, t, r, l) => ({ k, t, r, l });
+  const STEPS = [
+    [T('d', 'Someone', 'do', '主语：做动作的人'), T('v', 'cancelled', 'v', '动词'), T('o', 'the flight', 'obj', '宾语：被取消的')],
+    [T('o', 'The flight', 'obj', '搬到最前面当主语'), T('v', 'cancelled ？', 'vbad', '航班自己取消？不对'), T('d', 'by someone', 'do', '做的人放到后面')],
+    [T('o', 'The flight', 'obj', '主语'), T('v', 'was cancelled', 'v', 'be + 过去分词'), T('d', 'by someone', 'do', 'by + 做的人')],
+    [T('o', 'The flight', 'obj', '主语'), T('v', 'was cancelled', 'v', 'be + 过去分词'), T('d', 'by someone', 'do gone', '不重要，可以省掉'), T('x', 'because of the fog.', '', '原因')],
+    [T('d2', 'People', 'do', '主语：叫他的人'), T('v2', 'call', 'v', '动词'), T('o2', 'him', 'obj', '宾语：被叫的'), T('n2', '“Mr. Fun”.', '', '叫他什么')],
+    [T('o2', 'He', 'obj', 'him 当主语要变 He'), T('v2', 'is called', 'v', 'be + 过去分词'), T('n2', '“Mr. Fun”.', '', '被称为什么')],
+  ];
+  stepper('demo', [
+    '第 1 步：主动句“有人取消了航班”。做动作的人在前，被取消的 the flight 在后。',
+    '第 2 步：想让“航班”当主角，就把 the flight 搬到最前面。可是航班自己不会取消，动词不能还用 cancelled。',
+    '第 3 步：动词变成 <b>be + 过去分词</b>：事情发生在过去，主语是单数，用 <b>was cancelled</b>。',
+    '第 4 步：谁取消的不重要，by someone 可以省掉：The flight was cancelled because of the fog.',
+    '第 5 步：再看一句：People call him “Mr. Fun”.（人们叫他“开心先生”。）',
+    '第 6 步：把 him 搬到前面变成 He，call 变成 <b>is called</b>：He is called “Mr. Fun”. 这就是 be called 的来历。',
+  ], i => renderTokens($('toks'), STEPS[i]), 3000);
+}
+{
+  const VERBS = [
+    { v: 'cancel', pp: 'cancelled', s: ['The match', 'The matches'], tail: '' },
+    { v: 'build', pp: 'built', s: ['A new bridge', 'New bridges'], tail: '' },
+    { v: 'write', pp: 'written', s: ['The story', 'These stories'], tail: ' by Lu Xun' },
+    { v: 'call', pp: 'called', s: ['He', 'They'], tail: ' “Little Einstein”' },
+  ];
+  const TENSES = [
+    { k: '一般现在时', be: ['is', 'are'], sig: 'often / every year', time: ' every year' },
+    { k: '一般过去时', be: ['was', 'were'], sig: 'yesterday / last week / in 1990', time: ' last week' },
+    { k: '一般将来时', be: ['will be', 'will be'], sig: 'tomorrow / next year', time: ' next year' },
+    { k: '现在完成时', be: ['has been', 'have been'], sig: 'already / just / ever', time: ' already' },
+    { k: '情态动词', be: ['can be', 'can be'], sig: 'can / must / should 后面', time: '' },
+  ];
+  const INIT = { v: 0, t: 1, n: 0 };
+  let S = { ...INIT };
+  const root = $('tense');
+  function draw() {
+    $('tVerb').innerHTML = '动词：' + VERBS.map((x, i) => `<button type="button" class="btn${S.v === i ? ' on' : ''}" data-v="${i}">${x.v} → ${x.pp}</button>`).join('');
+    $('tTense').innerHTML = '时态：' + TENSES.map((x, i) => `<button type="button" class="btn${S.t === i ? ' on' : ''}" data-t="${i}">${x.k}</button>`).join('');
+    $('tNum').innerHTML = '主语：' + ['单数', '复数'].map((x, i) => `<button type="button" class="btn${S.n === i ? ' on' : ''}" data-n="${i}">${x}</button>`).join('');
+    const V = VERBS[S.v], T = TENSES[S.t];
+    let be = T.be[S.n], time = T.time;
+    if (S.t === 3 && time) { const [a, b] = be.split(' '); be = `${a} <i class="muted">already</i> ${b}`; time = ''; }
+    $('tOut').innerHTML = `${V.s[S.n]} <span class="be">${be}</span> <span class="pp">${V.pp}</span>${V.tail}${time}.
+      <div class="muted small" style="margin-top:6px">信号词：${T.sig}　·　be 用 <b>${T.be[S.n]}</b>，过去分词 <b>${V.pp}</b> 不变</div>`;
+  }
+  root.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    if (b.dataset.v) S.v = +b.dataset.v; else if (b.dataset.t) S.t = +b.dataset.t; else if (b.dataset.n) S.n = +b.dataset.n; else return;
+    draw();
+  });
+  const reset = () => { S = { ...INIT }; draw(); };
+  root.querySelector('[data-act="reset"]').onclick = reset; resets.push(reset); reset();
+}
+picker('pick', [
+  { s: 'English ___ in many countries. (speak)', opts: ['speaks', 'is spoken', 'spoke'], ans: 1, why: '英语是“被说”的，它自己不会说话：is spoken。' },
+  { s: 'Lu Xun ___ many famous stories. (write)', opts: ['wrote', 'was written', 'is written'], ans: 0, why: '鲁迅是写故事的人，主语自己做动作，用主动 wrote。' },
+  { s: 'He ___ Tom by his friends. (call)', opts: ['calls', 'is called', 'called'], ans: 1, why: '有 by his friends，他是“被叫做”Tom：is called。' },
+  { s: 'The meeting ___ because of the rain yesterday. (cancel)', opts: ['cancelled', 'was cancelled', 'is cancelled'], ans: 1, why: '会议被取消，yesterday 用过去时：was cancelled。' },
+  { s: 'The accident ___ last night. (happen)', opts: ['happened', 'was happened', 'is happened'], ans: 0, why: 'happen 没有被动，事情是自己“发生”的：happened。' },
+  { s: 'These toy cars ___ in Shanghai. (make)', opts: ['make', 'are made', 'made'], ans: 1, why: '玩具车是“被制造”的，主语复数，一般现在时：are made。' },
+]);
+
+
+window.LQ_ITEMS = [
+ {
+  "type": "选择",
+  "q": "We stayed at home. The football match ______ because of the heavy rain.",
+  "opts": [
+   "cancelled",
+   "was cancelled",
+   "was cancel"
+  ],
+  "ans": 1,
+  "why": "比赛是“被”取消的，又发生在过去：was + 过去分词 cancelled。was cancel 少了过去分词。"
+ },
+ {
+  "type": "填空",
+  "q": "He ______ (call) “Little Einstein” by his classmates.（填两个词）",
+  "ans": [
+   "is called",
+   "was called"
+  ],
+  "placeholder": "两个词",
+  "why": "有 by his classmates，他是“被叫做”：be called。卷子上写成 call 就是漏了 be 和 -ed。"
+ },
+ {
+  "type": "选择",
+  "q": "The story is ______ on a real event.",
+  "opts": [
+   "base",
+   "based",
+   "basing"
+  ],
+  "ans": 1,
+  "why": "be based on 也是被动：be + 过去分词 based。"
+ },
+ {
+  "type": "判断",
+  "q": "The accident was happened yesterday. 这句话是对的。",
+  "opts": [
+   "对",
+   "错"
+  ],
+  "ans": 1,
+  "why": "常见错误。happen 没有被动，事情自己发生：The accident happened yesterday。"
+ },
+ {
+  "type": "填空",
+  "q": "The bridge ______ ______ (build) in 1990.（填两个词）",
+  "ans": [
+   "was built"
+  ],
+  "placeholder": "两个词",
+  "why": "桥是“被建”的，in 1990 是过去：was built。build 的过去分词是不规则的 built。"
+ },
+ {
+  "type": "选择",
+  "q": "The desk is made ______ wood.",
+  "opts": [
+   "of",
+   "from",
+   "in"
+  ],
+  "ans": 0,
+  "why": "看得出原料（木头）用 be made of；看不出原料用 be made from；be made in 后面接地点。"
+ },
+ {
+  "type": "填空",
+  "q": "A new library ______ ______ ______ (build) in our town next year.（填三个词）",
+  "ans": [
+   "will be built"
+  ],
+  "placeholder": "三个词",
+  "why": "迁移：next year 是将来，被动的将来时是 will be + 过去分词：will be built。"
+ },
+ {
+  "type": "选择",
+  "q": "—Who wrote this book?　—It ______ by Lu Xun.",
+  "opts": [
+   "wrote",
+   "was written",
+   "is writing"
+  ],
+  "ans": 1,
+  "why": "书是“被写”的，有 by Lu Xun，又是过去的事：was written（write 的过去分词是 written）。"
+ }
+];
+</script>
+<script>
+/* ---------- 练习题（learn 通用组件） ----------
+   题目来自 window.LQ_ITEMS：{type, q, opts, ans: 选项下标, why} 或填空题 {type, q, ans: [可接受答案…], why}
+   定义 window.resetPage()（导航条「重置」按钮调用）：先调用页面自己的 window.pageReset()，再清空练习 */
+(() => {
+  const box = document.getElementById('lq');
+  const items = window.LQ_ITEMS || [];
+  const list = box.querySelector('.lq-list'), score = box.querySelector('.lq-score');
+  const norm = s => String(s).trim().toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '');
+  let answered = 0, right = 0;
+
+  function update() {
+    const all = answered === items.length;
+    score.textContent = `已答 ${answered} / ${items.length} · 答对 ${right}` +
+      (all ? (right === items.length ? ' · 全对！' : ' · 看看解析，再重做一次') : '');
+  }
+
+  function render() {
+    answered = 0; right = 0; list.innerHTML = '';
+    items.forEach((it, i) => {
+      const el = document.createElement('div');
+      el.className = 'lq-item';
+      el.innerHTML = `<div class="lq-q"><span class="lq-tag">${it.type}</span>${i + 1}. ${it.q}</div><div class="lq-a"></div><div class="lq-why"></div>`;
+      const a = el.querySelector('.lq-a'), why = el.querySelector('.lq-why');
+      const judge = (ok, answer) => {
+        answered++; if (ok) right++;
+        el.classList.add(ok ? 'lq-is-ok' : 'lq-is-bad');
+        why.innerHTML = (ok ? '<b class="lq-ok">✓ 正确。</b>' : `<b class="lq-bad">✗ 不对，正确答案：${answer}。</b>`) + it.why;
+        update();
+      };
+      if (it.opts) {
+        a.classList.add('lq-opts');
+        it.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'lq-opt'; b.innerHTML = o;
+          b.onclick = () => {
+            a.querySelectorAll('button').forEach(x => x.disabled = true);
+            a.children[it.ans].classList.add('lq-right');
+            if (j !== it.ans) b.classList.add('lq-wrong');
+            judge(j === it.ans, it.opts[it.ans]);
+          };
+          a.append(b);
+        });
+      } else {
+        a.classList.add('lq-fill');
+        a.innerHTML = `<input type="text" autocomplete="off" spellcheck="false" placeholder="${it.placeholder || '输入答案'}" aria-label="第 ${i + 1} 题答案"><button type="button" class="lq-opt">确定</button>`;
+        const inp = a.querySelector('input'), go = a.querySelector('button');
+        const submit = () => {
+          if (!inp.value.trim()) { inp.focus(); return; }
+          inp.disabled = go.disabled = true;
+          const ok = it.ans.some(x => norm(x) === norm(inp.value));
+          inp.classList.add(ok ? 'lq-right' : 'lq-wrong');
+          judge(ok, it.ans[0]);
+        };
+        go.onclick = submit;
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      }
+      list.append(el);
+    });
+    update();
+  }
+
+  box.querySelector('.lq-redo').addEventListener('click', render);
+  // 导航条的「重置」按钮调用它：页面各模块 + 练习题一起恢复初始状态
+  window.resetPage = () => {
+    if (typeof window.pageReset === 'function') window.pageReset();
+    render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
