@@ -1,0 +1,162 @@
+{
+  "date": "2026-12-01",
+  "pages": "p72-74",
+  "quiz": [
+    {"type": "选择", "q": "Tom and Jerry are good friends. They often help ______.", "opts": ["each other", "each", "every other"], "ans": 0, "why": "each other 互相、彼此（#471 each 的常用词组）。"},
+    {"type": "选择", "q": "Each of the students ______ a new dictionary.", "opts": ["have", "has", "having"], "ans": 1, "why": "each of + 复数名词作主语时，真正的主语是 each（每一个），谓语用单数 has。对比书上的 We each have …：主语是 we，所以用 have。"},
+    {"type": "填空", "q": "Julia sang so terribly that I couldn't believe my ears. = Julia sang too terribly for me ______ believe my ears.", "ans": ["to"], "placeholder": "填一个词", "why": "so … that … + 否定句 = too … (for sb.) to do：太……而不能（#473 ear 的例句）。too … to 本身就含否定意思，to 后面不再加 not。"},
+    {"type": "选择", "q": "He works very ______ every day, so he is good at English.", "opts": ["hard", "hardly", "harder"], "ans": 0, "why": "常见误区。hard 既是形容词也是副词（“努力地”），不加 -ly；hardly 是“几乎不”。名师点拨里 6 个形容词和副词同形的词：early, fast, hard, high, late, straight（#474 early）。"},
+    {"type": "选择", "q": "The ______ you get up, the more time you will have.", "opts": ["early", "earlier", "earliest"], "ans": 1, "why": "the + 比较级, the + 比较级：越……越……（#474 early 的例句 The more quickly he walks, the earlier he will get there）。early 变 y 为 i 加 -er。"},
+    {"type": "填空", "q": "With the help of the map, we found the museum ______ (easy).", "ans": ["easily"], "placeholder": "用 easy 的适当形式", "why": "修饰动词 found 用副词：easy → easily 容易地（#477 easily）。"},
+    {"type": "选择", "q": "I think ______ easy to learn a new word every day.", "opts": ["it", "that", "this"], "ans": 0, "why": "think it + 形容词 + to do sth.：认为做某事……。it 是形式宾语，真正的宾语是后面的 to learn …（#479 easy 的例句和课堂笔记）。"},
+    {"type": "选择", "q": "It's very kind ______ you to help me with my homework.", "opts": ["of", "for", "to"], "ans": 0, "why": "kind 是夸“人”的品质，用 It's + adj. + of sb. to do（#480 eat 的例句 It's selfish of Jim to eat the whole cake）。"},
+    {"type": "选择", "q": "It's necessary ______ us to protect the environment.", "opts": ["of", "for", "with"], "ans": 1, "why": "迁移：necessary 说的是“这件事”有必要，不是人的品质，用 It's + adj. + for sb. to do（#480 例句的后半句）。对比上一题的 of。"},
+    {"type": "填空", "q": "Too much sugar has a bad ______ on our health.", "ans": ["effect"], "placeholder": "填一个名词", "why": "have a(n) … effect on … 对……有……影响（#484 effect 的例句和课堂笔记）。"},
+    {"type": "填空", "q": "This way of learning new words is very ______ (effect).", "ans": ["effective"], "placeholder": "用 effect 的适当形式", "why": "very 后面要形容词：effect（n.）→ effective（adj. 有效的）（#484 effect 的词形拓展）。"},
+    {"type": "选择", "q": "中文的“东北”用英语怎么说？", "opts": ["northeast", "eastnorth", "east-north"], "ans": 0, "why": "常见误区。英语先说南北，再说东西：northeast 东北、southwest 西南，和中文的顺序相反（#478 east 的课堂笔记）。"}
+  ],
+  "words": [
+    {
+      "no": 471, "w": "each", "ipa": "/iːtʃ/", "star": true, "unit": "G6上U3",
+      "senses": [{"pos": "adj. & pron.", "zh": "每人；每个；每件；（两个或以上的人或物中）各自，各个"}],
+      "ex": [
+        {"en": "[Each] bird loves to hear itself sing.", "zh": "每只鸟都喜欢听自己唱歌。"},
+        {"en": "We [each] have different needs and interests.", "zh": "我们每个人都有不同的需要和兴趣。"}
+      ],
+      "ph": [{"en": "each [other]", "zh": "互相；彼此"}],
+      "syn": ["every"],
+      "proverb": {"en": "Each age offers its own men of parts.", "zh": "江山代有才人出。"},
+      "ntip": ["each ≈ every；Each bird loves …：each + 单数名词，谓语用单数", "We each have …：主语是 we，谓语用 have"]
+    },
+    {
+      "no": 472, "w": "eager", "ipa": "/ˈiːɡə(r)/", "star": false, "unit": "",
+      "senses": [{"pos": "adj.", "zh": "渴望的，热切的"}],
+      "ex": [{"en": "Recently, more and more people are [eager] to learn the traditional skills.", "zh": "最近，越来越多的人渴望学习这些传统技艺。"}],
+      "der": [{"w": "eagerly", "pos": "adv.", "zh": "渴望地；热切地"}],
+      "nph": [{"en": "be [eager] to do sth.", "zh": "渴望做某事"}]
+    },
+    {
+      "no": 473, "w": "ear", "ipa": "/ɪə(r)/", "star": false, "unit": "",
+      "senses": [{"pos": "n.", "zh": "耳朵"}],
+      "ex": [{"en": "Julia sang too terribly for me to believe my [ears]. = Julia sang so terribly that I couldn't believe my ears.", "zh": "朱丽亚唱得太糟糕了，以至于我简直不敢相信我的耳朵。"}],
+      "ntip": ["too … to …（太……而不能）= so … that … + 否定句（同第 3 批 #252 case）"]
+    },
+    {
+      "no": 474, "w": "early", "ipa": "/ˈɜːli/", "star": true, "unit": "",
+      "senses": [{"pos": "adj.", "zh": "早的"}, {"pos": "adv.", "zh": "早地"}],
+      "ex": [
+        {"en": "The policeman asked Mary whether she always caught such an [early] train.", "zh": "警察问玛丽她是否总是赶这么早的火车。"},
+        {"en": "He did the work as quickly as he could so as to go back home [early].", "zh": "他尽快干活，以便可以早点回家。"},
+        {"en": "The more quickly he walks, the [earlier] he will get there.", "zh": "他走得越快，就能越早到那里。"}
+      ],
+      "ant": ["late"],
+      "proverb": {"en": "Early to bed and early to rise makes a man healthy, wealthy and wise.", "zh": "早睡早起会使人健康、富有和聪明。"},
+      "tips": [{"title": "名师点拨", "lines": ["early 是常考单词，常出现在词形变化练习中，所以学生一定要牢记中考考纲中 6 个拼写同形的形容词和副词。它们是：early, fast, hard, high, late, straight。"]}],
+      "nph": [{"en": "so as [to] do sth.", "zh": "以便；为了"}],
+      "ntip": ["caught 是 catch 的过去式", "such an early train = so early a train（such + a/an + 形容词 + 名词 = so + 形容词 + a/an + 名词）", "反义词 late 也是形容词和副词同形"]
+    },
+    {
+      "no": 475, "w": "earth", "ipa": "/ɜːθ/", "star": true, "unit": "",
+      "senses": [{"pos": "n.", "zh": "地球；土，泥；大地"}],
+      "ex": [{"en": "My brother studies in a university and he knows a lot about the [Earth].", "zh": "我的哥哥在大学学习，他知道很多关于地球的事情。"}],
+      "tips": [{"title": "名师点拨", "lines": ["单指地球时要大写，表示其他意思不需要大写。"]}]
+    },
+    {
+      "no": 476, "w": "earthquake", "ipa": "/ˈɜːθkweɪk/", "star": true, "unit": "G8下U5",
+      "senses": [{"pos": "n.", "zh": "地震"}],
+      "ex": [{"en": "I was watching TV when the [earthquake] happened in Shanghai half a month ago.", "zh": "半个月前上海发生地震，当时我正在看电视。"}],
+      "nph": [{"en": "[typhoon]", "zh": "n. 台风"}],
+      "ntip": ["was watching … when …：正在做某事（过去进行时）的时候，另一件事发生了（when 从句用一般过去时）"]
+    },
+    {
+      "no": 477, "w": "easily", "ipa": "/ˈiːzəli/", "star": 3, "unit": "",
+      "senses": [{"pos": "adv.", "zh": "容易地"}],
+      "ex": [{"en": "With the help of the app, we found the address of the theatre [easily].", "zh": "在这款应用程序的帮助下，我们很容易找到了这家剧院的地址。"}],
+      "der": [{"w": "easy", "pos": "adj.", "zh": "容易的；不费力的"}]
+    },
+    {
+      "no": 478, "w": "east", "ipa": "/iːst/", "star": true, "unit": "G8下U1",
+      "senses": [{"pos": "adj.", "zh": "东方的；东部的"}, {"pos": "adv.", "zh": "向东；朝东"}, {"pos": "n.", "zh": "东；东方；东部"}],
+      "ex": [
+        {"en": "a bitter [east] wind", "zh": "一阵刺骨的东风"},
+        {"en": "The room faces [east].", "zh": "这间房朝东。"},
+        {"en": "There has been heavy rain in the [east] today.", "zh": "今天东边下了场大雨。"}
+      ],
+      "nph": [
+        {"en": "[west]", "zh": "西"},
+        {"en": "[north]", "zh": "北"},
+        {"en": "[south]", "zh": "南"},
+        {"en": "[northeast]", "zh": "东北"},
+        {"en": "[northwest]", "zh": "西北"},
+        {"en": "[southeast]", "zh": "东南"},
+        {"en": "[southwest]", "zh": "西南"}
+      ],
+      "ntip": ["英语先说南北，再说东西：中文“东北”是 northeast，“西南”是 southwest"]
+    },
+    {
+      "no": 479, "w": "easy", "ipa": "/ˈiːzi/", "star": true, "unit": "",
+      "senses": [{"pos": "adj.", "zh": "容易的，不费力的"}],
+      "ex": [{"en": "Nobody thought it [easy] to finish so much work in two days' time.", "zh": "没有人认为在两天之内完成这么多工作是件容易的事。"}],
+      "syn": ["simple"],
+      "ant": ["difficult; hard"],
+      "proverb": [
+        {"en": "Easier said than done.", "zh": "说起来容易做起来难。"},
+        {"en": "Easy come, easy go.", "zh": "来的容易，去的快。"}
+      ],
+      "nph": [{"en": "think it [easy] to do sth.", "zh": "认为做某事很容易（think it + 形容词 + to do，it 是形式宾语）"}]
+    },
+    {
+      "no": 480, "w": "eat", "ipa": "/iːt/", "star": false, "unit": "",
+      "forms": "ate /et/，eaten /ˈiːtn/",
+      "senses": [{"pos": "v.", "zh": "吃"}],
+      "ex": [{"en": "It's selfish of Jim to [eat] the whole cake and it's necessary for us to think more of others.", "zh": "吉姆真自私，吃了整个蛋糕。我们有必要多想想别人。"}],
+      "nph": [{"en": "It's selfish [of] sb. to do sth.", "zh": "某人做某事真自私（be + 形容词 + of sb. to do）"}],
+      "ntip": ["形容“人”的品质（kind, selfish, clever）用 It's + adj. + of sb. to do；说“这件事”怎么样（necessary, easy, important）用 It's + adj. + for sb. to do——例句前后两半正好各一个"]
+    },
+    {
+      "no": 481, "w": "economy", "ipa": "/ɪˈkɒnəmi/", "star": false, "unit": "G8下U2",
+      "senses": [{"pos": "n.", "zh": "经济"}],
+      "ex": [{"en": "The plan of our country is based on a rising [economy].", "zh": "我国的计划建立在不断发展的经济基础上。"}],
+      "der": [
+        {"w": "economic", "pos": "adj.", "zh": "经济的"},
+        {"w": "economical", "pos": "adj.", "zh": "节约的；实惠的"},
+        {"w": "economics", "pos": "n.", "zh": "经济学"},
+        {"w": "economist", "pos": "n.", "zh": "经济学家；经济专家"}
+      ],
+      "ntip": ["笔记里打了勾的重点：economic（经济的）和 economics（经济学）"]
+    },
+    {
+      "no": 482, "w": "education", "ipa": "/ˌedʒʊˈkeɪʃn/", "star": true, "unit": "G7上U3 G8上U4",
+      "senses": [{"pos": "n.", "zh": "教育"}],
+      "ex": [{"en": "His parents pay about 200,000 yuan for his college [education] in the UK each year.", "zh": "父母每年为他在英国的大学教育支付 20 万元左右。"}],
+      "der": [
+        {"w": "educate", "pos": "v.", "zh": "教育"},
+        {"w": "educational", "pos": "adj.", "zh": "教育的"},
+        {"w": "educator", "pos": "n.", "zh": "教育者（老师）"}
+      ],
+      "nph": [{"en": "pay some money [for] sth.", "zh": "为某物付钱"}]
+    },
+    {
+      "no": 483, "w": "educational", "ipa": "/ˌedʒʊˈkeɪʃənl/", "star": false, "unit": "",
+      "senses": [{"pos": "adj.", "zh": "教育的"}],
+      "ex": [{"en": "They hold readings, celebrations, book displays and [educational] events.", "zh": "他们举办读书会、庆祝活动、图书展示和教育活动。"}]
+    },
+    {
+      "no": 484, "w": "effect", "ipa": "/ɪˈfekt/", "star": false, "unit": "G8下U5",
+      "senses": [{"pos": "n.", "zh": "效果；影响；作用"}],
+      "ex": [
+        {"en": "The new medicine will have a good [effect] on his illness, won't it?", "zh": "这种新药会对他的病情有良好的效果，不是吗？"},
+        {"en": "Jane Goodall's Roots & Shoots has had a huge [effect] on global youth environmental action.", "zh": "珍妮·古道尔创办的“根与芽”组织，对全球青少年的环保行动产生了巨大影响。"}
+      ],
+      "der": [{"w": "effective", "pos": "adj.", "zh": "产生预期结果的；有效的"}],
+      "ph": [{"en": "special [effects]", "zh": "（电影或电视节目的）特技效果"}],
+      "nph": [{"en": "have a(n) … effect [on] sth.", "zh": "对……有……影响／效果"}]
+    },
+    {
+      "no": 485, "w": "effective", "ipa": "/ɪˈfektɪv/", "star": false, "unit": "G7下U2",
+      "senses": [{"pos": "adj.", "zh": "产生预期结果的；有效的"}],
+      "ex": [{"en": "This Chinese medicine proved to be highly [effective] in curing the cold.", "zh": "这种中药被证明对治疗感冒非常有效。"}],
+      "nph": [{"en": "prove to [be] …", "zh": "证明是……；结果是……（后面接形容词）"}]
+    }
+  ]
+}

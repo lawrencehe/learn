@@ -9,7 +9,7 @@
   no 书上序号  w 单词  ipa 音标  star 书上带 * 号（两颗 ** 写 2）  unit 教材单元（如 G6下U1）  forms 复数/变形说明
   senses [{pos, zh}]   ex 例句 [{en, zh}]，en 里用 [方括号] 标出考的那个词（填空题挖掉它）
   der 词形拓展 [{w, pos, zh}]   ph 常用词组 [{en, zh}]，可用 [方括号] 指定填空位置，不标则整条默写
-  syn 近义 / ant 反义 [文本]    tips [{title, lines}] 名师点拨    proverb {en, zh} 谚语
+  syn 近义 / ant 反义 [文本]    tips [{title, lines}] 名师点拨    proverb {en, zh} 谚语（多条时写成列表）
   nph 课堂笔记里补充的词/词组（格式同 ph，也会出题）   ntip 课堂笔记里的文字提示
 批次的 "quiz"：这批词的中考风格练习题（页面底部「练习」），8～12 道，题型混合、含误区和迁移：
   选择/判断 {type, q, opts, ans: 正确选项下标, why}；填空 {type, q, ans: [可接受答案…], placeholder, why}
@@ -91,8 +91,8 @@ def main():
             words_t.update(d["w"] for d in w.get("der", []))
             words_t.update(speech(x["en"]) for k in ("ph", "nph") for x in w.get(k, []))
             ex_t.update(speech(x["en"]) for x in w.get("ex", []))
-            if w.get("proverb"):
-                ex_t.add(w["proverb"]["en"])
+            pv = w.get("proverb") or []
+            ex_t.update(x["en"] for x in (pv if isinstance(pv, list) else [pv]))
         words_t -= ex_t
         overrides = {k.lower(): v for k, v in b.get("phonemes", {}).items()}
         size = 0
