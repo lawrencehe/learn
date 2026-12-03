@@ -1,5 +1,5 @@
 """把按书校对过的词条合并进 chinese/classical-150-words.html 的 wordsData 文本块。
-用法：python3 scripts/wenyan-merge.py [批次文件]（不带参数时只把词库同步到其他页面）
+用法：python3 scripts/wenyan-merge.py [批次文件]（不带参数时只把词库和学习记录代码同步到页面）
 批次文件格式：
   <序号> <字> <拼音> <书页码> ✓          （✓ 表示已按书校对）
   - {词性} [读音] 词义 | 例句 | 出处      （词性、读音可省；词性也可写复音词，如 {是故}）
@@ -39,4 +39,13 @@ for q in glob.glob('chinese/*.html'):
     c = t.index(TAG) + len(TAG); d = t.index('</script>', c)
     open(q, 'w', encoding='utf-8').write(t[:c] + txt + t[d:])
     print('已同步词库到', q)
+# 把学习记录代码（规则 + 客户端）内嵌进两个页面的 wy-sync 标记之间
+B, E = '/* wy-sync:begin（由 scripts/wenyan-merge.py 内嵌，勿手改） */\n', '/* wy-sync:end */'
+code = open('worker/wenyan-reduce.js', encoding='utf-8').read().replace('export function', 'function') + open('scripts/wenyan-client.js', encoding='utf-8').read()
+for q in glob.glob('chinese/*.html'):
+    t = open(q, encoding='utf-8').read()
+    if B not in t: continue
+    c = t.index(B) + len(B); d = t.index(E, c)
+    open(q, 'w', encoding='utf-8').write(t[:c] + code + t[d:])
+    print('已同步学习记录代码到', q)
 print('合并：', ' '.join(new[k][0].split()[1] for k in sorted(new)), '| 已校对', sum(v[0].endswith('✓') for v in base.values()), '/ 150')

@@ -10,6 +10,7 @@
       全对就写 --wrong ""。
   python3 scripts/vocab-admin.py backfill-hist [易错本卷号…] 用以前的做题记录补全“所有错过的题”（只补还没有的条目）
   python3 scripts/vocab-admin.py cancel <卷号>          打印了但不做的复习卷：撤销，批次重新显示到期
+  python3 scripts/vocab-admin.py wenyan [天数]          语文 150 实词：打卡、题库、错题记录（默认 3 天）
 """
 import json, sys, urllib.request, urllib.error
 from pathlib import Path
@@ -27,7 +28,7 @@ def token():
 
 
 def call(path, body=None):
-    req = urllib.request.Request(BASE + path, data=None if body is None else json.dumps(body).encode(),
+    req = urllib.request.Request((BASE if not path.startswith("/api/") else BASE[:-len("/api/vocab")]) + path, data=None if body is None else json.dumps(body).encode(),
                                  headers={"Authorization": "Bearer " + token(), "Content-Type": "application/json", "User-Agent": "vocab-admin"})
     try:
         with urllib.request.urlopen(req, timeout=30) as r:
@@ -112,6 +113,18 @@ def main():
             if id not in st["wrong"]: h["cleared"] = "?"
         r = call("/ops", {"ops": [{"op": "histset", "hist": hist}]})
         print(f"补全 {len(hist)} 条；现在共 {len(r['state'].get('hist', {}))} 条错题历史")
+    elif a[0] == "wenyan":
+        ev = call(f"/api/wenyan/events?days={int(a[1]) if len(a) > 1 else 3}")
+        for day in sorted(ev):
+            print(f"== {day}")
+            for e in ev[day]["ev"]:
+                print("  ", f"{'打卡' if e.get('on') else '取消打卡'} 第 {e['d']} 天" if e["op"] == "check" else f"清空 {e.get('what')}")
+            for r in ev[day]["runs"]:
+                print(f"   {'题库第 %s 天' % r['d'] if r['kind'] == 'day' else '错题重练'}：对 {r['right']}/{r['answered']}（共 {r['total']} 题），约 {round(r['sec'] / 60)} 分钟")
+                for w in r["wrong"]:
+                    print(f"      ✗ [{w['w']}] {w['q']}｜答案 {w['ans']}｜选了 {w['picked']}")
+        st = call("/api/wenyan/state")
+        print(f"打卡 {len(st['done'])}/40，题库 {len(st['quiz'])}/40，还没掌握的错题 {len(st['wrong'])}，错过的题共 {len(st['hist'])}")
     elif a[0] == "cancel":
         call("/ops", {"ops": [{"op": "cancel", "id": a[1]}]})
         print(f"已撤销 {a[1]}")

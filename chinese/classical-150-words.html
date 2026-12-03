@@ -80,6 +80,15 @@ p{margin:0}
 .eg{display:block;color:var(--ink)}
 @media (prefers-reduced-motion: reduce){.m{transition:none}.wc.flash{animation:none}}
 
+.wlist{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;margin-top:12px}
+.wi{border:1.5px solid var(--line);border-radius:10px;background:var(--surface)}
+.wi summary{cursor:pointer;list-style:none;display:flex;flex-wrap:wrap;gap:2px 10px;align-items:baseline;padding:8px 12px}
+.wi summary::-webkit-details-marker{display:none}
+.wi summary span{flex:1 1 200px;min-width:0;font-size:.95rem}
+.wi summary small{color:var(--muted);white-space:nowrap}
+.wiw{font-size:1.2rem;color:var(--accent)}
+.wib{padding:0 14px 10px;display:grid;gap:4px;font-size:.95rem}
+
 /* 词库 */
 .tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .tools input[type=search]{font:inherit;font-size:15px;padding:6px 12px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);flex:1 1 220px;min-width:0}
@@ -87,7 +96,7 @@ p{margin:0}
 .texts summary{cursor:pointer;color:var(--muted);font-size:.92rem}
 .texts .grid{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:8px;font-size:.9rem}
 .texts label{white-space:nowrap;cursor:pointer}
-.bank{display:grid;gap:8px;margin-top:12px}
+.bank{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}
 .bank details{border:1.5px solid var(--line);border-left:5px solid var(--c);border-radius:10px;background:var(--surface)}
 .bank summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-items:baseline;padding:8px 12px;flex-wrap:wrap}
 .bank summary::-webkit-details-marker{display:none}
@@ -214,7 +223,7 @@ document.getElementById('up-reset').addEventListener('click', function () {
 
 <section id="checkin">
   <h2>40 天打卡</h2>
-  <p class="muted">点日期看当天的新词和要复习的词，背完去 <a href="classical-150-quiz.html">题库</a> 做当天的题。学完点「完成打卡」，日期上会打 ✓（只保存在这台设备的浏览器里）。打开「自测模式」后意思会被遮住，先自己说，再点开对答案。</p>
+  <p class="muted">点日期看当天的新词和要复习的词，背完去 <a href="classical-150-quiz.html">题库</a> 做当天的题。学完点「完成打卡」，日期上会打 ✓。打开「自测模式」后意思会被遮住，先自己说，再点开对答案。</p>
   <div class="card" id="ck">
     <div class="days"></div>
     <div class="dayhead"><h3></h3><span class="src" data-role="pages"></span></div>
@@ -226,6 +235,19 @@ document.getElementById('up-reset').addEventListener('click', function () {
       <button type="button" class="btn" data-act="clear">清空打卡记录</button>
     </div>
     <div class="wcards"></div>
+  </div>
+</section>
+
+<section id="wrongbook">
+  <h2>错题本</h2>
+  <p class="muted">题库里答错的题都会记在这里。在题库的「错题重练」里再答对 2 次（要在不同的两天）就算掌握；又答错会重新算。</p>
+  <div class="card" id="wb">
+    <div class="tools">
+      <button type="button" class="btn" data-m="in"></button>
+      <button type="button" class="btn" data-m="out"></button>
+      <a class="btn primary" href="classical-150-quiz.html#wrongbook" style="text-decoration:none">去重练 →</a>
+    </div>
+    <div class="wlist"></div>
   </div>
 </section>
 
@@ -990,7 +1012,7 @@ document.getElementById('up-reset').addEventListener('click', function () {
 + 秦王不说 | 唐雎不辱使命
 - {名} 古代的一种文章体裁 | 爱莲说（题目） | 爱莲说
 88 素 sù 62 ✓
-- {名} 没有染色的丝绸 | 伏尸二人，流血五步，天下缟素，今日是也 | 唐雎不辱使命
+- {名} 没有染色的丝绢 | 伏尸二人，流血五步，天下缟素，今日是也 | 唐雎不辱使命
 - {形} 白色的 | 素湍绿潭，回清倒影 | 三峡
 - {形} 洁白的 | 纤纤擢素手，札札弄机杼 | 迢迢牵牛星
 - {形} 朴素 | 吾心独以俭素为美 | 训俭示康
@@ -1433,6 +1455,93 @@ const store = {
   get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
 };
+/* wy-sync:begin（由 scripts/wenyan-merge.py 内嵌，勿手改） */
+// 150 实词学习状态的唯一规则：Worker（wenyan-store.js）直接 import；两个页面里的同名函数由 scripts/wenyan-merge.py 从这里内嵌，勿在页面里改
+//   done  {第几天: 打卡日期}   quiz {第几天: {first:[对,总], last:[对,总], n 做完几遍, day 最近日期}}
+//   wrong {题目id: {left 还要答对几次, hit 最近一次答对的日期}}   同一天最多算答对一次
+//   hist  {题目id: {n, first, last, picked:[选错的], label:{w,n,type,q,ans,why}, cleared}}  永久保留
+function wyReduce(s, op) {
+  const day = op.day || '';
+  if (op.op === 'check') { if (op.on) s.done[op.d] ||= day; else delete s.done[op.d]; }
+  else if (op.op === 'clear') { if (op.what === 'done') s.done = {}; else if (op.what === 'quiz') s.quiz = {}; }
+  else if (op.op === 'quiz') {
+    const o = s.quiz[op.d] ||= { first: [op.r, op.t], n: 0 };
+    o.last = [op.r, op.t]; o.n++; o.day = day;
+  } else if (op.op === 'miss') {
+    s.wrong[op.id] = { left: 2, hit: '' };
+    const h = s.hist[op.id] ||= { n: 0, first: day, picked: [] };
+    h.n++; h.last = day; h.label = op.label; delete h.cleared;
+    if (op.picked && !h.picked.includes(op.picked)) h.picked = [...h.picked, op.picked].slice(-5);
+  } else if (op.op === 'hit') {
+    const w = s.wrong[op.id];
+    if (w && w.hit !== day) {
+      w.hit = day;
+      if (--w.left <= 0) { delete s.wrong[op.id]; if (s.hist[op.id]) s.hist[op.id].cleared = day; }
+    }
+  } else if (op.op === 'merge') {                // 以前只存在浏览器里的记录，日期不详
+    for (const d of op.done || []) s.done[d] ??= '';
+    for (const [d, v] of Object.entries(op.quiz || {})) s.quiz[d] ||= { first: v, last: v, n: 1, day: '' };
+  }
+  return s;
+}
+/* 学习记录：先写本机，再发到服务器；发不出去就留在本机，下次打开补发 */
+const WY = (() => {
+  const API = /^https?:$/.test(location.protocol) ? '/api/wenyan' : null;
+  const K = 'wy150-state', Q = 'wy150-pending';
+  const EMPTY = () => ({ done: {}, quiz: {}, wrong: {}, hist: {} });
+  const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  const today = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  let S = { ...EMPTY(), ...store.get(K, {}) }, mem = store.get(Q, []), busy = false;
+  const subs = [];
+  const pend = () => store.get(Q, mem), setPend = v => { mem = v; store.set(Q, v); };
+  const changed = () => { store.set(K, S); subs.forEach(f => f()); };
+  const adopt = st => { S = { ...EMPTY(), ...st }; pend().forEach(op => wyReduce(S, JSON.parse(JSON.stringify(op)))); changed(); };
+  async function flush() {
+    if (!API || busy) return;
+    busy = true;
+    try {
+      let ops;
+      while ((ops = pend().slice(0, 100)).length) {
+        const r = await fetch(API + '/ops', { method: 'POST', redirect: 'error', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ops }) });
+        if (!r.ok) throw 0;
+        const st = (await r.json()).state, sent = new Set(ops.map(o => o.uid));
+        setPend(pend().filter(o => !sent.has(o.uid)));
+        adopt(st);
+      }
+    } catch (e) {}
+    busy = false;
+  }
+  async function pull() {
+    if (!API) return;
+    await flush();
+    try { const r = await fetch(API + '/state', { cache: 'no-store', redirect: 'error' }); if (r.ok) adopt(await r.json()); } catch (e) {}
+  }
+  function send(...ops) {
+    ops = ops.map(o => ({ uid: uid(), day: today(), at: Date.now(), ...o }));
+    ops.forEach(o => wyReduce(S, JSON.parse(JSON.stringify(o))));
+    // 同一次做题只需要补发最新的一份
+    const runs = new Set(ops.filter(o => o.op === 'run').map(o => o.run.id));
+    if (API) setPend([...pend().filter(o => busy || o.op !== 'run' || !runs.has(o.run.id)), ...ops]);
+    changed(); flush();
+  }
+  if (!store.get('wy150-merged', 0)) {
+    store.set('wy150-merged', 1);
+    const done = store.get('wy150-done', []), quiz = store.get('wy150-quiz', {});
+    if (done.length || Object.keys(quiz).length) send({ op: 'merge', done, quiz });
+  }
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) pull(); });
+  window.addEventListener('online', pull);
+  return { get s() { return S; }, send, pull, uid, today, on: f => subs.push(f) };
+})();
+/* 错题列表（两个页面共用） */
+const wyMd = s => s ? `${+s.slice(5, 7)}月${+s.slice(8)}日` : '';
+const wyWrongHTML = mode => {
+  const s = WY.s, ids = Object.keys(s.hist).filter(id => !!s.wrong[id] === (mode === 'in'));
+  ids.sort((a, b) => (s.hist[b].last || '').localeCompare(s.hist[a].last || '') || s.hist[b].n - s.hist[a].n);
+  return ids.length ? ids.map(id => { const h = s.hist[id], l = h.label; return `<details class="wi"><summary><b class="wiw">${esc(l.w)}</b><span>${esc(l.type === '相同一项' ? '意思相同的一项：' + l.ans : l.q)}</span><small>错 ${h.n} 次${s.wrong[id] ? ` · 还要答对 ${s.wrong[id].left} 次` : ''}</small></summary><div class="wib"><p>正确答案：<b>${esc(l.ans)}</b></p>${h.picked.length ? `<p>我选过：${h.picked.map(esc).join('；')}</p>` : ''}<p class="muted">${esc(l.why)}</p><p class="muted">最近一次错：${wyMd(h.last)}${h.cleared ? ` · ${wyMd(h.cleared)}掌握` : ''}</p></div></details>`; }).join('')
+    : `<p class="muted">${mode === 'in' ? '错题本是空的。' : '还没有已掌握的错题。'}</p>`;
+};
+/* wy-sync:end */
 
 /* ---------- 数据：考纲 150 词（序号、页码按书目录） ---------- */
 const WORDS = [];
@@ -1524,14 +1633,18 @@ const tierStar = x => `<span class="star" style="--c:${x.c}">${TIERS.find(t => t
   const daysBox = root.querySelector('.days'), head = root.querySelector('.dayhead h3'), pages = root.querySelector('[data-role="pages"]'),
         rev = root.querySelector('.review'), cards = root.querySelector('.wcards'), prog = root.querySelector('[data-role="prog"]');
   const btn = a => root.querySelector(`[data-act="${a}"]`);
-  const KEY = 'wy150-done';
-  let done = new Set(store.get(KEY, []));
+  const done = { has: d => d in WY.s.done, get size() { return Object.keys(WY.s.done).length; } };
   daysBox.innerHTML = DAYS.map((_, d) => `<button type="button" class="day" data-d="${d + 1}" aria-label="第 ${d + 1} 天">${d + 1}</button>`).join('');
   const firstTodo = () => { for (let d = 1; d <= 40; d++) if (!done.has(d)) return d; return 40; };
   let S = { day: firstTodo(), test: false };
   const card = x => `<div class="wc" style="--c:${x.c}" id="wc-${x.n}"><div class="h"><span class="w">${x.w}</span><span class="py">${x.py}</span>${tierStar(x)}${okBadge(x)}<span class="pg">考纲第 ${x.n} 号 · 书第 ${x.pg} 页</span></div><ol>${x.s.map(s => senseHTML(x, s)).join('')}</ol></div>`;
-  const draw = () => {
+  const marks = () => {
     [...daysBox.children].forEach(b => { const d = +b.dataset.d; b.classList.toggle('done', done.has(d)); b.classList.toggle('sel', d === S.day); });
+    btn('done').textContent = done.has(S.day) ? '✓ 已完成（点击取消）' : '完成打卡';
+    prog.textContent = `已完成 ${done.size} / 40 天`;
+  };
+  const draw = () => {
+    marks();
     const ws = DAYS[S.day - 1];
     head.textContent = `第 ${S.day} 天 · 新词：${ws.map(x => x.w).join('、')}`;
     pages.textContent = `书第 ${[...new Set(ws.map(x => x.pg))].sort((a, b) => a - b).join('、')} 页`;
@@ -1541,9 +1654,10 @@ const tierStar = x => `<span class="star" style="--c:${x.c}">${TIERS.find(t => t
     cards.innerHTML = ws.map(card).join('');
     cards.classList.toggle('test', S.test);
     btn('test').textContent = `自测模式：${S.test ? '开' : '关'}`; btn('test').classList.toggle('on', S.test);
-    btn('done').textContent = done.has(S.day) ? '✓ 已完成（点击取消）' : '完成打卡';
-    prog.textContent = `已完成 ${done.size} / 40 天`;
   };
+  let touched = false;                       // 还没点过任何东西时，读到最新记录后自动跳到该学的那天
+  root.addEventListener('click', () => { touched = true; }, true);
+  WY.on(() => { if (!touched && S.day !== firstTodo()) { S.day = firstTodo(); draw(); } else marks(); });
   daysBox.onclick = e => { const b = e.target.closest('.day'); if (!b) return; S.day = +b.dataset.d; draw(); };
   rev.onclick = e => {
     const b = e.target.closest('.chip'); if (!b) return;
@@ -1555,9 +1669,9 @@ const tierStar = x => `<span class="star" style="--c:${x.c}">${TIERS.find(t => t
   };
   cards.onclick = e => { const m = e.target.closest('.m'); if (m && S.test) m.classList.add('seen'); };
   btn('test').onclick = () => { S.test = !S.test; draw(); };
-  btn('done').onclick = () => { done.has(S.day) ? done.delete(S.day) : done.add(S.day); store.set(KEY, [...done]); draw(); };
-  btn('clear').onclick = () => { if (!done.size || !confirm('确定清空全部 40 天的打卡记录吗？')) return; done = new Set(); store.set(KEY, []); S.day = 1; draw(); };
-  const reset = () => { S = { day: firstTodo(), test: false }; draw(); };
+  btn('done').onclick = () => WY.send({ op: 'check', d: S.day, on: !done.has(S.day) });
+  btn('clear').onclick = () => { if (!done.size || !confirm('确定清空全部 40 天的打卡记录吗？')) return; S.day = 1; draw(); WY.send({ op: 'clear', what: 'done' }); };
+  const reset = () => { S = { day: firstTodo(), test: false }; draw(); touched = false; };
   resets.push(reset); reset();
 }
 
@@ -1594,6 +1708,23 @@ const tierStar = x => `<span class="star" style="--c:${x.c}">${TIERS.find(t => t
   const reset = () => { S = INIT(); root.querySelector('.texts').open = false; draw(); };
   resets.push(reset); reset();
 }
+
+/* ---------- 错题本 ---------- */
+{
+  const root = document.getElementById('wb'), list = root.querySelector('.wlist');
+  let mode = 'in';
+  const draw = () => {
+    const s = WY.s, nIn = Object.keys(s.hist).filter(id => s.wrong[id]).length;
+    root.querySelectorAll('[data-m]').forEach(b => { b.classList.toggle('on', b.dataset.m === mode); b.textContent = b.dataset.m === 'in' ? `还没掌握 ${nIn}` : `已掌握 ${Object.keys(s.hist).length - nIn}`; });
+    list.innerHTML = wyWrongHTML(mode);
+  };
+  root.addEventListener('click', e => { const b = e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; draw(); } });
+  WY.on(draw);
+  const reset = () => { mode = 'in'; draw(); };
+  resets.push(reset); reset();
+}
+
+WY.pull();
 
 /* ---------- 练习题 ---------- */
 const D = t => `<em class="dot">${t}</em>`;

@@ -10,9 +10,9 @@
     "html_handling": "drop-trailing-slash",
     "not_found_handling": "404-page"
   },
-  // 中考词汇学习记录：一个 Durable Object（SQLite 存储）保存复习记录、易错本、每天的做题结果和纸质卷
-  "durable_objects": { "bindings": [{ "name": "VOCAB", "class_name": "VocabStore" }] },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VocabStore"] }],
+  // 学习记录：VOCAB 中考词汇（复习、易错本、做题结果、纸质卷），WENYAN 150 实词（打卡、题库、错题）
+  "durable_objects": { "bindings": [{ "name": "VOCAB", "class_name": "VocabStore" }, { "name": "WENYAN", "class_name": "WenyanStore" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VocabStore"] }, { "tag": "v2", "new_sqlite_classes": ["WenyanStore"] }],
   "routes": [{ "pattern": "up.yiwei.website", "custom_domain": true }],
   "workers_dev": false
 }
