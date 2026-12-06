@@ -39,6 +39,7 @@ def speech(s):
     s = re.sub(r"\bsb\.", "somebody", s)
     s = re.sub(r"\bsth\.", "something", s)
     s = s.replace(" = ", ", ").replace(" / ", ", ").replace("……", " ").replace("…", " ")
+    s = re.sub(r"(\w)/(\w)", r"\1 or \2", s)   # be/get → be or get
     s = re.sub(r"[()]", "", s)
     return re.sub(r"\s+", " ", s).strip()
 

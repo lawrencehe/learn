@@ -1,0 +1,203 @@
+{
+  "date": "2026-12-06",
+  "pages": "p86-89",
+  "quiz": [
+    {"type": "选择", "q": "The song is familiar ______ every student in our school.", "opts": ["with", "to", "for"], "ans": 1, "why": "主语是“物”（the song），用 sth. be familiar <b>to</b> sb.：某物为某人所熟悉（#561 familiar 的常用词组）。"},
+    {"type": "选择", "q": "I'm new here, so I'm not familiar ______ this city.", "opts": ["with", "to", "at"], "ans": 0, "why": "主语是“人”（I），用 sb. be familiar <b>with</b> sth.：某人熟悉某物。和上一题对比：人 + with + 物，物 + to + 人。"},
+    {"type": "选择", "q": "Hangzhou is famous ______ the West Lake.", "opts": ["for", "as", "of"], "ans": 0, "why": "be famous for 因……而出名，后面接出名的原因（#563 famous 的常用词组）。"},
+    {"type": "选择", "q": "You will fail the exam ______ you work harder.", "opts": ["unless", "if", "because"], "ans": 0, "why": "unless = if … not：除非你更努力，否则会不及格（#558 fail 的例句：unless you practise = if you don't practise）。"},
+    {"type": "填空", "q": "He tried many times but ______ (fail) to pass the driving test.", "ans": ["failed"], "placeholder": "用 fail 的适当形式", "why": "fail to do sth. 没能做成某事（#558 fail 的课堂笔记）。tried 是过去时，所以用 failed。"},
+    {"type": "填空", "q": "Failure is the mother of ______ (succeed).", "ans": ["success"], "placeholder": "用 succeed 的适当形式", "why": "of 后面用名词：succeed（v.）→ success（n. 成功）。失败是成功之母（#558 fail 的反义词和课堂笔记）。"},
+    {"type": "选择", "q": "My family ______ all watching TV in the living room now.", "opts": ["is", "are", "am"], "ans": 1, "why": "有 all，说的是家里的每个人在看电视，family 看作成员，谓语用复数 are。如果说“我家是个大家庭”，看作整体用 is（#562 family 的名师点拨）。"},
+    {"type": "选择", "q": "Tom runs ______ faster than his brother.", "opts": ["very", "much", "more"], "ans": 1, "why": "修饰比较级用 even / far / much / a little / still，不能用 very（#565 far 的课堂笔记）。faster 已经是比较级，不能再加 more。"},
+    {"type": "填空", "q": "Please ______ (fast) your seat belt before the car starts.", "ans": ["fasten"], "placeholder": "用 fast 的适当形式", "why": "要一个动词“系”：fasten（#571 fasten），注意 t 不发音。fast 是“快的；快地”。"},
+    {"type": "填空", "q": "The old man was so tired that he fell ______ as soon as he lay down.", "ans": ["asleep"], "placeholder": "填一个词", "why": "fall asleep 入睡（#560 fall 的常用词组）。fall 的过去式是 fell。"},
+    {"type": "选择", "q": "The people there didn't allow them ______ a factory near the river.", "opts": ["build", "to build", "building"], "ans": 1, "why": "allow sb. to do sth. 允许某人做某事（#557 factory 的课堂笔记）。"},
+    {"type": "判断", "q": "fall 作名词表示“秋季”是美式英语，英式英语常用 autumn。", "opts": ["对", "错"], "ans": 0, "why": "书上写的是 n.〈美〉秋季，笔记里补了 autumn（#560 fall）。两个都要会：in the fall of 2024 = in the autumn of 2024。"}
+  ],
+  "words": [
+    {
+      "no": 554, "w": "fable", "ipa": "/ˈfeɪbl/", "star": false, "unit": "",
+      "senses": [{"pos": "n.", "zh": "寓言"}],
+      "ex": [{"en": "Class, I'm going to tell you a [fable].", "zh": "同学们，我要给你们讲一则寓言。"}]
+    },
+    {
+      "no": 555, "w": "face", "ipa": "/feɪs/", "star": true, "unit": "",
+      "senses": [{"pos": "n.", "zh": "脸，面孔"}, {"pos": "v.", "zh": "面对"}],
+      "ex": [
+        {"en": "Fancy is a pleasant girl with a cheerful [face]. She is a good friend of mine.", "zh": "范西是一个可爱的女孩，她脸上总是洋溢着喜悦。她是我的好朋友。"},
+        {"en": "The British government is [faced] with a sharp increase in refugee issues.", "zh": "英国政府面临着难民问题的急剧增加。"}
+      ],
+      "nph": [
+        {"en": "[cheerful]", "zh": "adj. 快乐的；高兴的（= happy = delighted）"},
+        {"en": "be [faced] with …", "zh": "面临（问题等）"}
+      ]
+    },
+    {
+      "no": 556, "w": "fact", "ipa": "/fækt/", "star": true, "unit": "G6下U4",
+      "senses": [{"pos": "n.", "zh": "事实；现实；实际情况"}],
+      "ex": [{"en": "The [fact] that I didn't have enough experience was really a big disadvantage.", "zh": "我没有足够的经验，这确实是一个很大的劣势。"}],
+      "ph": [{"en": "in [fact]", "zh": "事实上；实际上"}],
+      "nph": [{"en": "[advantage]", "zh": "n. 优势（dis- 表示相反：disadvantage 劣势）"}],
+      "ntip": ["In fact, … 常放句首，≈ Actually, …", "The fact that …：that 后面的句子说明“事实”的内容"]
+    },
+    {
+      "no": 557, "w": "factory", "ipa": "/ˈfæktəri/", "star": true, "unit": "G8上U1",
+      "forms": "复 factories",
+      "senses": [{"pos": "n.", "zh": "工厂"}],
+      "ex": [{"en": "The people there did not allow them to set up a [factory] so as not to pollute the water in the river.", "zh": "为防止污染河水，那里的人不允许他们在那儿建立工厂。"}],
+      "nph": [{"en": "allow sb. [to] do sth.", "zh": "允许某人做某事"}]
+    },
+    {
+      "no": 558, "w": "fail", "ipa": "/feɪl/", "star": true, "unit": "G7上U1",
+      "senses": [{"pos": "v.", "zh": "失败；不及格"}],
+      "ex": [
+        {"en": "Hollywood was on strike because labor and management [failed] to reach a new deal.", "zh": "由于劳方和资方未能达成新的协议，好莱坞陷入了停工状态。"},
+        {"en": "You will [fail] the English exam unless you practise it more after class. = You will fail the English exam if you don't practise it more after class.", "zh": "如果课后不多练习，你英语考试会不及格。"},
+        {"en": "Your brother [failed] the English test last week, didn't he?", "zh": "上周你弟弟的英语考试不及格，是吗？"}
+      ],
+      "der": [{"w": "failure", "pos": "n.", "zh": "失败"}],
+      "ant": ["pass; succeed"],
+      "nph": [
+        {"en": "fail [to] do sth.", "zh": "没能做成某事（fail sth. 某事失败、不及格）"},
+        {"en": "be on [strike]", "zh": "罢工；停工"},
+        {"en": "[success]", "zh": "n. 成功（succeed v. 成功）"}
+      ],
+      "ntip": ["unless = if … not：unless you practise = if you don't practise"]
+    },
+    {
+      "no": 559, "w": "fair", "ipa": "/feə(r)/", "star": true, "unit": "G6下U1",
+      "senses": [{"pos": "adj.", "zh": "公平的，合理的；（头发或皮肤）浅色的；白皙的"}, {"pos": "n.", "zh": "集市"}],
+      "ex": [
+        {"en": "She tries to be [fair] to all her employees.", "zh": "她尽量公平对待所有雇员。"},
+        {"en": "She had [fair] skin that burned easily in the sun.", "zh": "她皮肤白皙，在阳光下容易晒伤。"},
+        {"en": "A book [fair] is held here each year.", "zh": "每年这里都要举办书展。"}
+      ],
+      "ant": ["unfair"],
+      "nph": [{"en": "be [fair] to sb.", "zh": "公平对待某人"}],
+      "ntip": ["unfair 不公平的", "A book fair is held …：被动语态，书展“被举办”"]
+    },
+    {
+      "no": 560, "w": "fall", "ipa": "/fɔːl/", "star": true, "unit": "G6上U4",
+      "forms": "fell /fel/，fallen /ˈfɔːlən/",
+      "senses": [{"pos": "v.", "zh": "落下；降落；（突然）倒下；跌倒"}, {"pos": "n.", "zh": "〈美〉秋季"}],
+      "ex": [
+        {"en": "The leaves will [fall] from the trees.", "zh": "树叶会从树上落下。"},
+        {"en": "He was elected a judge in the [fall] of 2024.", "zh": "他于 2024 年秋天当选为法官。"}
+      ],
+      "ph": [
+        {"en": "fall [asleep]", "zh": "入睡"},
+        {"en": "fall [ill]", "zh": "生病"},
+        {"en": "fall [off]", "zh": "（从……）掉下"}
+      ],
+      "proverb": {"en": "A fall into a pit, a gain in your wit.", "zh": "吃一堑，长一智。"},
+      "nph": [
+        {"en": "[autumn]", "zh": "n. 秋季（英式；美式用 fall）"},
+        {"en": "be [elected] …", "zh": "被选为……"}
+      ],
+      "ntip": ["fall asleep：倒头就睡"]
+    },
+    {
+      "no": 561, "w": "familiar", "ipa": "/fəˈmɪliə(r)/", "star": true, "unit": "G8上U6",
+      "senses": [{"pos": "adj.", "zh": "熟悉的"}],
+      "ex": [
+        {"en": "Since you have been in Beijing for many years, you must be quite [familiar] with the city.", "zh": "既然你已经在北京待了很多年，你一定很熟悉这座城市。"},
+        {"en": "Pan Zhanle is a world-famous sports star. His name is [familiar] to almost everybody in China.", "zh": "潘展乐是世界著名的体育明星。他的名字在中国家喻户晓。"}
+      ],
+      "ph": [
+        {"en": "sb. be/get familiar [with] sth.", "zh": "某人对某事熟悉；通晓"},
+        {"en": "sth. be familiar [to] sb.", "zh": "某事为某人所熟悉"}
+      ],
+      "ant": ["unfamiliar"],
+      "ntip": ["人 + be familiar with + 物；物 + be familiar to + 人"]
+    },
+    {
+      "no": 562, "w": "family", "ipa": "/ˈfæməli/", "star": true, "unit": "",
+      "forms": "复 families",
+      "senses": [{"pos": "n.", "zh": "家庭；家族；家人"}],
+      "ex": [{"en": "I will take a holiday with my [family] as I finish all the exams.", "zh": "考试一结束，我就会与家人一起去度假。"}],
+      "tips": [{"title": "名师点拨", "lines": [
+        "family 是常考单词，所以学生一定要正确使用这个词。",
+        "1) family 若被看作整体时，后接单数动词。",
+        "2) family 若被看作组成该集体的各个成员时，后接复数动词。",
+        "例如：The family is a very happy one. 这户人家很幸福。",
+        "The family are very pleased about the news. 全家人对此消息感到非常高兴。"
+      ]}],
+      "ntip": ["as I finish … 里的 as = when：当……时；一……就"]
+    },
+    {
+      "no": 563, "w": "famous", "ipa": "/ˈfeɪməs/", "star": 3, "unit": "",
+      "senses": [{"pos": "adj.", "zh": "著名的"}],
+      "ex": [{"en": "We are surprised to learn of/about the death of the [famous] French actor.", "zh": "我们惊讶地获悉那位法国著名影星的死讯。"}],
+      "der": [{"w": "infamous", "pos": "adj.", "zh": "声名狼藉的；臭名远扬的"}],
+      "ph": [{"en": "be famous [for]", "zh": "以……而著名"}],
+      "syn": ["well-known"]
+    },
+    {
+      "no": 564, "w": "fan", "ipa": "/fæn/", "star": false, "unit": "",
+      "senses": [{"pos": "n.", "zh": "（电影、运动等的）迷；热心的爱好者（支持者）；扇子"}],
+      "ex": [{"en": "His [fans] are satisfied with his latest work.", "zh": "他的粉丝对他的新作感到满意。"}],
+      "ntip": ["fans 的音译就是“粉丝”"]
+    },
+    {
+      "no": 565, "w": "far", "ipa": "/fɑː(r)/", "star": false, "unit": "",
+      "forms": "比较级 farther /ˈfɑːðə(r)/，最高级 farthest /ˈfɑːðɪst/；或比较级 further /ˈfɜːðə(r)/，最高级 furthest /ˈfɜːðɪst/",
+      "senses": [{"pos": "adj.", "zh": "远的"}, {"pos": "adv.", "zh": "远"}],
+      "ex": [
+        {"en": "It was [far] from my home.", "zh": "那个地方离我家很远。"},
+        {"en": "Mr. Lin gave us the [further] information about the competition by email just now.", "zh": "林先生刚刚通过电子邮件给我们发来了关于比赛的进一步信息。"},
+        {"en": "Tom checked his homework [far] more carefully than me.", "zh": "汤姆检查作业比我仔细得多。"}
+      ],
+      "ph": [{"en": "far [away] (from)", "zh": "（离……）遥远"}],
+      "ant": ["near"],
+      "nph": [{"en": "be [close] to", "zh": "离……近（close adj. 近的）"}],
+      "ntip": ["even / far / much / a little / still + 比较级 + than：far more carefully than me 比我仔细得多", "further 还有“进一步的”意思：further information"]
+    },
+    {
+      "no": 566, "w": "fare", "ipa": "/feə(r)/", "star": true, "unit": "",
+      "senses": [{"pos": "n.", "zh": "票价；费用"}],
+      "ex": [{"en": "What's the first-class [fare] from Chicago to Los Angeles?", "zh": "从芝加哥到洛杉矶的头等舱费用是多少？"}],
+      "nph": [
+        {"en": "ticket [fare]", "zh": "票价"},
+        {"en": "[fee]", "zh": "n. 费用（学费、服务费等）"}
+      ],
+      "ntip": ["fare 指乘车、船、飞机的钱；fee 指学费、服务费这类费用"]
+    },
+    {
+      "no": 567, "w": "farm", "ipa": "/fɑːm/", "star": true, "unit": "",
+      "senses": [{"pos": "n.", "zh": "农场，农庄"}],
+      "ex": [{"en": "Uncle Tom is a farmer. He keeps many sheep on his [farm] and leads a happy life.", "zh": "汤姆叔叔是个农民。他在农场养了许多羊，且过着幸福的生活。"}],
+      "der": [{"w": "farmer", "pos": "n.", "zh": "农民，农夫"}],
+      "ntip": ["on his farm：“在农场”用介词 on（同第 3 批 #230 cabbage）"]
+    },
+    {
+      "no": 568, "w": "farmer", "ipa": "/ˈfɑːmə(r)/", "star": true, "unit": "",
+      "senses": [{"pos": "n.", "zh": "农民，农夫"}],
+      "ex": [{"en": "The [farmer] looked sadly at the flooded field and he became sadder and sadder.", "zh": "这个农民忧郁地望着被洪水淹没的田地，他变得越来越悲伤。"}],
+      "ntip": ["sadder and sadder：比较级 and 比较级，“越来越……”"]
+    },
+    {
+      "no": 569, "w": "fashion", "ipa": "/ˈfæʃn/", "star": true, "unit": "G8下U4",
+      "senses": [{"pos": "n.", "zh": "时尚"}],
+      "ex": [{"en": "Don't easily follow a [fashion]. Being yourself is the best rule.", "zh": "不要轻易跟风（跟着时尚走），做你自己是最好的准则。"}],
+      "der": [{"w": "fashionable", "pos": "adj.", "zh": "流行的；时髦的"}]
+    },
+    {
+      "no": 570, "w": "fast", "ipa": "/fɑːst/", "star": 2, "unit": "",
+      "senses": [{"pos": "adj.", "zh": "快的，迅速的"}, {"pos": "adv.", "zh": "快地，迅速地"}],
+      "ex": [
+        {"en": "Simon is a [fast] runner. John runs even faster. But Liu Xiang runs fastest.", "zh": "西蒙跑得很快。约翰跑得更快。但刘翔跑得最快。"},
+        {"en": "That clock's an hour [fast].", "zh": "那个钟快了一个小时。"}
+      ],
+      "ant": ["slow; slowly"],
+      "ntip": ["a fast runner 里 fast 是形容词；runs even faster / runs fastest 里是副词。fast 是形容词、副词同形的 6 个词之一（见第 5 批 #474 early 的名师点拨）"]
+    },
+    {
+      "no": 571, "w": "fasten", "ipa": "/ˈfɑːsn/", "star": false, "unit": "",
+      "senses": [{"pos": "v.", "zh": "系；扎"}],
+      "ex": [{"en": "She got quickly into her car and [fastened] the seat-belt.", "zh": "她迅速钻进她的车里并系紧安全带。"}],
+      "nph": [{"en": "[shoelaces]", "zh": "n. 鞋带（复数；fasten one's shoelaces 系鞋带）"}],
+      "ntip": ["fasten 里的 t 不发音"]
+    }
+  ]
+}
