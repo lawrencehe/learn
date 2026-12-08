@@ -590,7 +590,8 @@ const PLAN = [
   { word: true, ph: true },                        // 第 4 次（第 7 天）
   { word: true },                                  // 第 5 次起（第 15、30、60、120 天）
 ];
-const PLAN_TEXT = `每批每次最多 ${CAP} 题。单词每次都考；第 1、2 次再轮流抽衍生词、词组和课堂笔记（两次合起来尽量都考到）；第 3、4 次：单词 + 词组；第 5 次起：只考单词。答错的都进易错本。`;
+const DAY_CAP = 40;   // 一次复习（所有勾选的批次加起来）最多几题
+const PLAN_TEXT = `一次复习最多 ${DAY_CAP} 题：几批同时到期时按批分配，新学的批次分得多，复习过多轮的分得少；以前错过的题优先抽，其余每次接着上次往下抽。每批最多 ${CAP} 题。单词每次都考；第 1、2 次再轮流抽衍生词、词组和课堂笔记（两次合起来尽量都考到）；第 3、4 次：单词 + 词组；第 5 次起：只考单词。答错的都进易错本。`;
 const R_INIT = () => ({ day: todayStr(), sel: null, auto: true, types: { ...TYPES_INIT } });
 let R = R_INIT();
 function status(b) {
@@ -611,8 +612,9 @@ function status(b) {
 function drawReview() {
   $('day').value = R.day;
   if (!R.sel) R.sel = new Set(BATCHES.filter(b => status(b).due).map(b => b.date));
+  PLANNED = planSession();
   const rows = BATCHES.map(b => {
-    const st = status(b), n = R.sel.has(b.date) ? batchItems(b).length : 0;
+    const st = status(b), n = R.sel.has(b.date) ? (PLANNED.get(b.date) || []).length : 0;
     return `<label class="bt${st.due ? ' due' : ''}${st.paper ? ' paper' : ''}"><input type="checkbox" data-date="${b.date}"${R.sel.has(b.date) ? ' checked' : ''}>
       <b>${md(b.date)}</b><span>第 ${b.idx} 批 · ${range(b)} · ${b.words.length} 词</span><span class="st">${st.txt}</span>${n ? `<span class="muted small">· ${n} 题</span>` : ''}</label>`;
   });
@@ -641,7 +643,37 @@ const batchItems = b => {
   const start = ((round - 1) * slots) % extras.length;
   return [...core, ...Array.from({ length: slots }, (_, i) => extras[(start + i) % extras.length])].slice(0, CAP);
 };
-const sessionItems = () => BATCHES.filter(b => R.sel.has(b.date)).flatMap(batchItems);
+// 按每天上限 DAY_CAP 给勾选的批次分配题数，并挑出具体题目
+const WEIGHT = r => r <= 1 ? 3 : r === 2 ? 2 : r <= 4 ? 1.5 : 1;
+function planSession() {
+  const sel = BATCHES.filter(b => R.sel.has(b.date));
+  const pools = sel.map(b => {
+    const round = Math.max(status(b).round || 1, 1);
+    // 这一轮允许的全部题（不截断），错过的题从这里优先挑
+    const all = R.auto ? b.words.flatMap(w => itemsFor(w, PLAN[Math.min(round, 5)])) : [];
+    return { b, round, items: batchItems(b), all };
+  });
+  if (!R.auto || pools.reduce((n, p) => n + p.items.length, 0) <= DAY_CAP) return new Map(pools.map(p => [p.b.date, p.items]));
+  const W = pools.reduce((n, p) => n + WEIGHT(p.round), 0);
+  const q = pools.map(p => Math.min(p.items.length, Math.max(4, Math.round(DAY_CAP * WEIGHT(p.round) / W))));
+  const sum = () => q.reduce((a, b) => a + b, 0);
+  while (sum() > DAY_CAP) { const i = q.indexOf(Math.max(...q)); q[i]--; }
+  for (let k = 0; sum() < DAY_CAP && k < 200; k++) {                 // 还有名额：给还有题没抽到、权重最高的批次
+    const i = pools.map((p, j) => q[j] < p.items.length ? j : -1).filter(j => j >= 0)
+      .sort((a, b) => WEIGHT(pools[b].round) / (q[b] + 1) - WEIGHT(pools[a].round) / (q[a] + 1))[0];
+    if (i === undefined) break; q[i]++;
+  }
+  const hist = STORE.hist || {};
+  return new Map(pools.map((p, i) => {
+    const ever = p.all.filter(it => hist[it.id] || STORE.wrong[it.id]);   // 错过的题优先
+    const rest = p.items.filter(it => !ever.includes(it));
+    const start = rest.length ? ((p.round - 1) * q[i]) % rest.length : 0;   // 其余的每轮接着往下抽
+    const rot = [...rest.slice(start), ...rest.slice(0, start)];
+    return [p.b.date, [...ever, ...rot].slice(0, q[i])];
+  }));
+}
+let PLANNED = new Map();
+const sessionItems = () => [...PLANNED.values()].flat();
 $('batches').onchange = e => { const d = e.target.dataset.date; if (d) { R.touched = true; e.target.checked ? R.sel.add(d) : R.sel.delete(d); drawReview(); } };
 $('types').onclick = e => { const b = e.target.closest('#mode button'); if (b) { R.auto = b.dataset.v === 'auto'; drawReview(); } };
 $('types').onchange = e => { const k = e.target.dataset.type; if (k) { R.types[k] = e.target.checked; drawReview(); } };
