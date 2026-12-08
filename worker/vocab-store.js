@@ -8,7 +8,7 @@
 //   GET  events?days=14           → {日期: [记录…]}
 //   GET  sheet/<卷号>              → 纸质卷
 //   POST ops {ops: [...]}          → 依次执行，返回 {state, id?}
-//     {op:'miss', id, day?, typed?, retry?}  {op:'hit', id, day?}  {op:'histset', hist}  {op:'log', batch, day, base}  {op:'merge', log, wrong}
+//     {op:'miss', id, day?, typed?, retry?}  {op:'hit', id, day?}  {op:'histset', hist}  {op:'histpatch', patch: {id: 字段}}  {op:'log', batch, day, base}  {op:'merge', log, wrong}
 //     {op:'event', event}    {op:'sheet', sheet} → 返回卷号    {op:'grade', id, wrong:[题号], typed:{题号:写的答案}, day?, force?}  {op:'cancel', id}
 import { DurableObject } from 'cloudflare:workers';
 
@@ -47,7 +47,7 @@ export class VocabStore extends DurableObject {
         s.wrong[id] = 2;
         const h = s.hist[id] ||= { n: 0, first: day, typed: [] };
         if (count) h.n++;                                // 同一次复习里重做又错，不重复计数
-        if (!h.first || day < h.first) h.first = day;
+        if (h.first && day < h.first) h.first = day;      // first 为空 = 早于记录开始，保持不变
         if (!h.last || day > h.last) h.last = day;
         delete h.cleared;
         if (typed && !h.typed.includes(typed)) h.typed = [...h.typed, typed].slice(-5);
@@ -70,6 +70,7 @@ export class VocabStore extends DurableObject {
       for (const op of body.ops) {
         if (op.op === 'miss') miss(op.id, op.day, op.typed, !op.retry);
         else if (op.op === 'hit') hit(op.id, op.day);
+        else if (op.op === 'histpatch') { for (const [id, p] of Object.entries(op.patch || {})) if (s.hist[id]) Object.assign(s.hist[id], p); }
         else if (op.op === 'histset') { for (const [id, h] of Object.entries(op.hist || {})) if (!s.hist[id]) s.hist[id] = h; }
         else if (op.op === 'log') log(op.batch, op.day, op.base);
         else if (op.op === 'merge') {
