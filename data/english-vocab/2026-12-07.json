@@ -1,0 +1,176 @@
+{
+  "date": "2026-12-07",
+  "pages": "p102-104",
+  "quiz": [
+    {"type": "选择", "q": "How much time do you spend ______ your homework every day?", "opts": ["on", "in", "for"], "ans": 0, "why": "spend time on sth. 在某事上花时间（#665 game 的例句和课堂笔记）。如果后面接动作，用 spend time (in) doing sth.。"},
+    {"type": "选择", "q": "My grandpa has taken up ______ since he retired.", "opts": ["garden", "gardening", "to garden"], "ans": 1, "why": "take up 后面接名词或动名词：take up gardening 从事园艺（#666 garden 的常用词组）。不能接 to do。"},
+    {"type": "填空", "q": "______ (general) speaking, girls are better at learning languages.", "ans": ["Generally"], "placeholder": "用 general 的适当形式", "why": "Generally speaking, … 一般来说（#669 general 的课堂笔记），用副词 generally。"},
+    {"type": "填空", "q": "The nurse held the baby ______ (gentle) in her arms.", "ans": ["gently"], "placeholder": "用 gentle 的适当形式", "why": "修饰动词 held 用副词。gentle 以 -le 结尾，去 e 加 y 变副词：gently（#674 gently 的名师点拨）。"},
+    {"type": "填空", "q": "It rained ______ (terrible) last night. We couldn't go out.", "ans": ["terribly"], "placeholder": "用 terrible 的适当形式", "why": "迁移：和 gentle → gently 一样，terrible 去 e 加 y：terribly（#674 gently 的名师点拨：possible → possibly，simple → simply，terrible → terribly）。"},
+    {"type": "选择", "q": "There are two ______ in our class. They come from Berlin.", "opts": ["Germen", "Germans", "German"], "ans": 1, "why": "German 的复数是 Germans，不是 Germen（#676 German 的名师点拨）。同理 human → humans。"},
+    {"type": "选择", "q": "Ladies and ______, welcome to our school!", "opts": ["gentleman", "gentlemen", "gentlemans"], "ans": 1, "why": "常见误区。gentleman 的复数是 gentlemen（man → men）。和上一题的 Germans 对比：German 不是 man 结尾的合成词，直接加 s（#673 gentleman）。"},
+    {"type": "选择", "q": "______ is the population of Germany?", "opts": ["What", "How many", "How much"], "ans": 0, "why": "问人口用 What is the population of …?，不用 how many / how much（#677 Germany 的例句和课堂笔记）。"},
+    {"type": "选择", "q": "We got ______ very late last night.", "opts": ["home", "to home", "at home"], "ans": 0, "why": "迁移：get to + 地点 = 到达（#678 get 的常用词组），但 home 是副词，前面不加 to：get home。同理 get here / get there。"},
+    {"type": "填空", "q": "This is our stop. Let's get ______ the bus here.", "ans": ["off"], "placeholder": "填一个词", "why": "到站了要“下车”：get off；上车是 get on（#678 get 的常用词组）。"},
+    {"type": "选择", "q": "I'm getting tired ______ eating noodles every day.", "opts": ["of", "with", "for"], "ans": 0, "why": "get / be tired of 对……感到厌倦（#678 get 的常用词组，笔记里打了星）。"},
+    {"type": "填空", "q": "We should try to get rid ______ bad habits.", "ans": ["of"], "placeholder": "填一个词", "why": "get rid of 摆脱（#678 get 的常用词组，笔记里打了星）。"}
+  ],
+  "words": [
+    {
+      "no": 664, "w": "gain", "ipa": "/ɡeɪn/", "star": false, "unit": "G7下U1",
+      "senses": [{"pos": "v.", "zh": "获得，得到；增加；增添"}, {"pos": "n.", "zh": "获得"}],
+      "ex": [
+        {"en": "[Gaining] knowledge through experience is more valuable than learning from books.", "zh": "通过实践获得知识比从书本上学更有价值。"},
+        {"en": "No pain, no [gain].", "zh": "一分耕耘，一分收获。"}
+      ],
+      "nph": [{"en": "[harvest]", "zh": "n. & v. 收获"}],
+      "ntip": ["gain ≈ get（获得）"]
+    },
+    {
+      "no": 665, "w": "game", "ipa": "/ɡeɪm/", "star": true, "unit": "",
+      "senses": [{"pos": "n.", "zh": "游戏；运动；比赛"}],
+      "ex": [
+        {"en": "Online [games] are very interesting, but we can't spend too much time on them.", "zh": "网络游戏很有趣，但我们不能花太多时间。"},
+        {"en": "Football is a team [game].", "zh": "足球是一项团队运动。"},
+        {"en": "The [game] lasted 2 hours.", "zh": "比赛进行了两个小时。"}
+      ],
+      "nph": [
+        {"en": "video [games]", "zh": "电子游戏"},
+        {"en": "spend time [on] sth.", "zh": "在某事上花时间"}
+      ],
+      "ntip": ["The game lasted 2 hours：last 作动词，“持续”"]
+    },
+    {
+      "no": 666, "w": "garden", "ipa": "/ˈɡɑːdn/", "star": false, "unit": "",
+      "senses": [{"pos": "n.", "zh": "花园，果园，菜园"}],
+      "ex": [{"en": "How happily Little Tommy is playing with his cousin in the [garden]!", "zh": "小汤米和他的表弟在花园里玩耍多么快乐！"}],
+      "ph": [{"en": "take up [gardening]", "zh": "从事园艺"}],
+      "ntip": ["take up 后面接名词或动名词（doing）：take up gardening"]
+    },
+    {
+      "no": 667, "w": "gas", "ipa": "/ɡæs/", "star": false, "unit": "",
+      "senses": [{"pos": "n.", "zh": "气态；气体；煤气"}],
+      "ex": [{"en": "A lot of [gases] are harmful.", "zh": "有许多气体是有害的。"}],
+      "nph": [
+        {"en": "[liquid]", "zh": "n. 液体"},
+        {"en": "[solid]", "zh": "n. 固体"}
+      ]
+    },
+    {
+      "no": 668, "w": "gate", "ipa": "/ɡeɪt/", "star": true, "unit": "G6下U2",
+      "senses": [{"pos": "n.", "zh": "大门"}],
+      "ex": [{"en": "A friend of theirs is waiting for the manager at the [gate] of the company.", "zh": "他们的一个朋友正在公司门口等经理。"}],
+      "ntip": ["gate 是院子、学校、公司的大门；door 是房间、楼房的门", "a friend of theirs：of + 名词性物主代词（theirs），表示“他们的一个朋友”"]
+    },
+    {
+      "no": 669, "w": "general", "ipa": "/ˈdʒenrəl/", "star": true, "unit": "G6下U6",
+      "senses": [{"pos": "adj.", "zh": "大体的，笼统的；总的；全体的；普遍的"}, {"pos": "n.", "zh": "将军"}],
+      "ex": [
+        {"en": "This is the [general] trend.", "zh": "这是总体趋势。"},
+        {"en": "A soldier who doesn't want to be a [general] is not a good soldier.", "zh": "不想当将军的士兵不是好士兵。"}
+      ],
+      "der": [{"w": "generally", "pos": "adv.", "zh": "通常地"}],
+      "nph": [
+        {"en": "general [manager]", "zh": "总经理"},
+        {"en": "[Generally] speaking, …", "zh": "一般来说，……（也可只说 Generally, …）"},
+        {"en": "[soldier]", "zh": "n. 士兵"}
+      ]
+    },
+    {
+      "no": 670, "w": "generation", "ipa": "/ˌdʒenəˈreɪʃn/", "star": false, "unit": "G7上U5",
+      "senses": [{"pos": "n.", "zh": "代，一代（人）"}],
+      "ex": [{"en": "Some famous speeches in history have left a lasting impact on future [generations].", "zh": "历史上一些著名的演讲对后世产生了深远的影响。"}],
+      "nph": [{"en": "have an [impact] on sth.", "zh": "对……有影响（impact = influence）"}],
+      "ntip": ["have left：left 是 leave 的过去分词"]
+    },
+    {
+      "no": 671, "w": "generous", "ipa": "/ˈdʒenərəs/", "star": false, "unit": "",
+      "senses": [{"pos": "adj.", "zh": "慷慨的，大方的"}],
+      "ex": [{"en": "She is a warmhearted, [generous] old lady.", "zh": "她是一位热心、慷慨的老太太。"}]
+    },
+    {
+      "no": 672, "w": "gentle", "ipa": "/ˈdʒentl/", "star": true, "unit": "G7下U5",
+      "senses": [{"pos": "adj.", "zh": "温柔的；文静的；轻轻的"}],
+      "ex": [{"en": "I want to play with the [gentle] cat.", "zh": "我想和那只温驯的猫玩耍。"}],
+      "der": [
+        {"w": "gently", "pos": "adv.", "zh": "轻柔地"},
+        {"w": "gentleman", "pos": "n.", "zh": "绅士；先生"}
+      ]
+    },
+    {
+      "no": 673, "w": "gentleman", "ipa": "/ˈdʒentlmən/", "star": false, "unit": "",
+      "forms": "复 gentlemen /ˈdʒentlmən/",
+      "senses": [{"pos": "n.", "zh": "绅士；先生"}],
+      "ex": [
+        {"en": "I am a [gentleman].", "zh": "我是一个绅士。"},
+        {"en": "Ladies and [gentlemen], we'll arrive in Shanghai.", "zh": "女士们、先生们，我们将到达上海。"}
+      ]
+    },
+    {
+      "no": 674, "w": "gently", "ipa": "/ˈdʒentli/", "star": 3, "unit": "",
+      "senses": [{"pos": "adv.", "zh": "轻柔地"}],
+      "ex": [{"en": "He picked the injured bird up [gently].", "zh": "他小心翼翼地捡起受伤的小鸟。"}],
+      "tips": [{"title": "名师点拨", "lines": ["gently 是常考单词，是由形容词 gentle 转换而来。学生一定要牢记在中考考纲中有些形容词去 e 再加 y 即可转换为副词，如：possible—possibly（可能，也许），simple—simply（简单地），terrible—terribly（可怕地）。"]}],
+      "ntip": ["the injured bird：injured 是“受伤的”，相当于 The bird was injured."]
+    },
+    {
+      "no": 675, "w": "geography", "ipa": "/dʒiˈɒɡrəfi/", "star": false, "unit": "G6上U1",
+      "senses": [{"pos": "n.", "zh": "地理"}],
+      "ex": [{"en": "[Geography] is an important subject.", "zh": "地理是一门很重要的学科。"}]
+    },
+    {
+      "no": 676, "w": "German", "ipa": "/ˈdʒɜːmən/", "star": true, "unit": "",
+      "senses": [{"pos": "n.", "zh": "德国人；德语"}, {"pos": "adj.", "zh": "德国的；德国人的；德语的"}],
+      "ex": [
+        {"en": "They are [Germans], so they can speak German.", "zh": "他们是德国人，所以他们会说德语。"},
+        {"en": "Do you think the [Germans] clever?", "zh": "你认为德国人聪明吗？"},
+        {"en": "Shall we have lunch at the [German] restaurant?", "zh": "我们在德国餐厅吃午饭好吗？"}
+      ],
+      "der": [{"w": "Germany", "pos": "n.", "zh": "德国"}],
+      "tips": [{"title": "名师点拨", "lines": ["German 是常考单词，所以学生一定要牢记，German 的复数是 Germans；human 的复数是 humans；walkman 的复数是 walkmans。"]}],
+      "ntip": ["human 人类；walkman 随身听"]
+    },
+    {
+      "no": 677, "w": "Germany", "ipa": "/ˈdʒɜːməni/", "star": true, "unit": "",
+      "senses": [{"pos": "n.", "zh": "德国"}],
+      "ex": [{"en": "Do you know what the population of [Germany] is?", "zh": "你知道德国的人口是多少？"}],
+      "nph": [{"en": "[population]", "zh": "n. 人口"}],
+      "ntip": ["问人口用 What is the population of …?，不用 how many"]
+    },
+    {
+      "no": 678, "w": "get", "ipa": "/ɡet/", "star": true, "unit": "",
+      "forms": "got /ɡɒt/，got / gotten /ˈɡɒtn/",
+      "senses": [{"pos": "v.", "zh": "成为；变得；得到；到达；（用于 have got 短语中）具有"}],
+      "ex": [
+        {"en": "After taking tennis classes, Tim is [getting] much stronger than he was one year ago.", "zh": "上了网球课之后，蒂姆比一年前强壮多了。"},
+        {"en": "— She looked unhappy today. What's wrong with her? — She [got] a “D” in English.", "zh": "——她今天看上去不高兴。她怎么了？——英语她得了一个“D”。"},
+        {"en": "I [got] to the station at half past four.", "zh": "我于 4 点半到达车站。"},
+        {"en": "Lucy has [got] a lovely pet dog. Its name is Taffy.", "zh": "露西有一条可爱的宠物狗。它的名字叫“太妃糖”。"}
+      ],
+      "ph": [
+        {"en": "get along/on ([with])", "zh": "进展；与……相处"},
+        {"en": "get [away]", "zh": "走开，离开；逃走"},
+        {"en": "get into the [habit] of", "zh": "养成……的习惯"},
+        {"en": "get [off]", "zh": "下车"},
+        {"en": "get [on]", "zh": "上车"},
+        {"en": "get [rid] of", "zh": "摆脱"},
+        {"en": "get [tired] of", "zh": "对……感到厌倦"},
+        {"en": "get [to]", "zh": "到达"},
+        {"en": "get [up]", "zh": "起床"}
+      ],
+      "nph": [{"en": "[arrive] at / in", "zh": "到达（= get to；at 接小地点，in 接大地点）"}],
+      "ntip": ["笔记里打星的重点：get along/on with、get rid of、get tired of", "get off 下车 ↔ get on 上车"]
+    },
+    {
+      "no": 679, "w": "gift", "ipa": "/ɡɪft/", "star": 2, "unit": "",
+      "senses": [{"pos": "n.", "zh": "赠品；礼物；天赋"}],
+      "ex": [{"en": "It's our family tradition to exchange [gifts] on New Year's Eve.", "zh": "在除夕夜交换礼物是我们家的传统。"}]
+    },
+    {
+      "no": 680, "w": "girl", "ipa": "/ɡɜːl/", "star": true, "unit": "",
+      "senses": [{"pos": "n.", "zh": "女孩"}],
+      "ex": [{"en": "It was unusual for such a little [girl] to solve this hard problem in ten minutes.", "zh": "对于这样一个小女孩，在 10 分钟内就解决了这个棘手的问题，太不寻常了。"}],
+      "ntip": ["It was + 形容词 + for sb. + to do sth.：for 后面是做这件事的人（同第 5 批 #480 eat）"]
+    }
+  ]
+}

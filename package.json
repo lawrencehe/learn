@@ -7,7 +7,7 @@
     "cf": "sh scripts/cf.sh",
     "deploy": "node scripts/build.mjs && sh scripts/cf.sh deploy",
     "tts": "$HOME/.local/share/kokoro/.venv/bin/python scripts/tts.py",
-    "vocab": "$HOME/.local/share/kokoro/.venv/bin/python scripts/vocab.py"
+    "vocab": "python3 scripts/vocab.py"
   },
   "devDependencies": {
     "wrangler": "^4.153.0"
