@@ -1,0 +1,209 @@
+{
+  "date": "2026-12-09",
+  "pages": "p109-112",
+  "quiz": [
+    {"type": "选择", "q": "It hardly snows in Shanghai in winter, ______?", "opts": ["does it", "doesn't it", "isn't it"], "ans": 0, "why": "陈述部分有 hardly（几乎不），已经是否定意思，问句部分要用肯定：does it?（#720 hardly 的名师点拨第 1 点）。"},
+    {"type": "选择", "q": "Tom is unhappy today, ______?", "opts": ["is he", "isn't he", "doesn't he"], "ans": 1, "why": "unhappy 是靠否定前缀 un- 构成的词，整句仍算肯定句，问句部分用否定：isn't he?（名师点拨第 2 点）。和上一题的 hardly 对比着记。"},
+    {"type": "选择", "q": "I don't think she will come to the party, ______?", "opts": ["will she", "won't she", "do I"], "ans": 0, "why": "I think / I believe 后面接从句时，问句部分跟从句走（she will come），并且 don't 要“转移”到从句上：she won't come → 问句用肯定 will she?（名师点拨第 3 点）。"},
+    {"type": "选择", "q": "Few students passed the test, ______?", "opts": ["did they", "didn't they", "did it"], "ans": 0, "why": "迁移：few 作主语的修饰语，表示“几乎没有学生”，整句是否定意思，问句部分用肯定：did they?（名师点拨第 1 点）。注意和 a man of few words 区分：那里 few 只修饰 words，不否定整句。"},
+    {"type": "填空", "q": "It's about ten ______ walk from my home to school.（填 minute 的适当形式）", "ans": ["minutes'", "minutes’"], "placeholder": "注意撇号", "why": "ten minutes' walk = a ten-minute walk 步行 10 分钟（#710 half 的名师点拨）。复数名词 minutes 的所有格只加撇号：minutes'。"},
+    {"type": "选择", "q": "There are ______ students in the school hall.", "opts": ["two hundreds", "two hundred", "two hundreds of"], "ans": 1, "why": "hundred 前面有具体数字时不加 -s，也不加 of：two hundred students（#710 half 的名师点拨）。"},
+    {"type": "选择", "q": "______ people visit the Bund every day.", "opts": ["Thousands of", "Thousand of", "Thousands"], "ans": 0, "why": "表示“成千上万的”用 thousands of，和 hundreds of students 一样（#710 half 的名师点拨和课堂笔记）。"},
+    {"type": "选择", "q": "My cousin is a ______ boy.", "opts": ["ten-years-old", "ten-year-old", "ten year old"], "ans": 1, "why": "放在名词前作定语时，用连字符连起来，而且 year 用单数：a ten-year-old boy（#710 half 的名师点拨）。说 He is ten years old. 时 years 才用复数。"},
+    {"type": "填空", "q": "Please hand ______ your homework before Friday.", "ans": ["in"], "placeholder": "填一个词", "why": "hand in 上交（#713 hand 的常用词组）。"},
+    {"type": "选择", "q": "What ______ to you yesterday? You looked so upset.", "opts": ["happened", "was happened", "is happened"], "ans": 0, "why": "happen = take place，没有被动语态（#715 happen 的名师点拨）。“某事发生在某人身上”：sth. happens to sb.。"},
+    {"type": "填空", "q": "My grandpa used ______ ______ (swim) in the river when he was young.（填两个词）", "ans": ["to swim"], "placeholder": "两个词", "why": "used to do sth. 过去常常做某事（#714 hang 的例句和课堂笔记），表示过去的习惯，现在不这样了。"},
+    {"type": "填空", "q": "Smoking is ______ (harm) to our health.", "ans": ["harmful"], "placeholder": "用 harm 的适当形式", "why": "be 后面用形容词：harm（n. & v. 伤害）→ harmful（adj. 有害的）（#722 harm 的词形拓展）。反义词是 harmless 无害的。"}
+  ],
+  "words": [
+    {
+      "no": 708, "w": "habit", "ipa": "/ˈhæbɪt/", "star": false, "unit": "G8下U2",
+      "senses": [{"pos": "n.", "zh": "习惯；习性"}],
+      "ex": [{"en": "To improve your writing skills, you'd better develop a [habit] of reading.", "zh": "为了提高写作技巧，你最好养成阅读习惯。"}],
+      "nph": [{"en": "develop a [habit] of …", "zh": "养成……的习惯（develop v. 发展；养成）"}],
+      "ntip": ["To improve … = In order to improve …：为了……", "同义：get into the habit of（第 7 批 #678 get）"]
+    },
+    {
+      "no": 709, "w": "hair", "ipa": "/heə(r)/", "star": false, "unit": "",
+      "senses": [{"pos": "n.", "zh": "头发；毛发"}],
+      "ex": [{"en": "The beautiful girl has long [hair].", "zh": "这个美丽的小女孩有一头长发。"}]
+    },
+    {
+      "no": 710, "w": "half", "ipa": "/hɑːf/", "star": true, "unit": "",
+      "senses": [{"pos": "adj.", "zh": "一半的"}, {"pos": "n.", "zh": "半，一半，半个"}],
+      "ex": [
+        {"en": "Joe spent nearly [half] a year planning his journey around the world.", "zh": "乔用了将近半年的时间来规划他的环球之旅。"},
+        {"en": "We will meet at [half] past four.", "zh": "我们将在 4 点半集合。"}
+      ],
+      "proverb": {"en": "Never do things by halves.", "zh": "凡事不要半途而废。"},
+      "tips": [{"title": "名师点拨", "lines": [
+        "half 是常考单词，所以学生一定要掌握以下表示“半小时或一个半小时”的固定搭配和数词的习惯用法。",
+        "half an hour 半小时",
+        "one hour and a half = one and a half hours 一个半小时",
+        "It's ten minutes' walk. = It's a ten-minute walk. 需要步行 10 分钟。",
+        "two hundred students 200 名学生",
+        "two hundred of the students 某一特定群体中的 200 名学生",
+        "hundreds of students 许多学生，数百名学生",
+        "one-third of the students 三分之一的学生；two-thirds of the students 三分之二的学生",
+        "a ten-year-old boy 一个 10 岁的男孩",
+        "The boy is ten years old. 这个男孩 10 岁。",
+        "He is over fifty years old. 他已过了 50 岁。",
+        "He is in his fifties. 他 50 多岁了。"
+      ]}],
+      "nph": [
+        {"en": "spend time (in) [doing] sth.", "zh": "花时间做某事（spend time on sth. 在某事上花时间）"},
+        {"en": "[thousands] of students", "zh": "数以千计的学生"},
+        {"en": "in one's [teens]", "zh": "在某人十几岁时（in one's twenties 二十多岁时）"}
+      ],
+      "ntip": ["ten minutes' walk 用来回答 How far …?（有多远）", "one and a half hours = 1.5 小时"]
+    },
+    {
+      "no": 711, "w": "hall", "ipa": "/hɔːl/", "star": false, "unit": "",
+      "senses": [{"pos": "n.", "zh": "大厅，会堂，礼堂"}],
+      "ex": [{"en": "There was hardly anything interesting in today's party. We all left the [hall] early.", "zh": "今天的派对几乎没什么有趣的。我们都很早离开了会堂。"}],
+      "ntip": ["hardly 几乎不（#720）；left 是 leave 的过去式"]
+    },
+    {
+      "no": 712, "w": "hamburger", "ipa": "/ˈhæmbɜːɡə(r)/", "star": false, "unit": "G8上U1",
+      "senses": [{"pos": "n.", "zh": "汉堡包"}],
+      "ex": [{"en": "Would you like to eat a [hamburger]?", "zh": "你想吃一个汉堡包吗？"}],
+      "syn": ["burger"],
+      "nph": [{"en": "Would you like [to] do sth.?", "zh": "你想做某事吗？（Would you like sth.? 你想要某物吗？）"}]
+    },
+    {
+      "no": 713, "w": "hand", "ipa": "/hænd/", "star": true, "unit": "",
+      "senses": [{"pos": "n.", "zh": "手；指针"}, {"pos": "v.", "zh": "递；给；交付；交进"}],
+      "ex": [
+        {"en": "Although Liu Wei has no [hands], he can play the piano very beautifully.", "zh": "虽然刘伟没有手，但他能非常优美地弹奏钢琴。"},
+        {"en": "He [handed] me the glass.", "zh": "他把玻璃杯递给了我。"},
+        {"en": "[Hand] in please!", "zh": "请交上来！"}
+      ],
+      "der": [{"w": "handle", "pos": "n.", "zh": "把手"}],
+      "ph": [
+        {"en": "give sb. a [hand]", "zh": "助某人一臂之力"},
+        {"en": "on the other [hand]", "zh": "在另一方面"},
+        {"en": "hand [in]", "zh": "上交"}
+      ],
+      "nph": [{"en": "[hand] sb. sth.", "zh": "把某物递给某人（hand 作动词 ≈ offer）"}],
+      "ntip": ["on the other hand 常放句首", "handle 还可作动词：处理；掌控"]
+    },
+    {
+      "no": 714, "w": "hang", "ipa": "/hæŋ/", "star": false, "unit": "G8下U6",
+      "forms": "表示“处绞刑；上吊”时：hanged /hæŋd/，hanged；表示“悬挂；吊起”时：hung /hʌŋ/，hung",
+      "senses": [{"pos": "v.", "zh": "处绞刑；上吊（hanged, hanged）"}, {"pos": "v.", "zh": "悬挂；把……吊起（hung, hung）"}],
+      "ex": [
+        {"en": "He was the last man to be [hanged] for murder in this country.", "zh": "他是这个国家里最后一个因谋杀被处绞刑的人。"},
+        {"en": "The picture used to [hang] here and there are some marks on the wall.", "zh": "这幅画以前挂在这儿，墙上还有些痕迹呢。"}
+      ],
+      "ph": [{"en": "hang [out]", "zh": "常去某处"}],
+      "nph": [{"en": "used [to] do sth.", "zh": "过去常常做某事（说的是过去，用一般过去时）"}],
+      "ntip": ["笔记里打勾的是“悬挂”这个意思，过去式和过去分词都是 hung"]
+    },
+    {
+      "no": 715, "w": "happen", "ipa": "/ˈhæpən/", "star": true, "unit": "G6上U4",
+      "senses": [{"pos": "v.", "zh": "（偶然）发生；碰巧"}],
+      "ex": [
+        {"en": "The fight [happened] so quickly that nobody could describe the start and the finish of it.", "zh": "这场打斗发生得太快，以至于没人能描述它是怎么开始和结束的。"},
+        {"en": "They [happened] to see the famous Chinese tennis player at the airport yesterday.", "zh": "他们昨天碰巧在机场看到了那位著名的中国网球运动员。"}
+      ],
+      "ph": [
+        {"en": "happen [to] do", "zh": "碰巧做"},
+        {"en": "(sth.) happen [to] sb.", "zh": "（某事）发生到某人身上"}
+      ],
+      "syn": ["take place"],
+      "tips": [{"title": "名师点拨", "lines": [
+        "happen 是常考单词，所以学生一定要牢记：happen = take place 没有被动语态。",
+        "例如：Billy neither knows nor cares what happened. 比利既不知道也不关心发生了什么事。"
+      ]}],
+      "ntip": ["笔记里打星的重点：happen to do 碰巧做"]
+    },
+    {
+      "no": 716, "w": "happily", "ipa": "/ˈhæpɪli/", "star": 3, "unit": "",
+      "senses": [{"pos": "adv.", "zh": "幸福地；快乐地，高兴地"}],
+      "ex": [
+        {"en": "Mary and Peter are playing [happily].", "zh": "玛丽和彼得快乐地玩耍着。"},
+        {"en": "I want to live [happily].", "zh": "我想生活幸福。"}
+      ],
+      "der": [
+        {"w": "happiness", "pos": "n.", "zh": "幸福；快乐"},
+        {"w": "happy", "pos": "adj.", "zh": "幸福的；快乐的，高兴的"}
+      ],
+      "ant": ["unhappily"],
+      "ntip": ["happy 的反义词 unhappy"]
+    },
+    {
+      "no": 717, "w": "happiness", "ipa": "/ˈhæpinəs/", "star": true, "unit": "",
+      "senses": [{"pos": "n.", "zh": "幸福；快乐"}],
+      "ex": [{"en": "Diligence is the path leading to [happiness].", "zh": "勤劳是获得幸福的途径。"}],
+      "ntip": ["the path leading to … = the path that leads to …：通向……的路"]
+    },
+    {
+      "no": 718, "w": "happy", "ipa": "/ˈhæpi/", "star": true, "unit": "",
+      "senses": [{"pos": "adj.", "zh": "幸福的；快乐的，高兴的"}],
+      "ex": [{"en": "— [Happy] birthday! Here is a present for you. — Thank you!", "zh": "——祝你生日快乐！这是送给你的礼物。——谢谢！"}],
+      "ant": ["unhappy; sad"]
+    },
+    {
+      "no": 719, "w": "hard", "ipa": "/hɑːd/", "star": true, "unit": "",
+      "senses": [{"pos": "adv.", "zh": "努力地；使劲；猛烈地"}, {"pos": "adj.", "zh": "硬的；困难的；艰难的"}],
+      "ex": [
+        {"en": "Every student in Grade Nine is studying [hard] to achieve more.", "zh": "为了取得更大成就，九年级的每一位学生都在努力学习。"},
+        {"en": "It's [hard] to eat the hard bread.", "zh": "硬面包不好啃。"},
+        {"en": "Becoming a better person would not be [hard] if you follow all these instructions.", "zh": "如果你遵循这些指示，要成为一个更好的人是不难的。"}
+      ],
+      "ant": ["soft; easy"],
+      "ntip": ["hard（硬的）近义 solid", "to achieve more = in order to / so as to achieve more：为了……", "Becoming a better person 是动名词短语，在句子里作主语", "hard 形容词、副词同形（第 5 批 #474 early 的名师点拨）；hardly 是另一个词，意思是“几乎不”"]
+    },
+    {
+      "no": 720, "w": "hardly", "ipa": "/ˈhɑːdli/", "star": 3, "unit": "G8下U6",
+      "senses": [{"pos": "adv.", "zh": "几乎不；几乎没有"}],
+      "ex": [
+        {"en": "Linda, pass my glasses to me, please. I can [hardly] read the words in the newspaper.", "zh": "琳达，请把我的眼镜递给我。报纸上的字我几乎看不清。"},
+        {"en": "It [hardly] snows in Shanghai in winter, does it?", "zh": "上海的冬天几乎不下雪，是吗？"}
+      ],
+      "tips": [{"title": "名师点拨", "lines": [
+        "hardly 是常考单词，常出现在反义疑问句中，所以学生一定要知道：",
+        "1) 陈述部分含有 hardly, never, none, seldom, rarely, little, few, no, neither, nobody, no one, nothing, too … to … 表示否定意义的词时，疑问部分要用肯定形式。",
+        "例如：The children seldom have any eggs for breakfast every morning, do they? 孩子们每天早餐几乎不吃鸡蛋，是吗？",
+        "2) 陈述部分含有否定前、后缀构成的词时，作肯定句处理，疑问部分要用否定形式。",
+        "例如：He failed/disliked/disagreed …, didn't he?",
+        "He is a man of few words, isn't he? 他是个沉默寡言的人，不是吗？",
+        "He is told not to …, isn't he? 他被告知不要……，不是吗？",
+        "He is unhappy/dishonest, isn't he? 他不高兴/不诚实，不是吗？",
+        "3) 当陈述部分是 I think, I believe, I guess 等主句后跟 that 从句时（当主句的主语是第一人称），疑问部分应该与从句保持一致，并且要注意否定的转移。",
+        "例如：I believe he will pass the exam, won't he? 我相信他会通过考试，不是吗？",
+        "I don't think he will pass the exam, will he? 我不认为他会通过考试，是吗？"
+      ]}],
+      "ntip": [
+        "反义疑问句口诀：前肯后否，前否后肯。hardly 算“否”，所以后面用肯定",
+        "注意：第 2 点里 He is a man of few words 和 He is told not to … 这两句，问句部分（isn't he）没有错，但它们不是“否定前后缀”的例子。few 只修饰 words，not 只否定 to …，都没有否定谓语 is，所以整句按肯定句处理。真正属于第 2 点的是 unhappy / dishonest / dislike / disagree 这类词",
+        "I believe (that) he will …：believe 后面省略了 that"
+      ]
+    },
+    {
+      "no": 721, "w": "hardworking", "ipa": "/ˌhɑːdˈwɜːkɪŋ/", "star": false, "unit": "",
+      "senses": [{"pos": "adj.", "zh": "努力工作的"}],
+      "ex": [{"en": "The Chinese nation is [hardworking] and brave.", "zh": "中华民族是勤劳勇敢的。"}],
+      "ant": ["lazy"]
+    },
+    {
+      "no": 722, "w": "harm", "ipa": "/hɑːm/", "star": false, "unit": "",
+      "senses": [{"pos": "v. & n.", "zh": "伤害"}],
+      "ex": [
+        {"en": "Don't [harm] your eyes by reading in dim light.", "zh": "不要在昏暗的灯光下看书，以免损伤眼睛。"},
+        {"en": "It wouldn't do any [harm] to ask for advice.", "zh": "向别人征询建议是不会有任何害处的。"}
+      ],
+      "der": [
+        {"w": "harmful", "pos": "adj.", "zh": "有害的；导致损害的"},
+        {"w": "harmless", "pos": "adj.", "zh": "无害的"}
+      ],
+      "nph": [{"en": "[dim]", "zh": "adj. 昏暗的"}],
+      "ntip": ["harm ≈ hurt（伤害）"]
+    },
+    {
+      "no": 723, "w": "harmful", "ipa": "/ˈhɑːmfl/", "star": false, "unit": "",
+      "senses": [{"pos": "adj.", "zh": "有害的；导致损害的"}],
+      "ex": [{"en": "The organisation has set strict rules on the release of [harmful] chemicals.", "zh": "该组织对有害化学品的排放制定了严格的规定。"}]
+    }
+  ]
+}
