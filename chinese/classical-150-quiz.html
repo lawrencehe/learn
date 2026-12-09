@@ -1496,7 +1496,9 @@ document.getElementById('wordsData').textContent.trim().split('\n').forEach(line
 const T3 = '鄙 兵 从 道 负 故 顾 归 过 及 假 间 见 举 绝 类 穷 去 若 少 胜 使 数 属 说 素 徒 亡 谢 信 修 徐 许 遗 易 知 致 走 卒'.split(' ');
 const T2 = '比 病 乘 当 得 方 更 观 会 极 尽 居 具 临 明 名 强 窃 请 善 舍 涉 师 食 市 汤 为 向 行 兴 贻 异 益 阴 引 盈 狱 止 志 质 足 作 坐'.split(' ');
 WORDS.forEach(x => { x.t = x.w.length > 1 ? 0 : T3.includes(x.w) ? 3 : T2.includes(x.w) ? 2 : 1; });
-const ORDER = [...WORDS].sort((a, b) => (b.t || -1) - (a.t || -1) || a.n - b.n);
+/* 六年级期末也考的 30 个词排在最前（第 1～8 天），其余按优先级 */
+const G6 = new Set('从 持 负 顾 故 过 归 好 及 绝 遽 决 进 见 去 窃 若 少 善 市 释 数 汤 异 易 致 属 止 知 足'.split(' '));
+const ORDER = [...WORDS].sort((a, b) => G6.has(b.w) - G6.has(a.w) || (b.t || -1) - (a.t || -1) || a.n - b.n);
 const DAYS = []; { let i = 0; for (let d = 0; d < 40; d++) { const k = d < 30 ? 4 : 3; DAYS.push(ORDER.slice(i, i + k)); i += k; } }
 const REVIEW_GAPS = [1, 3, 7, 14];
 const POS = { 名: '名词', 动: '动词', 形: '形容词', 副: '副词', 介: '介词', 连: '连词', 代: '代词', 数: '数词', 量: '量词', 助: '助词' };

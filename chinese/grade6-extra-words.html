@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>六年级期末补充词表</title>
+<meta name="description" content="上海六年级文言文期末卷常考、但不在中考 150 实词里的 48 个字：放回《曹冲称象》《两小儿辩日》等原文里逐字讲解，可遮住意思自测，附 48 字快测和练习。">
+<style>
+:root{
+  --bg:var(--up-bg); --surface:var(--up-surface); --surface2:var(--up-surface-2); --ink:var(--up-ink); --muted:var(--up-muted); --line:var(--up-line);
+  --accent:var(--up-accent); --ok:var(--up-ok); --bad:var(--up-bad);
+  --gA:#e8590c; --gB:#1c7ed6; --gC:#7048e8; --hide-bg:#e9ecef;   /* 常考 / 课内 / 课外 */
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --gA:#ffa94d; --gB:#74c0fc; --gC:#b197fc; --hide-bg:#343a40; }
+}
+:root[data-theme="dark"]{ --gA:#ffa94d; --gB:#74c0fc; --gC:#b197fc; --hide-bg:#343a40; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--up-font);padding:24px 16px 96px}
+main{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.25;margin:0 0 8px}
+h2{font-size:1.4rem;margin:0 0 8px}
+p{margin:0}
+.lead{color:var(--muted)}
+.muted{color:var(--muted);font-size:.92rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--up-radius);box-shadow:var(--up-shadow);padding:16px}
+.analogy{border-left:4px solid var(--accent);display:grid;gap:8px}
+.btn{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn.primary:hover:not(:disabled){color:var(--up-surface);opacity:.9}
+.btn.on{border-color:var(--accent);background:var(--up-accent-soft);font-weight:700}
+.btn:disabled{opacity:.45;cursor:default}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.stepno{font-family:var(--up-mono);color:var(--muted);font-size:.9rem;min-width:56px;text-align:center}
+.caption{min-height:3.4em;margin-top:10px}
+.src{font-size:.85rem;color:var(--muted)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{font:inherit;font-size:14px;padding:3px 12px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.tab.on{border-color:var(--accent);background:var(--up-accent-soft);font-weight:700}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:4px}
+.dot{font-style:normal;font-weight:700;-webkit-text-emphasis:filled dot;text-emphasis:filled dot;-webkit-text-emphasis-position:under;text-emphasis-position:under right}
+
+/* 原文逐字看 */
+.text{margin-top:12px;background:var(--surface2);border-radius:10px;padding:16px;font-size:1.15rem;line-height:2.3;letter-spacing:.04em}
+.text .k{font-style:normal;font-weight:700;color:var(--c);border-bottom:2px solid var(--c);padding:0 1px;cursor:pointer;border-radius:3px;transition:background .6s,color .6s}
+.text .k.cur{background:var(--c);color:var(--up-surface)}
+.text .k.past{opacity:.75}
+.mean{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center;margin-top:12px;min-height:84px;border:1.5px dashed var(--line);border-radius:10px;padding:10px 14px;transition:border-color .6s}
+.mean.show{border-style:solid;border-color:var(--c)}
+.mean .w{grid-row:span 2;font-size:2.4rem;font-weight:800;color:var(--c);line-height:1}
+.mean .py{font-family:var(--up-mono);color:var(--muted);font-size:.9rem}
+@media (prefers-reduced-motion: reduce){.text .k,.mean{transition:none}}
+
+/* 词表 */
+.grp{margin-top:18px}
+.grp h3{margin:0 0 4px;font-size:1.1rem;color:var(--c)}
+.wtab{width:100%;border-collapse:collapse;font-size:.95rem;margin-top:6px}
+.wtab td{border-top:1px solid var(--line);padding:7px 6px;vertical-align:top}
+.wtab td.w{font-size:1.35rem;font-weight:800;color:var(--c);width:2.2em;text-align:center;line-height:1.3}
+.wtab td.w small{display:block;font-family:var(--up-mono);font-size:.72rem;font-weight:500;color:var(--muted)}
+.wtab .m{font-weight:700;border-radius:5px;padding:0 3px;transition:filter .3s,background .3s}
+.wtab .eg{display:block;color:var(--ink);font-weight:400}
+.test .m{filter:blur(6px);background:var(--hide-bg);cursor:pointer;user-select:none}
+.test .m.seen{filter:none;background:var(--up-accent-soft);cursor:default}
+.tip{font-size:.85rem;color:var(--muted)}
+
+:root{--lq-surface:var(--surface);--lq-ink:var(--ink);--lq-muted:var(--muted);--lq-line:var(--line);--lq-accent:var(--accent);--lq-ok:var(--ok);--lq-bad:var(--bad)}
+/* ---------- 练习题（learn 通用组件，颜色由上方 --lq-* 映射） ---------- */
+.lq{display:grid;gap:12px;margin-bottom:56px}
+.lq-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.lq-head h2{margin:0;font-size:var(--lq-h2,22px);letter-spacing:normal;color:var(--lq-ink);text-transform:none}
+.lq-sub{margin:0;color:var(--lq-muted);font-size:14px}
+.lq-score{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--lq-muted);font-variant-numeric:tabular-nums}
+.lq-list{display:grid;gap:10px}
+.lq-item{background:var(--lq-surface);border:1.5px solid var(--lq-line);border-radius:10px;padding:12px 16px;display:grid;gap:10px;min-width:0;color:var(--lq-ink);text-align:left}
+.lq-item.lq-is-ok{border-color:var(--lq-ok)}
+.lq-item.lq-is-bad{border-color:var(--lq-bad)}
+.lq-q{font-size:15px;font-weight:600;line-height:1.6}
+.lq-tag{display:inline-block;font-size:11px;font-weight:500;line-height:1.6;color:var(--lq-muted);border:1px solid var(--lq-line);border-radius:999px;padding:0 8px;margin-right:8px;vertical-align:1px}
+.lq-opts,.lq-fill{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lq .lq-opt,.lq .lq-redo{font:inherit;font-size:14px;line-height:1.4;padding:6px 14px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);cursor:pointer;text-align:left;opacity:1}
+.lq .lq-opt:hover:not(:disabled),.lq .lq-redo:hover{border-color:var(--lq-accent)}
+.lq .lq-opt:disabled{cursor:default;opacity:1}
+.lq .lq-opt.lq-right{border-color:var(--lq-ok);color:var(--lq-ok);font-weight:700}
+.lq .lq-opt.lq-wrong{border-color:var(--lq-bad);color:var(--lq-bad);text-decoration:line-through}
+.lq-fill input{font:inherit;font-size:14px;padding:6px 10px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);width:min(100%,200px)}
+.lq-fill input.lq-right{border-color:var(--lq-ok)}
+.lq-fill input.lq-wrong{border-color:var(--lq-bad)}
+.lq-why{font-size:14px;line-height:1.65;color:var(--lq-muted)}
+.lq-why:empty{display:none}
+.lq-why .lq-ok{color:var(--lq-ok)}
+.lq-why .lq-bad{color:var(--lq-bad)}
+.lq-opts.col{display:grid;gap:6px}
+</style>
+</head>
+<body>
+<!-- up-shell:begin（由 scripts/shell.mjs 自动生成，勿手改） -->
+<nav id="up-nav" aria-label="网站导航">
+<a class="up-home" href="/" title="Up 学习站首页"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="up-nav-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c6ef5"/><stop offset="1" stop-color="#7048e8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#up-nav-g)"/><path d="M12 52V42a2 2 0 0 1 2-2h10V32a2 2 0 0 1 2-2h10v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v30z" fill="#fff"/><circle cx="43" cy="13" r="5.5" fill="#ffa94d"/></svg><span>Up 学习站</span></a>
+<span class="up-sep" aria-hidden="true">›</span><a class="up-cat" href="/chinese">语文</a>
+<span class="up-sep" aria-hidden="true">›</span><span class="up-title">六年级期末补充词表</span>
+<button id="up-reset" type="button" title="把整页恢复到刚打开时的样子">↺ 重置</button>
+</nav>
+<style>
+:root{--up-bg:#f5f6f8;--up-surface:#ffffff;--up-surface-2:#eef0f4;--up-ink:#1d2127;--up-muted:#626b78;--up-line:#dfe2e8;--up-ok:#2b8a3e;--up-bad:#d6336c;--up-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);--up-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;--up-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--up-radius:12px;--up-accent:#a33a2e;--up-accent-soft:#f8ece8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#f0a08f;--up-accent-soft:#3a2220;color-scheme:dark}}
+:root[data-theme="dark"]{--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#f0a08f;--up-accent-soft:#3a2220;color-scheme:dark}
+html{padding-top:52px;scroll-padding-top:64px}
+#up-nav{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;
+padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-top:3px solid var(--up-accent);
+border-bottom:1px solid var(--up-line);background:color-mix(in srgb,var(--up-surface) 88%,transparent);
+-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 14px/1.2 var(--up-font);color:var(--up-ink);text-align:left}
+#up-nav a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+#up-nav a:hover{color:var(--up-accent)}
+#up-nav svg{width:24px;height:24px;flex:none;display:block}
+#up-nav .up-home span{font-weight:700}
+#up-nav .up-cat{color:var(--up-accent);font-weight:600}
+#up-nav .up-sep{color:var(--up-muted);flex:none}
+#up-nav .up-title{color:var(--up-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#up-reset{margin:0 0 0 auto;flex:none;font:600 14px/1 var(--up-font);padding:8px 14px;border-radius:999px;cursor:pointer;
+border:1.5px solid var(--up-accent);background:transparent;color:var(--up-accent);transition:background .2s,color .2s}
+#up-reset:hover,#up-reset:focus-visible{background:var(--up-accent);color:var(--up-surface)}
+#up-reset:focus-visible,#up-nav a:focus-visible{outline:2px solid var(--up-accent);outline-offset:2px}
+@media (max-width:560px){#up-nav .up-home span{display:none}}
+@media print{#up-nav{display:none}html{padding-top:0}}
+</style>
+<script>
+document.getElementById('up-reset').addEventListener('click', function () {
+  if (typeof window.resetPage === 'function') window.resetPage();
+  else console.warn('本页没有定义 window.resetPage()，重置按钮无效');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+});
+</script>
+<!-- up-shell:end -->
+<main>
+
+<section>
+  <h1>六年级期末补充词表</h1>
+  <p class="lead">上海六年级期末卷文言文里常考、但不在中考 150 实词书里的 48 个字。每个字都放回它出现的原文里看，不单独死背。</p>
+  <p class="muted" style="margin-top:8px">另外 30 个期末也考的字（去、及、致、知、市……）在 150 实词书里，已排在 <a href="classical-150-words.html">40 天打卡</a> 的第 1～8 天。</p>
+</section>
+
+<section class="card analogy">
+  <b>生活比喻：认字就像认人</b>
+  <p>只看名单上的名字，很难记住谁是谁；在班里见过他在做什么，就忘不了。文言字也一样：「咸」单看不知道是什么，放进「咸莫能出其理」（大家都想不出办法）里，一下就记住了是「都」。</p>
+  <p>所以下面先按篇目读原文，再看词表自测。</p>
+</section>
+
+<section>
+  <h2>原文里逐字看</h2>
+  <p class="muted">选一篇，点「下一步」或「播放」，按顺序讲解文中的生字；也可以直接点文中带颜色的字。</p>
+  <div class="legend" style="margin-top:8px"><span><i style="--c:var(--gA)"></i>期末常考</span><span><i style="--c:var(--gB)"></i>课内篇目</span><span><i style="--c:var(--gC)"></i>课外篇目</span></div>
+  <div class="card" id="reader" style="margin-top:8px">
+    <div class="tabs" role="tablist"></div>
+    <div class="text"></div>
+    <div class="mean"></div>
+    <div class="ctrl">
+      <button type="button" class="btn" data-act="prev">◀ 上一步</button>
+      <span class="stepno"></span>
+      <button type="button" class="btn" data-act="next">下一步 ▶</button>
+      <button type="button" class="btn primary" data-act="play">▶ 播放</button>
+      <button type="button" class="btn" data-act="reset">↺ 重置本模块</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>48 字词表</h2>
+  <p class="muted">分三组：期末卷解释题最常考的 9 个先记；课内三篇的 9 个必须会；其余 30 个只在某一篇课外文里出现，做到那篇时记住即可。打开「自测」后意思会被遮住，先说再点开。</p>
+  <div class="card" id="list">
+    <div class="ctrl" style="margin-top:0">
+      <button type="button" class="btn" data-act="test">自测：关</button>
+      <span class="tip" data-role="seen"></span>
+    </div>
+    <div class="groups"></div>
+  </div>
+</section>
+
+<section>
+  <h2>48 字快测</h2>
+  <p class="muted">48 个字打乱顺序，每题给原句，选加点字的意思。错的题做完会列出来。</p>
+  <div class="card" id="quick">
+    <div class="ctrl" style="margin-top:0">
+      <button type="button" class="btn primary" data-act="start">开始（48 题）</button>
+      <button type="button" class="btn" data-act="redo-wrong" hidden>只重做错的</button>
+      <span class="stepno" data-role="score"></span>
+    </div>
+    <div class="lq" style="margin:12px 0 0"><div class="lq-list"></div></div>
+  </div>
+</section>
+
+<section class="card">
+  <b>一句话总结</b>
+  <p>先记常考的 9 个（访 咸 置 孰 校 遣 悉 援 适），再把课内三篇吃透，课外的字跟着那篇文章一起记。</p>
+  <p class="muted" style="margin-top:6px">词义和例句依据你提供的《上海六年级文言文必背实词＋真题专练》，个别读音、出处已按原文更正：「县」同「悬」读 xuán（资料误标 xián）；「缚」「伺」「微」三句出自柳宗元《童区寄传》（原文为「力下上」），「良」出自《南辕北辙》，资料标的是区卷名。</p>
+</section>
+
+<section class="lq" id="lq" aria-label="练习">
+  <div class="lq-head"><h2>练习</h2><span class="lq-score"></span></div>
+  <p class="lq-sub">10 道题，含易错题和课外迁移题。每题作答后马上看到解析；点「重做练习」清空重来。</p>
+  <div class="lq-list"></div>
+  <div><button type="button" class="lq-redo">↻ 重做练习</button></div>
+</section>
+
+</main>
+
+<script>
+const resets = [];
+window.pageReset = () => resets.forEach(f => f());
+const esc = s => String(s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- 数据：篇目原文，[字] 是要讲的字；M 是这些字在该篇里的读音和意思 ---------- */
+const A = new Set('访 咸 置 孰 校 遣 悉 援 适'.split(' '));          // 期末常考
+const PASS = [
+  { id: 'lxe', t: '两小儿辩日', k: 'B', from: '课内 ·《列子》',
+    x: '孔子[东][游]，见两小儿辩[斗]，问其故。一儿曰：“我以日始出时去人近，而日中时远也。”一儿曰：“我以日初出远，而日中时近也。”一儿曰：“日初出大如车盖，及日中则如盘盂，此不为远者小而近者大乎？”一儿曰：“日初出沧沧凉凉，及其日中如探汤，此不为近者热而远者凉乎？”孔子不能决也。两小儿笑曰：“[孰]为[汝]多知乎？”',
+    M: { 东: ['dōng', '向东（方位名词放在动词前，表示方向）'], 游: ['yóu', '游历，出游'], 斗: ['dòu', '争辩，争论'], 孰: ['shú', '谁'], 汝: ['rǔ', '你'] } },
+  { id: 'bygq', t: '伯牙鼓琴', k: 'B', from: '课内 ·《吕氏春秋》',
+    x: '伯牙[鼓]琴，锺子期听之。方鼓琴而志在太山，锺子期曰：“善哉乎鼓琴，巍巍乎若太山。”少选之间而志在流水，锺子期又曰：“善哉乎鼓琴，汤汤乎若流水。”锺子期死，伯牙破琴绝弦，终身不复鼓琴，以为世无足[复]为鼓琴者。',
+    M: { 鼓: ['gǔ', '弹奏（「鼓琴」就是弹琴）'], 复: ['fù', '再，又'] } },
+  { id: 'dsh', t: '书戴嵩画牛', k: 'B', from: '课内 · 苏轼',
+    x: '蜀中有杜处士，好书画，所[宝]以百数。有戴嵩《牛》一轴，尤所爱，锦囊玉轴，常以自随。一日曝书画，有一牧童见之，[拊]掌大笑，曰：“此画斗牛也。斗牛力在角，尾搐入两股间，今乃掉尾而斗，[谬]矣。”处士笑而然之。',
+    M: { 宝: ['bǎo', '珍藏，把……当作宝贝'], 拊: ['fǔ', '拍'], 谬: ['miù', '错误'] } },
+  { id: 'ccx', t: '曹冲称象', k: 'C', from: '课外 ·《三国志》（7 份期末卷用过）',
+    x: '邓哀王冲字仓舒。少聪[察]岐嶷，生五六岁，智[意]所及，有若成人之智。时孙权[曾]致巨象，太祖[欲]知其斤重，[访]之群下，[咸]莫能出其理。冲曰：“[置]象大船之上，而[刻]其水痕所至，称物以载之，则[校]可知矣。”太祖大悦，即施行焉。',
+    M: { 察: ['chá', '明察，看得清楚（「聪察」：聪明，有洞察力）'], 意: ['yì', '心思，想法'], 曾: ['céng', '曾经'], 欲: ['yù', '想要'], 访: ['fǎng', '询问，咨询'], 咸: ['xián', '都，全'], 置: ['zhì', '放置'], 刻: ['kè', '刻下记号'], 校: ['jiào', '比较，核对'] } },
+  { id: 'kz', t: '刻舟求剑', k: 'C', from: '课外 ·《吕氏春秋》',
+    x: '楚人有涉江者，其剑自舟中[坠]于水，遽[契]其舟曰：“是吾剑之所从坠。”舟止，从其所契者入水求之。舟已行矣，而剑不行，求剑若此，不亦[惑]乎？',
+    M: { 坠: ['zhuì', '掉落'], 契: ['qì', '用刀刻（记号）'], 惑: ['huò', '糊涂，迷惑'] } },
+  { id: 'yrql', t: '疑人窃履', k: 'C', from: '课外 ·《郁离子》',
+    x: '昔楚人有[宿]于其友之家者，其仆窃友人之履以归，楚人不知也。[适]使其仆市履于肆，仆私其[直]而以窃履进，楚人不知也。他日，友人来过，见其履在楚人之足，大[骇]曰：“吾[固][疑]之，果然窃吾履。”遂与之绝。[逾]年而事暴，友人踵楚人之门，而悔谢曰：“吾不能知子，而缪以疑子，吾之罪也。请为以如初。”',
+    M: { 宿: ['sù', '住宿，过夜'], 适: ['shì', '恰好，正巧'], 直: ['zhí', '同「值」，价钱（「私其直」：私吞了买鞋的钱）'], 骇: ['hài', '吃惊'], 固: ['gù', '本来，原来'], 疑: ['yí', '怀疑'], 逾: ['yú', '过了，超过'] } },
+  { id: 'smg', t: '司马光砸缸', k: 'C', from: '课外 ·《宋史》',
+    x: '群儿[戏]于庭，一儿登瓮，足跌[没]水中，众[皆]弃去，光持石击瓮[破]之，水迸，儿得活。',
+    M: { 戏: ['xì', '嬉戏，玩耍'], 没: ['mò', '淹没，沉入'], 皆: ['jiē', '都'], 破: ['pò', '打破'] } },
+  { id: 'lh', t: '李惠断案', k: 'C', from: '课外 ·《北史》',
+    x: '人有负盐与负薪者，二人同释重担，[息]树阴下。少时，且行，二人争一羊皮，各言为己藉背之物。久未果，遂[讼]于官。时雍州刺史李惠[谓]群下曰：“拷此羊皮可知主乎？”群下咸无对者。惠[遣]争者出，令人置羊皮席上，以杖击之，见少盐屑，曰：“知其实矣！”使争者视之，负薪者乃[服]罪。',
+    M: { 息: ['xī', '休息'], 讼: ['sòng', '打官司'], 谓: ['wèi', '对……说'], 遣: ['qiǎn', '打发，让（「遣争者出」：让争吵的人出去）'], 服: ['fú', '认（罪），服罪'] } },
+  { id: 'cz', t: '曹植善属文', k: 'C', from: '课外 ·《三国志》',
+    x: '陈思王植，字子建，年十余岁。诵读《诗》《论》及辞赋数十万言，善属文。太祖[尝]视其文，谓植曰：“汝倩人邪？”植跪曰：“言出为论，下笔成章，顾当面试。奈何倩人？”时邺铜雀台新成，太祖[悉]将诸子登台，使各为赋。植[援]笔立成，可观。太祖甚异之。',
+    M: { 尝: ['cháng', '曾经'], 悉: ['xī', '全，都'], 援: ['yuán', '拿，持'] } },
+  { id: 'kl', t: '曹冲智救库吏', k: 'C', from: '课外 ·《三国志》',
+    x: '太祖马鞍在库，而为鼠所[啮]，库吏惧必死，议欲面缚首罪，犹惧不免。冲谓曰：“持三日中，然后自归。”冲于是以刀穿单衣，如鼠啮者，[谬]为失意，貌有忧色。太祖问之，冲对曰：“世俗以为鼠啮衣者，其主不吉，今单衣见啮，是以忧戚。”太祖曰：“此妄言耳，无所苦也。”俄而库吏以啮鞍[闻]，太祖笑曰：“儿衣在侧，尚啮，况鞍[县]柱乎？”一无所问。',
+    M: { 啮: ['niè', '咬'], 谬: ['miù', '假装（「谬为失意」：假装不快活）'], 闻: ['wén', '使……听到，报告上级（「以啮鞍闻」：把马鞍被咬的事报告上去）'], 县: ['xuán', '同「悬」，悬挂'] } },
+  { id: 'tqj', t: '童区寄传（节选）', k: 'C', from: '课外 · 柳宗元',
+    x: '童[微][伺]其睡，以[缚]背刃，力下上，得绝。',
+    M: { 微: ['wēi', '暗中，悄悄地'], 伺: ['sì', '暗中观察，等候'], 缚: ['fù', '捆人的绳子'] } },
+  { id: 'nb', t: '南辕北辙（节选）', k: 'C', from: '课外 ·《战国策》',
+    x: '曰：“吾马[良]。”',
+    M: { 良: ['liáng', '好，精良'] } },
+];
+/* 拆成字条：每个字的意思、所在句子、篇目、分组 */
+const ENTRIES = [];
+PASS.forEach(p => {
+  const sents = p.x.match(/[^。！？]+[。！？”]*/g);
+  [...p.x.matchAll(/\[(.)\]/g)].forEach(m => {
+    const w = m[1], s = sents.find(z => z.includes(`[${w}]`));
+    ENTRIES.push({ w, py: p.M[w][0], m: p.M[w][1], eg: s.replace(/\[(.)\]/g, (_, c) => c === w ? `\u0001${c}\u0002` : c).replace(/^[，。”\s]+/, ''), p, g: A.has(w) ? 'A' : p.k });
+  });
+});
+const G = { A: { name: '期末常考（9 个）', c: 'var(--gA)' }, B: { name: '课内篇目（9 个）', c: 'var(--gB)' }, C: { name: '课外篇目（30 个）', c: 'var(--gC)' } };
+const short = m => m.replace(/（.*?）/g, '');
+const egHTML = e => esc(e.eg).replace(/\u0001(.)\u0002/, '<em class="dot">$1</em>');
+
+/* ---------- 模块 1：原文逐字看 ---------- */
+{
+  const root = document.getElementById('reader');
+  const tabs = root.querySelector('.tabs'), text = root.querySelector('.text'), mean = root.querySelector('.mean'), no = root.querySelector('.stepno');
+  const btn = a => root.querySelector(`[data-act="${a}"]`);
+  const READ = PASS.filter(p => p.x.length > 30);
+  tabs.innerHTML = READ.map((p, i) => `<button type="button" class="tab" data-i="${i}">${p.t}</button>`).join('');
+  const INIT = { pi: 0, step: -1, playing: false }; let S = { ...INIT }, timer = null;
+  const keys = () => [...READ[S.pi].x.matchAll(/\[(.)\]/g)].map(m => m[1]);
+  const draw = () => {
+    const p = READ[S.pi], ks = keys();
+    [...tabs.children].forEach((t, i) => t.classList.toggle('on', i === S.pi));
+    let i = -1;
+    text.innerHTML = esc(p.x).replace(/\[(.)\]/g, (_, w) => { i++; const c = G[A.has(w) ? 'A' : p.k].c; return `<em class="k${i === S.step ? ' cur' : i < S.step ? ' past' : ''}" data-k="${i}" style="--c:${c}">${w}</em>`; }) + `<div class="src">《${p.t}》${p.from}</div>`;
+    if (S.step < 0) { mean.className = 'mean'; mean.style.removeProperty('--c'); mean.innerHTML = `<span class="muted" style="grid-column:1/-1">这篇里有 ${ks.length} 个要记的字：${ks.join('、')}。点「下一步」开始。</span>`; }
+    else {
+      const w = ks[S.step], [py, m] = p.M[w], g = A.has(w) ? 'A' : p.k;
+      mean.className = 'mean show'; mean.style.setProperty('--c', G[g].c);
+      mean.innerHTML = `<span class="w">${w}</span><span class="py">${py} · ${G[g].name.replace(/（.*/, '')}</span><b>${esc(m)}</b>`;
+    }
+    no.textContent = `${S.step + 1} / ${ks.length}`;
+    btn('prev').disabled = S.step < 0; btn('next').disabled = S.step === ks.length - 1;
+    btn('play').textContent = S.playing ? '⏸ 暂停' : '▶ 播放';
+  };
+  const stop = () => { clearInterval(timer); timer = null; S.playing = false; };
+  const go = n => { S.step = Math.max(-1, Math.min(keys().length - 1, S.step + n)); draw(); };
+  tabs.onclick = e => { const t = e.target.closest('.tab'); if (!t) return; stop(); S.pi = +t.dataset.i; S.step = -1; draw(); };
+  text.onclick = e => { const k = e.target.closest('.k'); if (!k) return; stop(); S.step = +k.dataset.k; draw(); };
+  btn('prev').onclick = () => { stop(); go(-1); };
+  btn('next').onclick = () => { stop(); go(1); };
+  btn('play').onclick = () => {
+    if (S.playing) { stop(); draw(); return; }
+    if (S.step === keys().length - 1) S.step = -1;
+    S.playing = true; go(1);
+    if (S.step === keys().length - 1) { stop(); draw(); return; }
+    timer = setInterval(() => { go(1); if (S.step === keys().length - 1) { stop(); draw(); } }, matchMedia('(prefers-reduced-motion: reduce)').matches ? 3000 : 2200);
+  };
+  const reset = () => { stop(); S = { ...INIT }; draw(); };
+  btn('reset').onclick = reset; resets.push(reset); reset();
+}
+
+/* ---------- 模块 2：词表 + 自测 ---------- */
+{
+  const root = document.getElementById('list'), box = root.querySelector('.groups'), seen = root.querySelector('[data-role="seen"]'), tb = root.querySelector('[data-act="test"]');
+  box.innerHTML = Object.entries(G).map(([k, g]) => `<div class="grp" style="--c:${g.c}"><h3>${g.name}</h3><table class="wtab">${
+    ENTRIES.filter((e, i) => e.g === k && ENTRIES.findIndex(o => o.w === e.w) === i).map(e => `<tr><td class="w">${e.w}<small>${e.py}</small></td><td>${
+      ENTRIES.filter(o => o.w === e.w).map((o, j, all) => `<div${j ? ' style="margin-top:6px"' : ''}>${all.length > 1 ? `${'①②'[j]} ` : ''}<span class="m">${esc(o.m)}</span><span class="eg">${egHTML(o)} <span class="src">《${o.p.t}》</span></span></div>`).join('')}</td></tr>`).join('')}</table></div>`).join('');
+  let S = { test: false };
+  const draw = () => {
+    root.classList.toggle('test', S.test);
+    tb.textContent = `自测：${S.test ? '开' : '关'}`; tb.classList.toggle('on', S.test);
+    const n = box.querySelectorAll('.m.seen').length, all = ENTRIES.length;
+    seen.textContent = S.test ? `已翻开 ${n} / ${all} 个意思` : '';
+  };
+  tb.onclick = () => { S.test = !S.test; box.querySelectorAll('.m.seen').forEach(m => m.classList.remove('seen')); draw(); };
+  box.onclick = e => { const m = e.target.closest('.m'); if (m && S.test) { m.classList.add('seen'); draw(); } };
+  const reset = () => { S = { test: false }; box.querySelectorAll('.m.seen').forEach(m => m.classList.remove('seen')); draw(); };
+  resets.push(reset); reset();
+}
+
+/* ---------- 模块 3：48 字快测 ---------- */
+{
+  const root = document.getElementById('quick'), list = root.querySelector('.lq-list'), sc = root.querySelector('[data-role="score"]');
+  const start = root.querySelector('[data-act="start"]'), redo = root.querySelector('[data-act="redo-wrong"]');
+  const UNIQ = ENTRIES.filter((e, i) => ENTRIES.findIndex(o => o.w === e.w) === i);   // 「谬」只考第一个意思，第二个意思见练习
+  let wrong = [];
+  const makeQ = e => {
+    const right = short(e.m);
+    const ds = shuffle(ENTRIES.filter(o => o.w !== e.w && short(o.m) !== right && !short(o.m).split(/[，、]/).some(x => right.includes(x)))).slice(0, 3).map(o => short(o.m));
+    const opts = shuffle([right, ...ds]);
+    return { e, opts, ans: opts.indexOf(right) };
+  };
+  const run = entries => {
+    wrong = []; redo.hidden = true; list.innerHTML = '';
+    let done = 0, ok = 0; const qs = shuffle(entries).map(makeQ);
+    const upd = () => { sc.textContent = `已答 ${done} / ${qs.length} · 答对 ${ok}` + (done === qs.length ? (ok === qs.length ? ' · 全对！' : ` · 错了：${wrong.map(e => e.w).join('、')}`) : ''); redo.hidden = !(done === qs.length && wrong.length); };
+    qs.forEach((q, i) => {
+      const el = document.createElement('div'); el.className = 'lq-item';
+      el.innerHTML = `<div class="lq-q"><span class="lq-tag">${q.e.p.t}</span>${i + 1}. ${egHTML(q.e)}　加点的「${q.e.w}」是什么意思？</div><div class="lq-a lq-opts"></div><div class="lq-why"></div>`;
+      const a = el.querySelector('.lq-a'), why = el.querySelector('.lq-why');
+      q.opts.forEach((o, j) => {
+        const b = document.createElement('button'); b.type = 'button'; b.className = 'lq-opt'; b.textContent = o;
+        b.onclick = () => {
+          a.querySelectorAll('button').forEach(x => x.disabled = true);
+          a.children[q.ans].classList.add('lq-right'); if (j !== q.ans) { b.classList.add('lq-wrong'); wrong.push(q.e); } else ok++;
+          done++; el.classList.add(j === q.ans ? 'lq-is-ok' : 'lq-is-bad');
+          why.innerHTML = `${j === q.ans ? '<b class="lq-ok">✓ 正确。</b>' : '<b class="lq-bad">✗ 不对。</b>'}「${q.e.w}」读 ${q.e.py}，${esc(q.e.m)}。`;
+          upd();
+        };
+        a.append(b);
+      });
+      list.append(el);
+    });
+    upd();
+  };
+  start.onclick = () => run(UNIQ);
+  redo.onclick = () => run(wrong);
+  const reset = () => { list.innerHTML = ''; sc.textContent = ''; wrong = []; redo.hidden = true; };
+  resets.push(reset); reset();
+}
+
+/* ---------- 练习 ---------- */
+const D = t => `<em class="dot">${t}</em>`;
+window.LQ_ITEMS = [
+  { type: '选择', q: `「${D('访')}之群下」中「访」的意思是：（《曹冲称象》）`, opts: ['拜访', '询问，咨询', '寻找', '访问'], ans: 1,
+    why: '太祖不知道象有多重，向手下的人询问办法。今天说「访问」多指去看望人，这里是「问」。' },
+  { type: '选择', q: `「${D('咸')}莫能出其理」中「咸」的意思是：`, opts: ['咸的味道', '都，全', '闲着', '感到'], ans: 1,
+    why: '大家都想不出（称象的）办法。「咸」「皆」「悉」三个字都是「都，全」，是期末翻译题的得分点。' },
+  { type: '判断', q: `【易错】「况鞍${D('县')}柱乎」中的「县」读 xiàn，指县城。`, opts: ['对', '错'], ans: 1,
+    why: '错。「县」同「悬」，读 xuán，悬挂：何况马鞍挂在柱子上呢？通假字要按本字读。' },
+  { type: '选择', q: `【易错】「今乃掉尾而斗，${D('谬')}矣」和「${D('谬')}为失意」中两个「谬」的意思依次是：`,
+    opts: ['错误／假装', '假装／错误', '都是「错误」', '都是「假装」'], ans: 0,
+    why: '牧童说画错了，是「错误」；曹冲故意装作不高兴，是「假装」。同一个字在两篇里意思不同，要看句子。' },
+  { type: '选择', q: `「仆私其${D('直')}而以窃履进」中「直」的意思是：（《疑人窃履》）`, opts: ['直接', '一直', '同「值」，价钱', '正直'], ans: 2,
+    why: '仆人私吞了买鞋的钱，拿偷来的鞋交给主人。「直」同「值」。黄浦卷的选择题专门用「直接」来设陷阱。' },
+  { type: '判断', q: `【易错】「孔子${D('东')}游」中的「东」是名词，意思是「东方」。`, opts: ['对', '错'], ans: 1,
+    why: '错。「东」放在动词「游」前面，表示方向，意思是「向东」：孔子向东游历。' },
+  { type: '选择', q: `「则${D('校')}可知矣」中「校」的读音和意思是：`, opts: ['xiào，学校', 'jiào，比较，核对', 'xiào，校长', 'jiào，教导'], ans: 1,
+    why: '称出船上东西的重量，跟大象比较一下，就知道象有多重了。表示「比较」时读 jiào，同「较」。' },
+  { type: '填空', q: `「太祖${D('悉')}将诸子登台」中「悉」的意思是（一个字）：（《曹植善属文》）`, ans: ['全', '都'], placeholder: '一个字',
+    why: '曹操带着儿子们全都登上铜雀台。和「咸」「皆」一样，是「全，都」。' },
+  { type: '选择', q: `【迁移】《世说新语》：王戎七岁，${D('尝')}与诸小儿游。「尝」的意思是：`, opts: ['品尝', '尝试', '曾经', '常常'], ans: 2,
+    why: '和「太祖尝视其文」的「尝」一样，是「曾经」：王戎七岁时，曾经和小伙伴们一起玩。' },
+  { type: '选择', q: `【迁移】《世说新语》：陈太丘与友期行，期日中，过中不至，太丘舍去，去后乃至。元方时年七岁，门外${D('戏')}。「戏」的意思是：`, opts: ['演戏', '开玩笑', '玩耍', '戏弄'], ans: 2,
+    why: '元方当时七岁，在门外玩耍。和「群儿戏于庭」的「戏」一样，是「嬉戏，玩耍」。' },
+];
+</script>
+<script>
+/* ---------- 练习题（learn 通用组件） ----------
+   题目来自 window.LQ_ITEMS：{type, q, opts, ans: 选项下标, why} 或填空题 {type, q, ans: [可接受答案…], why}
+   定义 window.resetPage()（导航条「重置」按钮调用）：先调用页面自己的 window.pageReset()，再清空练习 */
+(() => {
+  const box = document.getElementById('lq');
+  const items = window.LQ_ITEMS || [];
+  const list = box.querySelector('.lq-list'), score = box.querySelector('.lq-score');
+  const norm = s => String(s).trim().toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '');
+  let answered = 0, right = 0;
+
+  function update() {
+    const all = answered === items.length;
+    score.textContent = `已答 ${answered} / ${items.length} · 答对 ${right}` +
+      (all ? (right === items.length ? ' · 全对！' : ' · 看看解析，再重做一次') : '');
+  }
+
+  function render() {
+    answered = 0; right = 0; list.innerHTML = '';
+    items.forEach((it, i) => {
+      const el = document.createElement('div');
+      el.className = 'lq-item';
+      el.innerHTML = `<div class="lq-q"><span class="lq-tag">${it.type}</span>${i + 1}. ${it.q}</div><div class="lq-a"></div><div class="lq-why"></div>`;
+      const a = el.querySelector('.lq-a'), why = el.querySelector('.lq-why');
+      const judge = (ok, answer) => {
+        answered++; if (ok) right++;
+        el.classList.add(ok ? 'lq-is-ok' : 'lq-is-bad');
+        why.innerHTML = (ok ? '<b class="lq-ok">✓ 正确。</b>' : `<b class="lq-bad">✗ 不对，正确答案：${answer}。</b>`) + it.why;
+        update();
+      };
+      if (it.opts) {
+        a.classList.add('lq-opts');
+        it.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'lq-opt'; b.innerHTML = o;
+          b.onclick = () => {
+            a.querySelectorAll('button').forEach(x => x.disabled = true);
+            a.children[it.ans].classList.add('lq-right');
+            if (j !== it.ans) b.classList.add('lq-wrong');
+            judge(j === it.ans, it.opts[it.ans]);
+          };
+          a.append(b);
+        });
+      } else {
+        a.classList.add('lq-fill');
+        a.innerHTML = `<input type="text" autocomplete="off" spellcheck="false" placeholder="${it.placeholder || '输入答案'}" aria-label="第 ${i + 1} 题答案"><button type="button" class="lq-opt">确定</button>`;
+        const inp = a.querySelector('input'), go = a.querySelector('button');
+        const submit = () => {
+          if (!inp.value.trim()) { inp.focus(); return; }
+          inp.disabled = go.disabled = true;
+          const ok = it.ans.some(x => norm(x) === norm(inp.value));
+          inp.classList.add(ok ? 'lq-right' : 'lq-wrong');
+          judge(ok, it.ans[0]);
+        };
+        go.onclick = submit;
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      }
+      list.append(el);
+    });
+    update();
+  }
+
+  box.querySelector('.lq-redo').addEventListener('click', render);
+  // 导航条的「重置」按钮调用它：页面各模块 + 练习题一起恢复初始状态
+  window.resetPage = () => {
+    if (typeof window.pageReset === 'function') window.pageReset();
+    render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>

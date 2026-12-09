@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>150 实词 40 天打卡</title>
-<meta name="description" content="上海中考考纲 150 个文言实词词库：每个义项配统编课内例句，按重要程度排成 40 天打卡（每天 3～4 个新词，自动安排第 1、3、7、14 天复习），可遮住词义自测、按篇目筛选，附遗忘曲线动画和练习。">
+<meta name="description" content="上海中考考纲 150 个文言实词词库：每个义项配统编课内例句，排成 40 天打卡（六年级期末也考的 30 个排在最前）（每天 3～4 个新词，自动安排第 1、3、7、14 天复习），可遮住词义自测、按篇目筛选，附遗忘曲线动画和练习。">
 <style>
 :root{
   --bg:var(--up-bg); --surface:var(--up-surface); --surface2:var(--up-surface-2); --ink:var(--up-ink); --muted:var(--up-muted); --line:var(--up-line);
@@ -183,12 +183,13 @@ document.getElementById('up-reset').addEventListener('click', function () {
 
 <section>
   <h1>150 实词 · 40 天打卡</h1>
-  <p class="lead">上海中考考纲规定的 150 个文言实词，每个意思都配一句课内例句。按重要程度排成 40 天，每天只学 3～4 个新词，复习由页面自动安排。</p>
+  <p class="lead">上海中考考纲规定的 150 个文言实词，每个意思都配一句课内例句。六年级期末也考的 30 个排在最前，其余按重要程度，共 40 天，每天只学 3～4 个新词，复习由页面自动安排。</p>
 </section>
 
 <section class="card note">
   <b>关于词库的内容</b>
   <p>词表和编号以中西书局《中考语文文言文150实词详解》（2027 版）为准。全部 150 个词的义项、例句和出处都已逐页按书校对（<span data-role="okcount"></span>）。书里明显的印刷错误（例句错字、篇名缺字）已按课文原文更正。书里的例句有一部分来自高中或课外篇目，照书保留，打卡时先抓课内句子即可。</p>
+  <p><b>打卡顺序：</b>第 1～8 天先学六年级期末卷也常考的 30 个词（如 去、及、致、知、市），之后按重要程度排。六年级期末另外要会的 48 个字见 <a href="grade6-extra-words.html">六年级期末补充词表</a>。</p>
 </section>
 
 <section class="card analogy">
@@ -1562,7 +1563,9 @@ const TIERS = [
 ];
 WORDS.forEach(x => { x.t = x.w.length > 1 ? 0 : T3.includes(x.w) ? 3 : T2.includes(x.w) ? 2 : 1; x.c = TIERS.find(t => t.k === x.t).c; });
 /* 40 天：按优先级排序，前 30 天每天 4 个，后 10 天每天 3 个 */
-const ORDER = [...WORDS].sort((a, b) => (b.t || -1) - (a.t || -1) || a.n - b.n);
+/* 六年级期末也考的 30 个词排在最前（第 1～8 天），其余按优先级 */
+const G6 = new Set('从 持 负 顾 故 过 归 好 及 绝 遽 决 进 见 去 窃 若 少 善 市 释 数 汤 异 易 致 属 止 知 足'.split(' '));
+const ORDER = [...WORDS].sort((a, b) => G6.has(b.w) - G6.has(a.w) || (b.t || -1) - (a.t || -1) || a.n - b.n);
 const DAYS = []; { let i = 0; for (let d = 0; d < 40; d++) { const k = d < 30 ? 4 : 3; DAYS.push(ORDER.slice(i, i + k)); i += k; } }
 DAYS.forEach((ws, d) => ws.forEach(x => { x.day = d + 1; }));
 const REVIEW_GAPS = [1, 3, 7, 14];
