@@ -613,24 +613,24 @@
      ]
     },
     {
-     "title": "更好懂的讲法（前肯后否，前否后肯）",
+     "title": "更好懂的讲法：先找否定词，再看它在哪儿",
      "lines": [
-      "先判断：把句子翻成中文，看主干（谓语）是不是“不 / 没”。",
-      "① 主干被否定了 → 问句用肯定",
-      "　句中有 not, never, no, hardly, seldom, few, little, nobody, nothing 等，而且否定的是整句话：",
-      "　The children seldom have eggs for breakfast, do they?（孩子们几乎不吃）",
-      "　Few students passed the test, did they?（几乎没有学生通过）",
-      "② 看着像否定，其实主干是肯定 → 问句用否定",
-      "　a. 否定藏在单词里（un-、dis-、-less、fail 等）：",
-      "　He is unhappy, isn't he?（他是不高兴的）",
-      "　He failed, didn't he?（他是失败了）",
-      "　b. 否定词只管一小部分，没有否定主干：",
-      "　He is a man of few words, isn't he?（他是个话少的人）",
-      "　He told me not to go, didn't he?（他告诉了我别去）",
-      "③ I think / I believe + 从句 → 问句跟着从句走",
+      "第一步：句子里有没有这些否定词？",
+      "　not / n't, never, no, none, nobody, no one, nothing, neither, hardly, seldom, rarely, few, little",
+      "　unhappy、dislike、careless、fail 这类词不算——它们只是意思带“不”的普通单词。",
+      "　没有否定词 → 当肯定句，问句用否定：",
+      "　He is unhappy, isn't he?",
+      "　He failed, didn't he?",
+      "第二步：有否定词 → 一般就算否定，问句用肯定：",
+      "　Few students passed the test, did they?",
+      "　The children seldom have eggs, do they?",
+      "　He has little money, does he?",
+      "　唯一的例外：否定词躲在“of …”或“to …”里面，只管那一小块，不算，问句用否定：",
+      "　He is a man of few words, isn't he?",
+      "　He told me not to go, didn't he?",
+      "第三步（特殊句型）：I think / I believe + 从句 → 问句跟着从句走：",
       "　I believe he will pass, won't he?",
-      "　I don't think he will pass, will he?（I don't think 里的 not 算到从句上）",
-      "对比：Few students passed 里 few 修饰主语，“几乎没人”，主干被否定，用 did they；a man of few words 里 few 只修饰 words，“他是”没被否定，用 isn't he。"
+      "　I don't think he will pass, will he?"
      ]
     }
    ],
