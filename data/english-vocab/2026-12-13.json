@@ -1,0 +1,675 @@
+{
+ "date": "2026-12-13",
+ "pages": "p122-124",
+ "quiz": [
+  {
+   "type": "选择",
+   "q": "I won't go to the party ______ she invites me.",
+   "opts": [
+    "if",
+    "unless",
+    "and"
+   ],
+   "ans": 1,
+   "why": "unless 除非 = if … not：unless she invites me = if she doesn't invite me（#791 if 的例句）。后面已经没有 not，所以不能再用 if。"
+  },
+  {
+   "type": "填空",
+   "q": "If you work hard, you will get high marks. = Work hard, ______ you will get high marks.",
+   "ans": [
+    "and"
+   ],
+   "placeholder": "填一个词",
+   "why": "if 句式 = 祈使句 + and 句式（#791 if 的名师点拨）。"
+  },
+  {
+   "type": "选择",
+   "q": "Hurry up, ______ you will miss the school bus.",
+   "opts": [
+    "and",
+    "so",
+    "or"
+   ],
+   "ans": 2,
+   "why": "迁移：or 在这里是“否则”。后果是不好的（错过校车），用 or；后果是好的，用 and。对比 Work hard, and you will get high marks.（#791 if 的名师点拨）。"
+  },
+  {
+   "type": "选择",
+   "q": "I don't know if he ______ tomorrow. If he ______, please call me.",
+   "opts": [
+    "will come; comes",
+    "comes; will come",
+    "will come; will come"
+   ],
+   "ans": 0,
+   "why": "第一个 if 是“是否”，明天的事用将来时 will come；第二个 if 是“如果”，从句用一般现在时 comes（#791 if 的例句和课堂笔记）。这是常见误区。"
+  },
+  {
+   "type": "填空",
+   "q": "Can you imagine ______ (live) on Mars one day?",
+   "ans": [
+    "living"
+   ],
+   "placeholder": "用 live 的适当形式",
+   "why": "imagine doing sth. 想象做某事（#795 imagine 的课堂笔记）。live 去掉 e 再加 -ing。"
+  },
+  {
+   "type": "选择",
+   "q": "Mr. Wang called back immediately. 句中的 immediately 可以换成 ______。",
+   "opts": [
+    "on time",
+    "in time",
+    "in no time"
+   ],
+   "ans": 2,
+   "why": "in no time = at once = right away = immediately 立即（#796 的名师点拨）。on time 是“准时”，in time 是“及时”。"
+  },
+  {
+   "type": "选择",
+   "q": "— ______ will the new bridge be built? — In three months.",
+   "opts": [
+    "How long",
+    "How soon",
+    "How often"
+   ],
+   "ans": 1,
+   "why": "对“in + 一段时间”提问用 How soon（还有多久）（#802 in 的名师点拨）。How long 问持续多长时间，How often 问多久一次。"
+  },
+  {
+   "type": "填空",
+   "q": "More and more people have realised the ______ (important) of saving water.",
+   "ans": [
+    "importance"
+   ],
+   "placeholder": "用 important 的适当形式",
+   "why": "the 和 of 中间要用名词：important（adj.）→ importance（n. 重要性）（#797）。"
+  },
+  {
+   "type": "填空",
+   "q": "It's ______ (possible) to finish so much work in ten minutes. We need at least two days.",
+   "ans": [
+    "impossible"
+   ],
+   "placeholder": "用 possible 的适当形式",
+   "why": "后一句说至少要两天，所以十分钟内做完是“不可能的”：possible → impossible（#799）。注意前缀是 im-。"
+  },
+  {
+   "type": "填空",
+   "q": "The boy is very ______ (imagine). His stories are full of new ideas.",
+   "ans": [
+    "imaginative"
+   ],
+   "placeholder": "用 imagine 的适当形式",
+   "why": "very 后面用形容词：imagine → imaginative 富有想象力的（#795 的词形拓展）。imagination 是名词“想象力”。"
+  },
+  {
+   "type": "填空",
+   "q": "Her gentleness has given me a deep ______ (impress).",
+   "ans": [
+    "impression"
+   ],
+   "placeholder": "用 impress 的适当形式",
+   "why": "a deep 后面要用名词：impress（v.）→ impression（n. 印象）（#800）。同义句：Her gentleness has impressed me deeply."
+  },
+  {
+   "type": "填空",
+   "q": "My grandpa is in his ______ (sixty), but he still runs every morning.",
+   "ans": [
+    "sixties"
+   ],
+   "placeholder": "用 sixty 的适当形式",
+   "why": "迁移：in one's fifties 在某人 50 多岁时（#802 in 的常用词组）→ 60 多岁 in his sixties：y 变 i 加 -es。"
+  }
+ ],
+ "words": [
+  {
+   "no": 788,
+   "w": "ice",
+   "ipa": "/aɪs/",
+   "star": false,
+   "unit": "",
+   "senses": [
+    {
+     "pos": "n.",
+     "zh": "冰"
+    }
+   ],
+   "ex": [
+    {
+     "en": "It is made of [ice].",
+     "zh": "它是由冰做的。"
+    }
+   ],
+   "nph": [
+    {
+     "en": "be made [of] …",
+     "zh": "由……制成"
+    }
+   ]
+  },
+  {
+   "no": 789,
+   "w": "ice cream",
+   "ipa": "/ˌaɪs ˈkriːm/",
+   "star": false,
+   "unit": "",
+   "senses": [
+    {
+     "pos": "n.",
+     "zh": "冰淇淋"
+    }
+   ],
+   "ex": [
+    {
+     "en": "I like to eat [ice cream].",
+     "zh": "我喜欢吃冰淇淋。"
+    }
+   ]
+  },
+  {
+   "no": 790,
+   "w": "idea",
+   "ipa": "/aɪˈdɪə/",
+   "star": true,
+   "unit": "",
+   "senses": [
+    {
+     "pos": "n.",
+     "zh": "主意，意见，打算，想法"
+    }
+   ],
+   "ex": [
+    {
+     "en": "The [idea] to go to Shanghai Chenshan Botanical Garden sounds wonderful.",
+     "zh": "去上海辰山植物园，这个主意好极了。"
+    }
+   ],
+   "ph": [
+    {
+     "en": "have no [idea]",
+     "zh": "不清楚"
+    }
+   ],
+   "ntip": [
+    "I have no idea. = I don't know."
+   ]
+  },
+  {
+   "no": 791,
+   "w": "if",
+   "ipa": "/ɪf/",
+   "star": 2,
+   "unit": "G6上U5",
+   "senses": [
+    {
+     "pos": "conj.",
+     "zh": "（连接状语从句）如果，假使；（连接宾语从句）是否，是不是"
+    }
+   ],
+   "ex": [
+    {
+     "en": "I won't go to Kitty's birthday party [if] she doesn't invite me.",
+     "zh": "如果姬蒂不邀请我，我不会去她的生日聚会。"
+    },
+    {
+     "en": "I won't go to Kitty's birthday party [unless] she invites me.",
+     "zh": "（同义句）如果姬蒂不邀请我，我不会去她的生日聚会。"
+    },
+    {
+     "en": "You won't have a chance to win the contest [if] you don't prepare enough.",
+     "zh": "如果你准备不充分，就没有机会赢得比赛。"
+    },
+    {
+     "en": "I don't know [if] he will come tomorrow. If he comes, please call me.",
+     "zh": "我不知道他明天是否会来，如果他来了，请打电话给我。"
+    },
+    {
+     "en": "I want to know [if] he is friendly.",
+     "zh": "我想知道他是否友善。"
+    }
+   ],
+   "tips": [
+    {
+     "title": "名师点拨",
+     "lines": [
+      "if 是常考单词，常出现在保持句意基本不变的句型转换练习中，所以学生一定要掌握以下句型的用法：",
+      "if 句式 = 祈使句 + and 句式 = 否定祈使句 + or 句式。",
+      "例如：If you work hard, you will get high marks.",
+      "= Work hard, and you will get high marks. 努力学习，你就会得高分。",
+      "If you stay up too late, you will fall ill.",
+      "= Don't stay up too late, or you will fall ill. 不要熬太晚，否则你会生病的。"
+     ]
+    }
+   ],
+   "nph": [
+    {
+     "en": "[unless]",
+     "zh": "conj. 除非（= if … not）"
+    }
+   ],
+   "ntip": [
+    "if 作“如果”讲时，从句用一般现在时：If he comes, …",
+    "if … not = unless：if she doesn't invite me = unless she invites me",
+    "or 在这里是“否则”的意思"
+   ]
+  },
+  {
+   "no": 792,
+   "w": "ignore",
+   "ipa": "/ɪɡˈnɔː(r)/",
+   "star": false,
+   "unit": "",
+   "senses": [
+    {
+     "pos": "v.",
+     "zh": "忽视；不理睬"
+    }
+   ],
+   "ex": [
+    {
+     "en": "The government had [ignored] his views on the subject.",
+     "zh": "政府忽视了他对这一问题的看法。"
+    }
+   ]
+  },
+  {
+   "no": 793,
+   "w": "ill",
+   "ipa": "/ɪl/",
+   "star": true,
+   "unit": "",
+   "senses": [
+    {
+     "pos": "adj.",
+     "zh": "有病的；不健康的"
+    }
+   ],
+   "ex": [
+    {
+     "en": "John is seriously [ill], so you ought to spend more time caring for him these days.",
+     "zh": "约翰病得很重，所以这些天你应该多花些时间照顾他。"
+    }
+   ],
+   "der": [
+    {
+     "w": "illness",
+     "pos": "n.",
+     "zh": "（身体或精神上的）疾病，病"
+    }
+   ],
+   "syn": [
+    "sick"
+   ],
+   "ant": [
+    "healthy"
+   ],
+   "nph": [
+    {
+     "en": "[ought] to do sth.",
+     "zh": "应该做某事（= should do sth.）"
+    },
+    {
+     "en": "[homesick]",
+     "zh": "adj. 想家的"
+    },
+    {
+     "en": "[seasick]",
+     "zh": "adj. 晕船的"
+    },
+    {
+     "en": "[carsick]",
+     "zh": "adj. 晕车的"
+    }
+   ],
+   "ntip": [
+    "sick 生病的 = unhealthy"
+   ]
+  },
+  {
+   "no": 794,
+   "w": "illness",
+   "ipa": "/ˈɪlnəs/",
+   "star": true,
+   "unit": "G8下U2",
+   "senses": [
+    {
+     "pos": "n.",
+     "zh": "（身体或精神上的）疾病，病"
+    }
+   ],
+   "ex": [
+    {
+     "en": "Don't worry about my [illness]; what I need is nothing but a few days' rest.",
+     "zh": "不要为我的病担心，我只要休息几天就好了。"
+    }
+   ],
+   "ntip": [
+    "nothing but + 名词词组：只有……；只不过是……（nothing but a few days' rest）"
+   ]
+  },
+  {
+   "no": 795,
+   "w": "imagine",
+   "ipa": "/ɪˈmædʒɪn/",
+   "star": true,
+   "unit": "G8上U4",
+   "senses": [
+    {
+     "pos": "v.",
+     "zh": "想象；设想"
+    }
+   ],
+   "ex": [
+    {
+     "en": "Can you [imagine] living on Mars one day?",
+     "zh": "你能想象有朝一日在火星上生活的场景吗？"
+    }
+   ],
+   "der": [
+    {
+     "w": "imagination",
+     "pos": "n.",
+     "zh": "想象；想象力"
+    },
+    {
+     "w": "imaginative",
+     "pos": "adj.",
+     "zh": "富有想象力的；创新的"
+    }
+   ],
+   "nph": [
+    {
+     "en": "imagine [doing] sth.",
+     "zh": "想象做某事（用 do 的适当形式）"
+    }
+   ]
+  },
+  {
+   "no": 796,
+   "w": "immediately",
+   "ipa": "/ɪˈmiːdiətli/",
+   "star": true,
+   "unit": "",
+   "senses": [
+    {
+     "pos": "adv.",
+     "zh": "立即，马上"
+    }
+   ],
+   "ex": [
+    {
+     "en": "I'll do it [immediately].",
+     "zh": "我马上就做。"
+    }
+   ],
+   "der": [
+    {
+     "w": "immediate",
+     "pos": "adj.",
+     "zh": "立即的"
+    }
+   ],
+   "tips": [
+    {
+     "title": "名师点拨",
+     "lines": [
+      "immediately 是常考单词，常出现在保持句意基本不变的句型转换练习中，所以学生一定要知道：immediately 与 at once/right away/in no time 意思相同，在句中可以互换。",
+      "例如：After seeing the message I left on the desk, Mr. Wang called back immediately.",
+      "= After seeing the message I left on the desk, Mr. Wang called back at once/right away/in no time.",
+      "看到桌上我留下的信息后，王先生马上回了电话。"
+     ]
+    }
+   ]
+  },
+  {
+   "no": 797,
+   "w": "importance",
+   "ipa": "/ɪmˈpɔːtns/",
+   "star": true,
+   "unit": "",
+   "senses": [
+    {
+     "pos": "n.",
+     "zh": "重要性"
+    }
+   ],
+   "ex": [
+    {
+     "en": "More and more people have realised the [importance] of saving water.",
+     "zh": "越来越多的人已经意识到了节约水的重要性。"
+    }
+   ],
+   "der": [
+    {
+     "w": "important",
+     "pos": "adj.",
+     "zh": "重要的；有重大影响的"
+    }
+   ],
+   "nph": [
+    {
+     "en": "[realise]",
+     "zh": "v. 意识到；实现（也拼作 realize）"
+    }
+   ]
+  },
+  {
+   "no": 798,
+   "w": "important",
+   "ipa": "/ɪmˈpɔːtnt/",
+   "star": true,
+   "unit": "G6下U2",
+   "senses": [
+    {
+     "pos": "adj.",
+     "zh": "重要的；有重大影响的"
+    }
+   ],
+   "ex": [
+    {
+     "en": "It's [important] to keep as many cultural traditions as possible.",
+     "zh": "尽可能多地保留文化传统很重要。"
+    }
+   ],
+   "ant": [
+    "unimportant"
+   ],
+   "nph": [
+    {
+     "en": "It's important [to] do sth.",
+     "zh": "做某事很重要"
+    },
+    {
+     "en": "[unimportant]",
+     "zh": "adj. 不重要的"
+    }
+   ]
+  },
+  {
+   "no": 799,
+   "w": "impossible",
+   "ipa": "/ɪmˈpɒsəbl/",
+   "star": 2,
+   "unit": "G7上U1",
+   "senses": [
+    {
+     "pos": "adj.",
+     "zh": "不可能的"
+    }
+   ],
+   "ex": [
+    {
+     "en": "It's quite [impossible] for one with little experience to finish the task within two days.",
+     "zh": "对于一个几乎没有经验的人来说，要在两天内完成这项工作是不可能的。"
+    }
+   ],
+   "ant": [
+    "possible"
+   ],
+   "ntip": [
+    "可能性大小：probable（很可能的）> possible（可能的）"
+   ]
+  },
+  {
+   "no": 800,
+   "w": "impression",
+   "ipa": "/ɪmˈpreʃn/",
+   "star": false,
+   "unit": "",
+   "senses": [
+    {
+     "pos": "n.",
+     "zh": "印象"
+    }
+   ],
+   "ex": [
+    {
+     "en": "Her gentleness has given me a deep [impression].",
+     "zh": "她的和蔼可亲给我留下了很深的印象。"
+    }
+   ],
+   "der": [
+    {
+     "w": "impress",
+     "pos": "v.",
+     "zh": "给……留下深刻的好印象"
+    },
+    {
+     "w": "impressive",
+     "pos": "adj.",
+     "zh": "给人深刻印象的"
+    }
+   ],
+   "nph": [
+    {
+     "en": "[first] impression",
+     "zh": "第一印象"
+    }
+   ],
+   "ntip": [
+    "同义句：Her gentleness has given me a deep impression. = Her gentleness has impressed me deeply."
+   ]
+  },
+  {
+   "no": 801,
+   "w": "improve",
+   "ipa": "/ɪmˈpruːv/",
+   "star": true,
+   "unit": "G7上U1",
+   "senses": [
+    {
+     "pos": "v.",
+     "zh": "改进，改善，更新"
+    }
+   ],
+   "ex": [
+    {
+     "en": "The government has built two more water treatment factories to [improve] the water quality.",
+     "zh": "政府又新建了两座水质处理厂，以提升水质。"
+    }
+   ],
+   "der": [
+    {
+     "w": "improvement",
+     "pos": "n.",
+     "zh": "改进，改善"
+    }
+   ],
+   "ph": [
+    {
+     "en": "[improve] one's life",
+     "zh": "改善某人的生活"
+    },
+    {
+     "en": "improve gardening [skills]",
+     "zh": "提升园艺技能"
+    }
+   ]
+  },
+  {
+   "no": 802,
+   "w": "in",
+   "ipa": "/ɪn/",
+   "star": true,
+   "unit": "",
+   "senses": [
+    {
+     "pos": "prep.",
+     "zh": "在……（位置）里（内）；在……（时间）；在……（情况、状态）中；以……（方法）；使用……（语言）；穿；戴"
+    },
+    {
+     "pos": "adv.",
+     "zh": "在家；在内，向内"
+    }
+   ],
+   "ex": [
+    {
+     "en": "She found a note [in] the book.",
+     "zh": "她在书里发现了一张纸条。"
+    },
+    {
+     "en": "The Titanic struck an iceberg and sank on its first voyage [in] April, 1912.",
+     "zh": "“泰坦尼克”号在 1912 年 4 月第一次远航中撞上冰山并沉没。"
+    },
+    {
+     "en": "I'll get there [in] ten minutes.",
+     "zh": "我将在 10 分钟内到那儿。"
+    },
+    {
+     "en": "The car is [in] excellent condition.",
+     "zh": "这辆车状态非常好。"
+    },
+    {
+     "en": "You can do it [in] different ways.",
+     "zh": "你可以用不同的方法做。"
+    },
+    {
+     "en": "You can say it [in] Chinese.",
+     "zh": "你可以用中文说。"
+    },
+    {
+     "en": "Do you know the lady [in] blue?",
+     "zh": "你认识穿蓝衣服的女士吗？"
+    },
+    {
+     "en": "Come [in] and sit down.",
+     "zh": "进来坐下吧！"
+    }
+   ],
+   "ph": [
+    {
+     "en": "in one's [fifties]",
+     "zh": "在某人 50 多岁时"
+    }
+   ],
+   "ant": [
+    "out"
+   ],
+   "tips": [
+    {
+     "title": "名师点拨",
+     "lines": [
+      "in 是常考单词，常出现在按要求改写句子的句型转换练习中，所以学生一定要知道：",
+      "1) “in + 一段时间”要用一般将来时态。",
+      "2) 划线划在“in + 一段时间”上，要用 How soon 提问。",
+      "例如：The new bridge will be built in three months. 这座新桥将在 3 个月内建成。（对划线部分 in three months 提问）",
+      "How soon will the new bridge be built? 这座新桥还有多久建成？"
+     ]
+    }
+   ],
+   "nph": [
+    {
+     "en": "[strike]",
+     "zh": "v. 撞；撞击（过去式 struck）"
+    },
+    {
+     "en": "[sink]",
+     "zh": "v. 下沉；沉没（过去式 sank）"
+    }
+   ],
+   "ntip": [
+    "in one's teens 在某人十几岁时（第 8 批 #710 half 也学过）"
+   ]
+  }
+ ]
+}
