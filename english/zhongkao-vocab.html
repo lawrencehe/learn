@@ -667,7 +667,8 @@ function planSession() {
   const hist = STORE.hist || {};
   return new Map(pools.map((p, i) => {
     const ever = p.all.filter(it => hist[it.id] || STORE.wrong[it.id]);   // 错过的题优先
-    const rest = p.items.filter(it => !ever.includes(it));
+    const everIds = new Set(ever.map(it => it.id));
+    const rest = p.items.filter(it => !everIds.has(it.id));   // 按题号去重：两边的题是分别生成的对象
     const start = rest.length ? ((p.round - 1) * q[i]) % rest.length : 0;   // 其余的每轮接着往下抽
     const rot = [...rest.slice(start), ...rest.slice(0, start)];
     return [p.b.date, [...ever, ...rot].slice(0, q[i])];
