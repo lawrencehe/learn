@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>三个直角叠在一起</title>
+<meta name="description" content="∠AOB=∠COD=∠EOF=90°，用动画看懂“减去公共部分”，推出 ∠1+∠2+∠3=90°">
+<!--
+  learn 学习页骨架。复制后改成自己的内容，约定见 .claude/rules/learn-html.md：
+  - 顶部导航条（回首页 / 类目 / 标题 / 全局「重置」）由 npm run build 自动插入 body 开头，这里不要自己写。
+  - --up-* 变量（背景、文字、边框、字体、类目主色 --up-accent）也随导航条注入，页面只引用、不重定义。
+  - 每个模块提供 reset() 并 push 进 resets；window.pageReset 依次调用，练习组件再把它包成 window.resetPage。
+-->
+<style>
+:root{
+  --bg:var(--up-bg); --surface:var(--up-surface); --ink:var(--up-ink); --muted:var(--up-muted); --line:var(--up-line);
+  --accent:var(--up-accent); --ok:var(--up-ok); --bad:var(--up-bad);
+  --c1:#1c7ed6; --c2:#9c36b5; --c3:#0c8599; --cc:#868e96; --fan:#fab005;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --c1:#74c0fc; --c2:#e599f7; --c3:#66d9e8; --cc:#adb5bd; --fan:#ffd43b; }
+}
+:root[data-theme="dark"]{ --c1:#74c0fc; --c2:#e599f7; --c3:#66d9e8; --cc:#adb5bd; --fan:#ffd43b; }
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--up-font);padding:24px 16px 96px}
+main{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.25;margin:0 0 8px}
+h2{font-size:1.4rem;margin:0 0 8px}
+p{margin:0}
+.lead{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--up-radius);box-shadow:var(--up-shadow);padding:16px}
+.card p+p{margin-top:8px}
+.analogy{border-left:4px solid var(--accent)}
+.problem{border-left:4px solid var(--c1)}
+.btn{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn:disabled{opacity:.45;cursor:default}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.stepno{font-family:var(--up-mono);color:var(--muted);font-size:.9rem;min-width:56px;text-align:center}
+.caption{min-height:3.4em;margin-top:10px}
+.fig{display:block;width:100%;max-width:420px;margin:8px auto 0;background:var(--up-surface-2);border-radius:10px}
+.fig text{font-family:"Times New Roman",Georgia,serif;font-style:italic;font-size:17px;fill:var(--ink)}
+.fig .num{font-family:var(--up-mono);font-style:normal;font-size:13px;font-weight:700}
+.fig .ray{stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.fig .fan{fill:var(--fan);fill-opacity:.28;stroke:var(--fan);stroke-width:2.5;opacity:0;transition:opacity .8s}
+.fig .fan.on{opacity:1}
+.fig .ang{opacity:1;transition:opacity .8s}
+.fig .hide{opacity:0}
+.fig .a1{fill:var(--c1);fill-opacity:.55} .fig .t1{fill:var(--c1)}
+.fig .a2{fill:var(--c2);fill-opacity:.55} .fig .t2{fill:var(--c2)}
+.fig .a3{fill:var(--c3);fill-opacity:.55} .fig .t3{fill:var(--c3)}
+.fig .ac{fill:var(--cc);fill-opacity:.45} .fig .tc{fill:var(--cc)}
+.fig .abod{fill:none;stroke:var(--c1);stroke-width:2;stroke-dasharray:5 4}
+.fig .ghost{transform-box:view-box;transition:transform 1.2s ease,opacity .8s}
+.fig .ghostlab:not(.hide){transition-delay:1s}
+.formula{margin-top:10px;padding:10px 12px;border-radius:8px;background:var(--up-surface-2);font-family:var(--up-mono);font-size:15px;min-height:2.6em;overflow-wrap:anywhere}
+.k1{color:var(--c1);font-weight:700} .k2{color:var(--c2);font-weight:700} .k3{color:var(--c3);font-weight:700} .kc{color:var(--cc);font-weight:700}
+.sl{display:grid;grid-template-columns:auto 1fr auto;gap:6px 10px;align-items:center;margin-top:12px}
+.sl input{width:100%;accent-color:var(--accent)}
+.sl b{font-family:var(--up-mono);min-width:3.2em;text-align:right}
+.readout{margin-top:10px;font-family:var(--up-mono);font-size:15px;line-height:1.9}
+.big{font-size:1.15rem;font-weight:700;color:var(--accent)}
+ul{margin:6px 0 0;padding-left:1.3em}
+.card p,.caption,.readout,.lq-q,.lq-why{overflow-wrap:anywhere}
+@media (prefers-reduced-motion: reduce){.fig .fan,.fig .ang,.fig .ghost{transition:none}}
+</style>
+<style>
+:root{--lq-surface:var(--surface);--lq-ink:var(--ink);--lq-muted:var(--muted);--lq-line:var(--line);--lq-accent:var(--accent);--lq-ok:var(--ok);--lq-bad:var(--bad)}
+/* ---------- 练习题（learn 通用组件，颜色由上方 --lq-* 映射） ---------- */
+.lq{display:grid;gap:12px;margin-bottom:56px}
+.lq-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.lq-head h2{margin:0;font-size:var(--lq-h2,22px);letter-spacing:normal;color:var(--lq-ink);text-transform:none}
+.lq-sub{margin:0;color:var(--lq-muted);font-size:14px}
+.lq-score{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--lq-muted);font-variant-numeric:tabular-nums}
+.lq-list{display:grid;gap:10px}
+.lq-item{background:var(--lq-surface);border:1.5px solid var(--lq-line);border-radius:10px;padding:12px 16px;display:grid;gap:10px;min-width:0;color:var(--lq-ink);text-align:left}
+.lq-item.lq-is-ok{border-color:var(--lq-ok)}
+.lq-item.lq-is-bad{border-color:var(--lq-bad)}
+.lq-q{font-size:15px;font-weight:600;line-height:1.6}
+.lq-tag{display:inline-block;font-size:11px;font-weight:500;line-height:1.6;color:var(--lq-muted);border:1px solid var(--lq-line);border-radius:999px;padding:0 8px;margin-right:8px;vertical-align:1px}
+.lq-opts,.lq-fill{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lq .lq-opt,.lq .lq-redo{font:inherit;font-size:14px;line-height:1.4;padding:6px 14px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);cursor:pointer;text-align:left;opacity:1}
+.lq .lq-opt:hover:not(:disabled),.lq .lq-redo:hover{border-color:var(--lq-accent)}
+.lq .lq-opt:disabled{cursor:default;opacity:1}
+.lq .lq-opt.lq-right{border-color:var(--lq-ok);color:var(--lq-ok);font-weight:700}
+.lq .lq-opt.lq-wrong{border-color:var(--lq-bad);color:var(--lq-bad);text-decoration:line-through}
+.lq-fill input{font:inherit;font-size:14px;padding:6px 10px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);width:min(100%,200px)}
+.lq-fill input.lq-right{border-color:var(--lq-ok)}
+.lq-fill input.lq-wrong{border-color:var(--lq-bad)}
+.lq-why{font-size:14px;line-height:1.65;color:var(--lq-muted)}
+.lq-why:empty{display:none}
+.lq-why .lq-ok{color:var(--lq-ok)}
+.lq-why .lq-bad{color:var(--lq-bad)}
+</style>
+</head>
+<body>
+<!-- up-shell:begin（由 scripts/shell.mjs 自动生成，勿手改） -->
+<nav id="up-nav" aria-label="网站导航">
+<a class="up-home" href="/" title="Up 学习站首页"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="up-nav-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c6ef5"/><stop offset="1" stop-color="#7048e8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#up-nav-g)"/><path d="M12 52V42a2 2 0 0 1 2-2h10V32a2 2 0 0 1 2-2h10v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v30z" fill="#fff"/><circle cx="43" cy="13" r="5.5" fill="#ffa94d"/></svg><span>Up 学习站</span></a>
+<span class="up-sep" aria-hidden="true">›</span><a class="up-cat" href="/math">数学</a>
+<span class="up-sep" aria-hidden="true">›</span><span class="up-title">三个直角叠在一起</span>
+<button id="up-reset" type="button" title="把整页恢复到刚打开时的样子">↺ 重置</button>
+</nav>
+<style>
+:root{--up-bg:#f5f6f8;--up-surface:#ffffff;--up-surface-2:#eef0f4;--up-ink:#1d2127;--up-muted:#626b78;--up-line:#dfe2e8;--up-ok:#2b8a3e;--up-bad:#d6336c;--up-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);--up-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;--up-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--up-radius:12px;--up-accent:#d9480f;--up-accent-soft:#fff1e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#ff8a50;--up-accent-soft:#3a2218;color-scheme:dark}}
+:root[data-theme="dark"]{--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#ff8a50;--up-accent-soft:#3a2218;color-scheme:dark}
+html{padding-top:52px;scroll-padding-top:64px}
+#up-nav{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;
+padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-top:3px solid var(--up-accent);
+border-bottom:1px solid var(--up-line);background:color-mix(in srgb,var(--up-surface) 88%,transparent);
+-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 14px/1.2 var(--up-font);color:var(--up-ink);text-align:left}
+#up-nav a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+#up-nav a:hover{color:var(--up-accent)}
+#up-nav svg{width:24px;height:24px;flex:none;display:block}
+#up-nav .up-home span{font-weight:700}
+#up-nav .up-cat{color:var(--up-accent);font-weight:600}
+#up-nav .up-sep{color:var(--up-muted);flex:none}
+#up-nav .up-title{color:var(--up-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#up-reset{margin:0 0 0 auto;flex:none;font:600 14px/1 var(--up-font);padding:8px 14px;border-radius:999px;cursor:pointer;
+border:1.5px solid var(--up-accent);background:transparent;color:var(--up-accent);transition:background .2s,color .2s}
+#up-reset:hover,#up-reset:focus-visible{background:var(--up-accent);color:var(--up-surface)}
+#up-reset:focus-visible,#up-nav a:focus-visible{outline:2px solid var(--up-accent);outline-offset:2px}
+@media (max-width:560px){#up-nav .up-home span{display:none}}
+@media print{#up-nav{display:none}html{padding-top:0}}
+</style>
+<script>
+document.getElementById('up-reset').addEventListener('click', function () {
+  if (typeof window.resetPage === 'function') window.resetPage();
+  else console.warn('本页没有定义 window.resetPage()，重置按钮无效');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+});
+</script>
+<!-- up-shell:end -->
+<main>
+
+<section>
+  <h1>三个直角叠在一起</h1>
+  <p class="lead">∠AOB = ∠COD = ∠EOF = 90°，问 ∠1、∠2、∠3 有什么数量关系？用动画把“减去公共部分”看清楚。</p>
+</section>
+
+<section class="card problem">
+  <p><b>原题</b>（六年级上·专题练习）如图，∠AOB = ∠COD = ∠EOF = 90°，则图中 <span class="k1">∠1</span>、<span class="k2">∠2</span>、<span class="k3">∠3</span> 三个角的数量关系是 ______。</p>
+  <p>图中：<span class="k1">∠1 = ∠AOC</span>，<span class="k3">∠3 = ∠EOB</span>，<span class="k2">∠2 = ∠DOF</span>。六条射线从左下到右上依次是 A、C、E、B、D、F。</p>
+</section>
+
+<section class="card analogy">
+  <b>生活比喻：三把一样大的折扇</b><br>
+  每个直角就像一把张开 90° 的折扇。三把扇子错开叠放，重叠的地方是“共用的扇骨”。两把一样大的扇子，去掉共用的部分，<b>剩下露在外面的部分一定一样大</b>——这就是解题的钥匙。
+</section>
+
+<section>
+  <h2>一步一步看</h2>
+  <div class="card" id="demo">
+    <svg class="fig" viewBox="0 0 340 300" role="img" aria-label="六条射线组成的角度图"></svg>
+    <p class="caption"></p>
+    <div class="formula"></div>
+    <div class="ctrl">
+      <button type="button" class="btn" data-act="prev">◀ 上一步</button>
+      <span class="stepno"></span>
+      <button type="button" class="btn" data-act="next">下一步 ▶</button>
+      <button type="button" class="btn primary" data-act="play">▶ 播放</button>
+      <button type="button" class="btn" data-act="reset">↺ 重置本模块</button>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>自己试试：怎么摆都成立吗？</h2>
+  <div class="card" id="try">
+    <p>拖动滑块改变 <span class="k1">∠1</span> 和 <span class="k3">∠3</span> 的大小，三个直角始终保持 90°。看看 <span class="k2">∠2</span> 怎么变、三个角的和变不变。</p>
+    <svg class="fig" viewBox="0 0 390 330" role="img" aria-label="可调节的角度图"></svg>
+    <div class="sl">
+      <label for="s1" class="k1">∠1</label><input type="range" id="s1" min="5" max="45" step="1"><b class="k1" id="v1"></b>
+      <label for="s3" class="k3">∠3</label><input type="range" id="s3" min="5" max="60" step="1"><b class="k3" id="v3"></b>
+    </div>
+    <div class="readout"></div>
+    <div class="ctrl"><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>常见误区</h2>
+  <ul>
+    <li><b>凭眼睛量：</b>图上三个角看着差不多，就写“∠1 = ∠2 = ∠3”。题目没给任何角相等的条件，拖动上面的滑块就能看到它们可以各不相同。</li>
+    <li><b>把和写成 180°：</b>三个角并不是拼成一个平角，而是凑成了第三个直角 ∠EOF，所以是 90°。</li>
+    <li><b>漏掉中间的小角：</b>∠AOB 里除了 ∠1、∠3，还夹着灰色的 ∠COE，列式时要写全。</li>
+  </ul>
+</section>
+
+<section class="card analogy">
+  <b>一句话总结：</b>两个直角重叠，“各减去公共部分”剩下的角相等（∠1 = ∠BOD）；再把 ∠BOD 换成 ∠1 放进第三个直角，就得到 <b>∠1 + ∠2 + ∠3 = 90°</b>。
+</section>
+
+<section class="lq" id="lq" aria-label="练习">
+  <div class="lq-head"><h2>练习</h2><span class="lq-score"></span></div>
+  <p class="lq-sub">学完上面的内容，来检验一下。每题作答后马上看到解析；点「重做练习」清空重来。</p>
+  <div class="lq-list"></div>
+  <div><button type="button" class="lq-redo">↻ 重做练习</button></div>
+</section>
+
+</main>
+
+<script>
+const resets = [];
+window.pageReset = () => resets.forEach(f => f());
+
+/* ---------- 画图工具 ---------- */
+const O = { x: 215, y: 185 }, R = 150;
+const P = (deg, r) => { const t = deg * Math.PI / 180; return [O.x + r * Math.cos(t), O.y - r * Math.sin(t)]; };
+const f = n => n.toFixed(1);
+function sector(from, to, r) {            // from < to（数学角度，逆时针为正）
+  const [x1, y1] = P(from, r), [x2, y2] = P(to, r);
+  return `M${O.x},${O.y} L${f(x1)},${f(y1)} A${r},${r} 0 ${to - from > 180 ? 1 : 0} 0 ${f(x2)},${f(y2)} Z`;
+}
+function arc(from, to, r) {
+  const [x1, y1] = P(from, r), [x2, y2] = P(to, r);
+  return `M${f(x1)},${f(y1)} A${r},${r} 0 0 0 ${f(x2)},${f(y2)}`;
+}
+// 由 ∠1、∠3 求出六条射线的方向（C 朝左、D 朝上固定）
+function geo(a1, a3) {
+  return { a1, a3, a2: 90 - a1 - a3, C: 180, D: 90, A: 180 + a1, B: 90 + a1, E: 90 + a1 + a3, F: a1 + a3 };
+}
+function figure(g) {
+  const lab = (name, deg) => { const [x, y] = P(deg, R + 15); return `<text x="${f(x)}" y="${f(y + 6)}" text-anchor="middle">${name}</text>`; };
+  const num = (n, cls, from, to, r) => { const [x, y] = P((from + to) / 2, r); return `<text class="num ${cls}" x="${f(x)}" y="${f(y + 5)}" text-anchor="middle">${n}</text>`; };
+  return `
+  <path class="fan" data-fan="AOB" d="${sector(g.B, g.A, 118)}"/>
+  <path class="fan" data-fan="COD" d="${sector(g.D, g.C, 118)}"/>
+  <path class="fan" data-fan="EOF" d="${sector(g.F, g.E, 118)}"/>
+  <g class="ang hide" data-k="COE"><path class="ac" d="${sector(g.E, g.C, 58)}"/>${num('?', 'tc', g.E, g.C, 70)}</g>
+  <g class="ang hide" data-k="BOD"><path class="abod" d="${arc(g.D, g.B, 62)}"/></g>
+  <g class="ang" data-k="1"><path class="a1" d="${sector(g.C, g.A, 40)}"/>${num('1', 't1', g.C, g.A, 52)}</g>
+  <g class="ang" data-k="3"><path class="a3" d="${sector(g.B, g.E, 40)}"/>${num('3', 't3', g.B, g.E, 52)}</g>
+  <g class="ang" data-k="2"><path class="a2" d="${sector(g.F, g.D, 40)}"/>${num('2', 't2', g.F, g.D, 52)}</g>
+  <g class="ghost hide" style="transform-origin:${O.x}px ${O.y}px"><path class="a1" d="${sector(g.C, g.A, 40)}"/></g>
+  <g class="ang ghostlab hide">${num('1', 't1', g.D, g.B, 52)}</g>
+  ${['A', 'C', 'E', 'B', 'D', 'F'].map(k => { const [x, y] = P(g[k], R); return `<line class="ray" x1="${O.x}" y1="${O.y}" x2="${f(x)}" y2="${f(y)}"/>`; }).join('')}
+  ${['A', 'C', 'E', 'B', 'D', 'F'].map(k => lab(k, g[k])).join('')}
+  <text x="${O.x + 8}" y="${O.y + 22}">O</text>`;
+}
+
+/* ---------- 分步动画 ---------- */
+{
+  const root = document.getElementById('demo');
+  const svg = root.querySelector('svg'), cap = root.querySelector('.caption'), fm = root.querySelector('.formula'), no = root.querySelector('.stepno');
+  const btn = act => root.querySelector(`[data-act="${act}"]`);
+  const G = geo(32, 30);
+  svg.innerHTML = figure(G);
+  const S1 = '<span class="k1">∠1</span>', S2 = '<span class="k2">∠2</span>', S3 = '<span class="k3">∠3</span>', SC = '<span class="kc">∠COE</span>', SB = '<span class="k1">∠BOD</span>';
+  const STEPS = [
+    { fans: [], show: [], ghost: 0, text: '先认图：O 点发出 6 条射线，标出了要找关系的 ∠1、∠2、∠3。三个 90° 的角互相交叠。', f: '已知：∠AOB = ∠COD = ∠EOF = 90°' },
+    { fans: ['AOB'], show: ['COE'], ghost: 0, text: '第 1 个直角 ∠AOB（黄色扇形）。从 OA 转到 OB，依次经过 ∠1、灰色的 ∠COE、∠3。', f: `${S1} + ${SC} + ${S3} = 90°` },
+    { fans: ['COD'], show: ['COE', 'BOD'], ghost: 0, text: '第 2 个直角 ∠COD。从 OC 转到 OD，依次经过灰色 ∠COE、∠3、虚线的 ∠BOD。', f: `${SC} + ${S3} + ${SB} = 90°` },
+    { fans: ['AOB', 'COD'], show: ['COE', 'BOD'], ghost: 0, text: '两把“扇子”叠在一起：重叠的公共部分是 ∠COB（= ∠COE + ∠3）。都是 90°，各自减去同一个公共部分……', f: `∠1 = 90° − ∠COB，∠BOD = 90° − ∠COB` },
+    { fans: ['AOB', 'COD'], show: ['COE', 'BOD'], ghost: 1, text: '……剩下的露出部分一定相等！看：把 ∠1 顺时针转 90°，正好盖住 ∠BOD。', f: `${S1} = ${SB}（同一个角的余角相等）` },
+    { fans: ['EOF'], show: ['BOD'], ghost: 1, text: '再看第 3 个直角 ∠EOF：从 OE 转到 OF，依次经过 ∠3、∠BOD、∠2。', f: `${S3} + ${SB} + ${S2} = 90°` },
+    { fans: ['EOF'], show: [], ghost: 1, text: '把 ∠BOD 换成和它相等的 ∠1，答案出来了！', f: `<span class="big">${S1} + ${S2} + ${S3} = 90°</span>` },
+  ];
+  const INIT = { step: 0, playing: false };
+  let S = { ...INIT }, timer = null;
+  const draw = () => {
+    const s = STEPS[S.step];
+    svg.querySelectorAll('.fan').forEach(p => p.classList.toggle('on', s.fans.includes(p.dataset.fan)));
+    ['COE', 'BOD'].forEach(k => svg.querySelector(`[data-k="${k}"]`).classList.toggle('hide', !s.show.includes(k)));
+    const gh = svg.querySelector('.ghost');
+    gh.classList.toggle('hide', !s.ghost);
+    svg.querySelector('.ghostlab').classList.toggle('hide', !s.ghost);
+    gh.style.transform = s.ghost ? 'rotate(90deg)' : 'rotate(0deg)';
+    cap.textContent = `第 ${S.step + 1} 步：${s.text}`;
+    fm.innerHTML = s.f;
+    no.textContent = `${S.step + 1} / ${STEPS.length}`;
+    btn('prev').disabled = S.step === 0; btn('next').disabled = S.step === STEPS.length - 1;
+    btn('play').textContent = S.playing ? '⏸ 暂停' : '▶ 播放';
+  };
+  const stop = () => { clearInterval(timer); timer = null; S.playing = false; };
+  const go = d => { S.step = Math.max(0, Math.min(STEPS.length - 1, S.step + d)); draw(); };
+  btn('prev').onclick = () => { stop(); go(-1); };
+  btn('next').onclick = () => { stop(); go(1); };
+  btn('play').onclick = () => {
+    if (S.playing) { stop(); draw(); return; }
+    if (S.step === STEPS.length - 1) S.step = 0;
+    S.playing = true; draw();
+    timer = setInterval(() => { go(1); if (S.step === STEPS.length - 1) { stop(); draw(); } }, 2600);
+  };
+  const reset = () => { stop(); S = { ...INIT }; draw(); };
+  btn('reset').onclick = reset;
+  resets.push(reset);
+  reset();
+}
+
+/* ---------- 自己试试 ---------- */
+{
+  const root = document.getElementById('try');
+  const svg = root.querySelector('svg'), out = root.querySelector('.readout');
+  const s1 = root.querySelector('#s1'), s3 = root.querySelector('#s3');
+  const INIT = { a1: 32, a3: 30 };
+  let S = { ...INIT };
+  const draw = () => {
+    const g = geo(S.a1, S.a3);
+    svg.innerHTML = figure(g);
+    svg.querySelector('[data-k="BOD"]').classList.remove('hide');
+    s1.value = S.a1; s3.value = S.a3;
+    root.querySelector('#v1').textContent = S.a1 + '°';
+    root.querySelector('#v3').textContent = S.a3 + '°';
+    out.innerHTML = `<span class="k1">∠1</span> = ${g.a1}°　<span class="k3">∠3</span> = ${g.a3}°　<span class="k2">∠2</span> = 90° − ${g.a1}° − ${g.a3}° = ${g.a2}°<br>` +
+      `虚线 ∠BOD = ${g.D}° 方向到 ${g.B}° 方向 = ${g.B - g.D}°，和 <span class="k1">∠1</span> 一样大<br>` +
+      `<span class="big">∠1 + ∠2 + ∠3 = ${g.a1} + ${g.a2} + ${g.a3} = ${g.a1 + g.a2 + g.a3}°</span>`;
+  };
+  // ∠2 至少留 5°：∠1 + ∠3 ≤ 85
+  s1.oninput = () => { S.a1 = +s1.value; if (S.a1 + S.a3 > 85) S.a3 = 85 - S.a1; draw(); };
+  s3.oninput = () => { S.a3 = +s3.value; if (S.a1 + S.a3 > 85) S.a1 = 85 - S.a3; draw(); };
+  const reset = () => { S = { ...INIT }; draw(); };
+  root.querySelector('[data-act="reset"]').onclick = reset;
+  resets.push(reset);
+  reset();
+}
+
+/* ---------- 练习题 ---------- */
+window.LQ_ITEMS = [
+  { type: '选择', q: '原题答案：∠1、∠2、∠3 的数量关系是？', opts: ['∠1 = ∠2 = ∠3', '∠1 + ∠2 + ∠3 = 90°', '∠1 + ∠2 + ∠3 = 180°', '∠1 + ∠2 = ∠3'], ans: 1,
+    why: '∠AOB、∠COD 都是 90°，减去公共部分 ∠COB 得 ∠1 = ∠BOD；而 ∠EOF = ∠3 + ∠BOD + ∠2 = 90°，把 ∠BOD 换成 ∠1 即得（动画第 5~7 步）。' },
+  { type: '判断', q: '在原题图中，∠1 = ∠2 = ∠3 一定成立。', opts: ['对', '错'], ans: 1,
+    why: '题目只给了三个 90°，没有说它们怎样错开。拖动「自己试试」的滑块，∠1、∠3 可以随意变，∠2 跟着变，只有它们的<b>和</b>始终是 90°。' },
+  { type: '计算', q: '同一个图中，若 ∠1 = 25°，∠3 = 40°，则 ∠2 = ___°', ans: ['25', '25°'], placeholder: '填数字',
+    why: '∠2 = 90° − ∠1 − ∠3 = 90° − 25° − 40° = 25°。' },
+  { type: '选择', q: '为什么 ∠1 = ∠BOD？', opts: ['因为它们看起来一样大', '因为它们都等于 90° 减去同一个角 ∠COB', '因为 OC ⊥ OD', '因为 ∠1 和 ∠BOD 是对顶角'], ans: 1,
+    why: '∠1 = ∠AOB − ∠COB，∠BOD = ∠COD − ∠COB，两个都是 90° 减同一个角——“同角的余角相等”。不能靠眼睛看，它们也不是对顶角（对顶角要两条直线相交）。' },
+  { type: '判断', q: '小明说：“∠1、∠2、∠3 拼起来是一个平角，所以和是 180°。”', opts: ['对', '错'], ans: 1,
+    why: '常见误区。三个角加起来是第 3 个直角 ∠EOF 的大小，即 90°，不是平角。' },
+  { type: '计算', q: '迁移：两个直角三角尺的直角顶点重合于 O，∠AOB = ∠COD = 90°，射线顺序为 A、C、B、D，且重叠部分 ∠COB = 35°。则 ∠AOD = ___°', ans: ['145', '145°'], placeholder: '填数字',
+    why: '∠AOD = ∠AOB + ∠COD − 重叠部分 ∠COB = 90° + 90° − 35° = 145°。重叠的部分被算了两次，要减掉一次。' },
+  { type: '选择', q: '迁移：上题中，∠AOC 和 ∠BOD 的关系是？', opts: ['∠AOC = ∠BOD', '∠AOC + ∠BOD = 90°', '∠AOC + ∠BOD = 180°', '无法确定'], ans: 0,
+    why: '∠AOC = 90° − ∠COB，∠BOD = 90° − ∠COB，都等于 55°。和原题第 4 步是同一个道理：同角的余角相等。' },
+];
+</script>
+<script>
+/* ---------- 练习题（learn 通用组件） ----------
+   题目来自 window.LQ_ITEMS：{type, q, opts, ans: 选项下标, why} 或填空题 {type, q, ans: [可接受答案…], why}
+   定义 window.resetPage()（导航条「重置」按钮调用）：先调用页面自己的 window.pageReset()，再清空练习 */
+(() => {
+  const box = document.getElementById('lq');
+  const items = window.LQ_ITEMS || [];
+  const list = box.querySelector('.lq-list'), score = box.querySelector('.lq-score');
+  const norm = s => String(s).trim().toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '');
+  let answered = 0, right = 0;
+
+  function update() {
+    const all = answered === items.length;
+    score.textContent = `已答 ${answered} / ${items.length} · 答对 ${right}` +
+      (all ? (right === items.length ? ' · 全对！' : ' · 看看解析，再重做一次') : '');
+  }
+
+  function render() {
+    answered = 0; right = 0; list.innerHTML = '';
+    items.forEach((it, i) => {
+      const el = document.createElement('div');
+      el.className = 'lq-item';
+      el.innerHTML = `<div class="lq-q"><span class="lq-tag">${it.type}</span>${i + 1}. ${it.q}</div><div class="lq-a"></div><div class="lq-why"></div>`;
+      const a = el.querySelector('.lq-a'), why = el.querySelector('.lq-why');
+      const judge = (ok, answer) => {
+        answered++; if (ok) right++;
+        el.classList.add(ok ? 'lq-is-ok' : 'lq-is-bad');
+        why.innerHTML = (ok ? '<b class="lq-ok">✓ 正确。</b>' : `<b class="lq-bad">✗ 不对，正确答案：${answer}。</b>`) + it.why;
+        update();
+      };
+      if (it.opts) {
+        a.classList.add('lq-opts');
+        it.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'lq-opt'; b.innerHTML = o;
+          b.onclick = () => {
+            a.querySelectorAll('button').forEach(x => x.disabled = true);
+            a.children[it.ans].classList.add('lq-right');
+            if (j !== it.ans) b.classList.add('lq-wrong');
+            judge(j === it.ans, it.opts[it.ans]);
+          };
+          a.append(b);
+        });
+      } else {
+        a.classList.add('lq-fill');
+        a.innerHTML = `<input type="text" autocomplete="off" spellcheck="false" placeholder="${it.placeholder || '输入答案'}" aria-label="第 ${i + 1} 题答案"><button type="button" class="lq-opt">确定</button>`;
+        const inp = a.querySelector('input'), go = a.querySelector('button');
+        const submit = () => {
+          if (!inp.value.trim()) { inp.focus(); return; }
+          inp.disabled = go.disabled = true;
+          const ok = it.ans.some(x => norm(x) === norm(inp.value));
+          inp.classList.add(ok ? 'lq-right' : 'lq-wrong');
+          judge(ok, it.ans[0]);
+        };
+        go.onclick = submit;
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      }
+      list.append(el);
+    });
+    update();
+  }
+
+  box.querySelector('.lq-redo').addEventListener('click', render);
+  // 导航条的「重置」按钮调用它：页面各模块 + 练习题一起恢复初始状态
+  window.resetPage = () => {
+    if (typeof window.pageReset === 'function') window.pageReset();
+    render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
