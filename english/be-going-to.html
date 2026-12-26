@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>be going to do</title>
+<meta name="description" content="be going to do 怎么记：三块积木 be + going + to + 动词原形，为什么 to 不能丢，用动画搭句子、对照默写错误">
+<style>
+:root{
+  --bg:var(--up-bg); --surface:var(--up-surface); --ink:var(--up-ink); --muted:var(--up-muted); --line:var(--up-line);
+  --accent:var(--up-accent); --ok:var(--up-ok); --bad:var(--up-bad);
+  --c-be:#1c7ed6; --c-go:#7048e8; --c-to:#e8590c; --c-v:#c2255c; --c-sub:#495057;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --c-be:#74c0fc; --c-go:#b197fc; --c-to:#ffa94d; --c-v:#f783ac; --c-sub:#ced4da; }
+}
+:root[data-theme="dark"]{ --c-be:#74c0fc; --c-go:#b197fc; --c-to:#ffa94d; --c-v:#f783ac; --c-sub:#ced4da; }
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--up-font);padding:24px 16px 96px}
+main{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.25;margin:0 0 8px}
+h2{font-size:1.4rem;margin:0 0 8px}
+h3{font-size:1.05rem;margin:0 0 6px}
+p{margin:0}
+.lead{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--up-radius);box-shadow:var(--up-shadow);padding:16px}
+.analogy{border-left:4px solid var(--accent)}
+.btn{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn.on{border-color:var(--accent);background:var(--accent-soft,var(--up-accent-soft));color:var(--accent);font-weight:600}
+.btn:disabled{opacity:.45;cursor:default}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.stepno{font-family:var(--up-mono);color:var(--muted);font-size:.9rem;min-width:56px;text-align:center}
+.caption{min-height:3.4em;margin-top:10px}
+.en{font-family:var(--up-font);font-style:normal}
+.sec-desc{color:var(--muted);margin-bottom:12px}
+
+/* 积木 */
+.stage{min-height:150px;border-radius:10px;background:var(--up-surface-2);margin-top:12px;padding:28px 12px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;justify-content:center;position:relative}
+.chip{display:inline-flex;flex-direction:column;align-items:center;gap:2px;transition:opacity .7s,transform .7s}
+.chip b{display:block;padding:6px 12px;border-radius:8px;border:2px solid currentColor;font-size:1.15rem;line-height:1.3;background:var(--surface);min-width:44px;text-align:center;transition:background .6s,border-style .3s}
+.chip small{font-size:12px;color:var(--muted);white-space:nowrap}
+.chip.k-sub{color:var(--c-sub)} .chip.k-be{color:var(--c-be)} .chip.k-go{color:var(--c-go)} .chip.k-to{color:var(--c-to)} .chip.k-v{color:var(--c-v)} .chip.k-rest{color:var(--c-sub)}
+.chip.k-rest b{border-color:transparent;background:transparent}
+.chip.empty b{border-style:dashed;color:transparent;background:transparent;border-color:var(--line)}
+.chip.empty small{visibility:hidden}
+.chip.drop{animation:drop .8s ease}
+.chip.miss b{border-style:dashed;border-color:var(--bad);color:var(--bad);background:transparent;animation:blink 1.2s ease-in-out infinite}
+.chip.miss small{color:var(--bad);visibility:visible;font-weight:700}
+.chip.glow b{box-shadow:0 0 0 4px color-mix(in srgb,currentColor 25%,transparent)}
+.merge{display:inline-flex;gap:0;border:2px solid var(--accent);border-radius:12px;padding:4px;background:color-mix(in srgb,var(--accent) 10%,transparent);flex-direction:column;align-items:center}
+.merge .row{display:flex;gap:4px}
+.merge > small{font-size:12px;color:var(--accent);font-weight:700}
+@keyframes drop{from{transform:translateY(-26px);opacity:0}to{transform:none;opacity:1}}
+@keyframes blink{50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){.chip,.chip b{transition:none}.chip.drop,.chip.miss b{animation:none}}
+
+/* 口诀 */
+.rhyme{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.rhyme div{border-radius:10px;padding:10px 12px;border:1.5px solid currentColor;background:var(--surface)}
+.rhyme div b{font-size:1.1rem}
+.rhyme span{display:block;color:var(--ink);font-size:14px}
+
+/* 造句机 */
+.opts{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:8px}
+.opts .lab{font-size:14px;color:var(--muted);min-width:44px}
+.out{margin-top:12px;font-size:14px;color:var(--muted)}
+
+/* 对比 */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media (max-width:640px){.cmp{grid-template-columns:1fr}}
+.cmp .card p{margin-top:4px}
+.big{font-size:1.15rem}
+.x{text-decoration:line-through;color:var(--bad)}
+.o{color:var(--ok);font-weight:600}
+.mis{display:grid;gap:10px}
+.k1{color:var(--c-be);font-weight:700}.k2{color:var(--c-go);font-weight:700}.k3{color:var(--c-to);font-weight:700}.k4{color:var(--c-v);font-weight:700}
+.sum{border:2px solid var(--accent);font-size:1.1rem}
+
+:root{--lq-surface:var(--surface);--lq-ink:var(--ink);--lq-muted:var(--muted);--lq-line:var(--line);--lq-accent:var(--accent);--lq-ok:var(--ok);--lq-bad:var(--bad)}
+/* ---------- 练习题（learn 通用组件，颜色由上方 --lq-* 映射） ---------- */
+.lq{display:grid;gap:12px;margin-bottom:56px}
+.lq-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.lq-head h2{margin:0;font-size:var(--lq-h2,22px);letter-spacing:normal;color:var(--lq-ink);text-transform:none}
+.lq-sub{margin:0;color:var(--lq-muted);font-size:14px}
+.lq-score{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--lq-muted);font-variant-numeric:tabular-nums}
+.lq-list{display:grid;gap:10px}
+.lq-item{background:var(--lq-surface);border:1.5px solid var(--lq-line);border-radius:10px;padding:12px 16px;display:grid;gap:10px;min-width:0;color:var(--lq-ink);text-align:left}
+.lq-item.lq-is-ok{border-color:var(--lq-ok)}
+.lq-item.lq-is-bad{border-color:var(--lq-bad)}
+.lq-q{font-size:15px;font-weight:600;line-height:1.6}
+.lq-tag{display:inline-block;font-size:11px;font-weight:500;line-height:1.6;color:var(--lq-muted);border:1px solid var(--lq-line);border-radius:999px;padding:0 8px;margin-right:8px;vertical-align:1px}
+.lq-opts,.lq-fill{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lq .lq-opt,.lq .lq-redo{font:inherit;font-size:14px;line-height:1.4;padding:6px 14px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);cursor:pointer;text-align:left;opacity:1}
+.lq .lq-opt:hover:not(:disabled),.lq .lq-redo:hover{border-color:var(--lq-accent)}
+.lq .lq-opt:disabled{cursor:default;opacity:1}
+.lq .lq-opt.lq-right{border-color:var(--lq-ok);color:var(--lq-ok);font-weight:700}
+.lq .lq-opt.lq-wrong{border-color:var(--lq-bad);color:var(--lq-bad);text-decoration:line-through}
+.lq-fill input{font:inherit;font-size:14px;padding:6px 10px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);width:min(100%,200px)}
+.lq-fill input.lq-right{border-color:var(--lq-ok)}
+.lq-fill input.lq-wrong{border-color:var(--lq-bad)}
+.lq-why{font-size:14px;line-height:1.65;color:var(--lq-muted)}
+.lq-why:empty{display:none}
+.lq-why .lq-ok{color:var(--lq-ok)}
+.lq-why .lq-bad{color:var(--lq-bad)}
+</style>
+</head>
+<body>
+<!-- up-shell:begin（由 scripts/shell.mjs 自动生成，勿手改） -->
+<nav id="up-nav" aria-label="网站导航">
+<a class="up-home" href="/" title="Up 学习站首页"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="up-nav-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c6ef5"/><stop offset="1" stop-color="#7048e8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#up-nav-g)"/><path d="M12 52V42a2 2 0 0 1 2-2h10V32a2 2 0 0 1 2-2h10v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v30z" fill="#fff"/><circle cx="43" cy="13" r="5.5" fill="#ffa94d"/></svg><span>Up 学习站</span></a>
+<span class="up-sep" aria-hidden="true">›</span><a class="up-cat" href="/english">英语</a>
+<span class="up-sep" aria-hidden="true">›</span><span class="up-title">be going to do</span>
+<button id="up-reset" type="button" title="把整页恢复到刚打开时的样子">↺ 重置</button>
+</nav>
+<style>
+:root{--up-bg:#f5f6f8;--up-surface:#ffffff;--up-surface-2:#eef0f4;--up-ink:#1d2127;--up-muted:#626b78;--up-line:#dfe2e8;--up-ok:#2b8a3e;--up-bad:#d6336c;--up-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);--up-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;--up-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--up-radius:12px;--up-accent:#2f9e44;--up-accent-soft:#ebfbee}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#69db7c;--up-accent-soft:#1b3222;color-scheme:dark}}
+:root[data-theme="dark"]{--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#69db7c;--up-accent-soft:#1b3222;color-scheme:dark}
+html{padding-top:52px;scroll-padding-top:64px}
+#up-nav{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;
+padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-top:3px solid var(--up-accent);
+border-bottom:1px solid var(--up-line);background:color-mix(in srgb,var(--up-surface) 88%,transparent);
+-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 14px/1.2 var(--up-font);color:var(--up-ink);text-align:left}
+#up-nav a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+#up-nav a:hover{color:var(--up-accent)}
+#up-nav svg{width:24px;height:24px;flex:none;display:block}
+#up-nav .up-home span{font-weight:700}
+#up-nav .up-cat{color:var(--up-accent);font-weight:600}
+#up-nav .up-sep{color:var(--up-muted);flex:none}
+#up-nav .up-title{color:var(--up-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#up-reset{margin:0 0 0 auto;flex:none;font:600 14px/1 var(--up-font);padding:8px 14px;border-radius:999px;cursor:pointer;
+border:1.5px solid var(--up-accent);background:transparent;color:var(--up-accent);transition:background .2s,color .2s}
+#up-reset:hover,#up-reset:focus-visible{background:var(--up-accent);color:var(--up-surface)}
+#up-reset:focus-visible,#up-nav a:focus-visible{outline:2px solid var(--up-accent);outline-offset:2px}
+@media (max-width:560px){#up-nav .up-home span{display:none}}
+@media print{#up-nav{display:none}html{padding-top:0}}
+</style>
+<script>
+document.getElementById('up-reset').addEventListener('click', function () {
+  if (typeof window.resetPage === 'function') window.resetPage();
+  else console.warn('本页没有定义 window.resetPage()，重置按钮无效');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+});
+</script>
+<!-- up-shell:end -->
+<main>
+
+<section>
+  <h1>be going to do 怎么记</h1>
+  <p class="lead">默写时写成了 <span class="x en">We are going hike there.</span>，漏了 <b class="k3">to</b>。这一页讲清楚：这个结构由哪几块组成，为什么 to 一块都不能少。</p>
+</section>
+
+<section class="card analogy">
+  <b>生活比喻：“在去……的路上”</b><br>
+  <span class="en">I'm going <b class="k3">to</b> the park.</span> = 我正在<b>去</b>公园的路上，to 指向终点“公园”。<br>
+  把终点换成一件事：<span class="en">I'm going <b class="k3">to</b> hike.</span> = 我正在“去徒步”的路上，也就是<b>打算去徒步</b>。<br>
+  <b class="k3">to</b> 就是那个指向终点的箭头。没有箭头，going 就不知道要往哪儿去。
+</section>
+
+<section>
+  <h2>口诀：四块积木</h2>
+  <p class="sec-desc">be going to do 不是一个词，是四块积木按顺序拼起来的：</p>
+  <div class="rhyme">
+    <div style="color:var(--c-be)"><b>be</b><span>跟着主语变：I <b>am</b> / he <b>is</b> / we <b>are</b></span></div>
+    <div style="color:var(--c-go)"><b>going</b><span>永远是 going，不变</span></div>
+    <div style="color:var(--c-to)"><b>to</b><span>箭头，<b>不能丢</b>（你漏的就是它）</span></div>
+    <div style="color:var(--c-v)"><b>do</b><span>动词<b>原形</b>，不加 -s、-ing、-ed</span></div>
+  </div>
+  <p class="card" style="margin-top:12px;text-align:center"><b>be 跟人变，going 不变，to 不能丢，动词用原形。</b></p>
+</section>
+
+<!-- 分步动画 -->
+<section>
+  <h2>一步一步搭出你默写的这句</h2>
+  <div class="card" id="demo">
+    <div class="stage" id="demoStage"></div>
+    <p class="caption"></p>
+    <div class="ctrl">
+      <button type="button" class="btn" data-act="prev">◀ 上一步</button>
+      <span class="stepno"></span>
+      <button type="button" class="btn" data-act="next">下一步 ▶</button>
+      <button type="button" class="btn primary" data-act="play">▶ 播放</button>
+      <button type="button" class="btn" data-act="reset">↺ 重置本模块</button>
+    </div>
+  </div>
+</section>
+
+<!-- 造句机 -->
+<section>
+  <h2>自己试试：造句机</h2>
+  <p class="sec-desc">换主语、换动作、换句型，看哪块积木会变、哪块永远不变。</p>
+  <div class="card" id="maker">
+    <div class="opts" data-g="sub"><span class="lab">主语</span></div>
+    <div class="opts" data-g="verb"><span class="lab">动作</span></div>
+    <div class="opts" data-g="form"><span class="lab">句型</span></div>
+    <div class="stage" id="makerStage" style="min-height:110px"></div>
+    <p class="out"></p>
+    <div class="ctrl"><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>
+  </div>
+</section>
+
+<!-- 对比 -->
+<section>
+  <h2>going to 后面：地点还是动作？</h2>
+  <p class="sec-desc">to 后面跟什么，决定了句子的意思。点一下切换：</p>
+  <div class="card" id="cmp">
+    <div class="ctrl" style="margin-top:0">
+      <button type="button" class="btn" data-k="place">to + 地点</button>
+      <button type="button" class="btn" data-k="act">to + 动作</button>
+      <button type="button" class="btn" data-k="both">两个都有</button>
+    </div>
+    <div class="cmp">
+      <div class="card"><h3 class="cmp-t"></h3><p class="big en cmp-e"></p><p class="cmp-z"></p></div>
+      <div class="card"><h3>这里的 to 是</h3><p class="cmp-w"></p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>常见误区</h2>
+  <div class="mis">
+    <div class="card"><b>误区 1：漏 to（你的默写错误）</b><br>
+      <span class="x en">We are going hike there.</span> → <span class="o en">We are going <b>to</b> hike there.</span><br>
+      going 和动词之间一定要有 to。读的时候连成一块：<b>going-to</b>，口语里甚至读成 gonna，说明它俩分不开。</div>
+    <div class="card"><b>误区 2：漏 be</b><br>
+      <span class="x en">He going to play football.</span> → <span class="o en">He <b>is</b> going to play football.</span><br>
+      光有 going 不成句，前面要有 am / is / are。</div>
+    <div class="card"><b>误区 3：to 后面的动词变了形</b><br>
+      <span class="x en">She is going to visits / visiting her grandma.</span> → <span class="o en">She is going to <b>visit</b> her grandma.</span><br>
+      人称的变化已经由 is 管了，to 后面永远是原形。</div>
+  </div>
+</section>
+
+<section class="card sum">
+  <b>一句话总结：</b>be going to do = “打算做某事”，四块积木 <span class="k1">be</span> + <span class="k2">going</span> + <span class="k3">to</span> + <span class="k4">原形</span>，be 跟人变，其余三块都不变，to 是指向“要做的事”的箭头，不能丢。
+</section>
+
+<section class="lq" id="lq" aria-label="练习">
+  <div class="lq-head"><h2>练习</h2><span class="lq-score"></span></div>
+  <p class="lq-sub">学完上面的内容，来检验一下。每题作答后马上看到解析；点「重做练习」清空重来。</p>
+  <div class="lq-list"></div>
+  <div><button type="button" class="lq-redo">↻ 重做练习</button></div>
+</section>
+
+</main>
+
+<script>
+const resets = [];
+window.pageReset = () => resets.forEach(f => f());
+
+const chipHTML = (c, extra = '') =>
+  `<span class="chip k-${c.k}${c.empty ? ' empty' : ''}${c.miss ? ' miss' : ''}${c.glow ? ' glow' : ''}${extra}"><b>${c.t}</b><small>${c.n || '&nbsp;'}</small></span>`;
+
+/* ---------- 分步动画 ---------- */
+{
+  const root = document.getElementById('demo');
+  const stage = document.getElementById('demoStage');
+  const cap = root.querySelector('.caption'), no = root.querySelector('.stepno');
+  const btn = act => root.querySelector(`[data-act="${act}"]`);
+  const W = { k: 'sub', t: 'We', n: '主语' };
+  const R = { k: 'rest', t: 'there.', n: '' };
+  const BE = { k: 'be', t: 'are', n: '跟 we 变' }, GO = { k: 'go', t: 'going', n: '不变' }, TO = { k: 'to', t: 'to', n: '箭头' }, V = { k: 'v', t: 'hike', n: '原形' };
+  const E = t => ({ k: t, t: '__', empty: true });
+  const STEPS = [
+    { chips: [W, E('be'), E('go'), E('to'), V, R], text: '第 1 步：先有“谁”和“做什么”：We … hike there.（我们……去那里徒步）。中间要放三块积木。' },
+    { chips: [W, BE, E('go'), E('to'), V, R], add: 1, text: '第 2 步：放进 be。主语是 we，所以用 are（I 用 am，he/she/it 用 is）。' },
+    { chips: [W, BE, GO, E('to'), V, R], add: 2, text: '第 3 步：放进 going。不管主语是谁，它都是 going，不变。' },
+    { chips: [W, BE, GO, { ...TO, glow: true }, V, R], add: 3, text: '第 4 步：放进 to。它是箭头，指向“要做的事”hike。少了它，going 就不知道往哪去。' },
+    { chips: [W, BE, GO, TO, { ...V, glow: true }, R], text: '第 5 步：检查动词：to 后面用原形 hike，不是 hikes、hiking。句子完成：We are going to hike there.' },
+    { chips: [W, BE, GO, { k: 'to', t: '?', n: '缺 to！', miss: true }, V, R], text: '第 6 步：对照你的默写：We are going ▢ hike there. 红框就是漏掉的 to，老师的插入符号 ∧ 就标在这里。' },
+    { merge: true, text: '第 7 步：把 be going to 记成一整块，它的意思就是“打算 / 将要”，和 will 差不多。块后面再接动词原形。' },
+  ];
+  const INIT = { step: 0, playing: false };
+  let S = { ...INIT }, timer = null, last = -1;
+  const draw = () => {
+    const s = STEPS[S.step];
+    const animate = last !== -1 && S.step === last + 1;
+    if (s.merge) {
+      stage.innerHTML = chipHTML(W) + `<span class="merge${animate ? ' chip drop' : ''}"><span class="row">${chipHTML(BE)}${chipHTML(GO)}${chipHTML(TO)}</span><small>= 打算 / 将要</small></span>` + chipHTML(V) + chipHTML(R);
+    } else {
+      stage.innerHTML = s.chips.map((c, i) => chipHTML(c, animate && s.add === i ? ' drop' : '')).join('');
+    }
+    last = S.step;
+    cap.textContent = s.text; no.textContent = `${S.step + 1} / ${STEPS.length}`;
+    btn('prev').disabled = S.step === 0; btn('next').disabled = S.step === STEPS.length - 1;
+    btn('play').textContent = S.playing ? '⏸ 暂停' : '▶ 播放';
+  };
+  const stop = () => { clearInterval(timer); timer = null; S.playing = false; };
+  const go = d => { S.step = Math.max(0, Math.min(STEPS.length - 1, S.step + d)); draw(); };
+  btn('prev').onclick = () => { stop(); go(-1); };
+  btn('next').onclick = () => { stop(); go(1); };
+  btn('play').onclick = () => {
+    if (S.playing) { stop(); draw(); return; }
+    if (S.step === STEPS.length - 1) { S.step = 0; last = -1; }
+    S.playing = true; draw();
+    timer = setInterval(() => { go(1); if (S.step === STEPS.length - 1) { stop(); draw(); } }, 2200);
+  };
+  const reset = () => { stop(); S = { ...INIT }; last = -1; draw(); };
+  btn('reset').onclick = reset;
+  resets.push(reset);
+  reset();
+}
+
+/* ---------- 造句机 ---------- */
+{
+  const root = document.getElementById('maker');
+  const stage = document.getElementById('makerStage'), out = root.querySelector('.out');
+  const SUBS = [['I', 'am'], ['He', 'is'], ['She', 'is'], ['We', 'are'], ['They', 'are'], ['You', 'are']];
+  const VERBS = [['hike', 'there'], ['visit', 'Kunming'], ['take', 'a train'], ['climb', 'the mountain'], ['fly', 'back home']];
+  const FORMS = ['肯定句', '否定句', '疑问句'];
+  const INIT = { sub: 3, verb: 0, form: 0 };
+  let S = { ...INIT };
+  const groups = { sub: SUBS.map(s => s[0]), verb: VERBS.map(v => v[0]), form: FORMS };
+  for (const g in groups) {
+    const box = root.querySelector(`[data-g="${g}"]`);
+    groups[g].forEach((label, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'btn'; b.textContent = label; b.dataset.i = i;
+      b.onclick = () => { S[g] = i; draw(); };
+      box.append(b);
+    });
+  }
+  const draw = () => {
+    for (const g in groups) root.querySelectorAll(`[data-g="${g}"] .btn`).forEach(b => b.classList.toggle('on', +b.dataset.i === S[g]));
+    const [sub, be] = SUBS[S.sub], [v, rest] = VERBS[S.verb];
+    const end = rest + (S.form === 2 ? '?' : '.');
+    const sc = { k: 'sub', t: sub, n: '主语' }, bc = { k: 'be', t: be, n: '跟主语变' },
+      gc = { k: 'go', t: 'going', n: '不变' }, tc = { k: 'to', t: 'to', n: '不能丢' }, vc = { k: 'v', t: v, n: '原形' }, rc = { k: 'rest', t: end };
+    let chips;
+    if (S.form === 0) chips = [sc, bc, gc, tc, vc, rc];
+    else if (S.form === 1) chips = [sc, bc, { k: 'be', t: 'not', n: 'be 后加 not' }, gc, tc, vc, rc];
+    else chips = [{ ...bc, t: be[0].toUpperCase() + be.slice(1), n: 'be 提到句首' }, { ...sc, t: sub === 'I' ? 'I' : sub.toLowerCase() }, gc, tc, vc, rc];
+    stage.innerHTML = chips.map(c => chipHTML(c, ' drop')).join('');
+    out.textContent = S.form === 0 ? '肯定句：主语 + be + going to + 原形。'
+      : S.form === 1 ? '否定句：只在 be 后面加 not（也可缩写成 isn\'t / aren\'t，I am not 没有缩写 amn\'t），going to + 原形不动。'
+      : '疑问句：只把 be 挪到句首，going to + 原形还是不动。';
+  };
+  const reset = () => { S = { ...INIT }; draw(); };
+  root.querySelector('[data-act="reset"]').onclick = reset;
+  resets.push(reset);
+  reset();
+}
+
+/* ---------- 对比 ---------- */
+{
+  const root = document.getElementById('cmp');
+  const D = {
+    place: { t: 'going to + 地点', e: 'We are going <b class="k3">to</b> the park.', z: '我们正在去公园（的路上）。真的在走路。', w: '介词，“到……去”。to 后面是名词（地点）。这里的 going 是 go 的进行时，意思就是“去”。' },
+    act: { t: 'going to + 动作', e: 'We are going <b class="k3">to</b> <b class="k4">hike</b>.', z: '我们打算去徒步。说的是计划，还没开始。', w: 'be going to 的一部分，to 后面是<b>动词原形</b>。整块表示“打算 / 将要”。' },
+    both: { t: '两个叠在一起', e: 'We are going <b class="k3">to</b> <b class="k4">go</b> to the park.', z: '我们打算去公园。', w: '第一个 to 属于 be going to，后面接原形 go；第二个 to 是“到……去”，后面接地点。两个都不能省。' },
+  };
+  const INIT = { k: 'act' };
+  let S = { ...INIT };
+  const draw = () => {
+    const d = D[S.k];
+    root.querySelectorAll('[data-k]').forEach(b => b.classList.toggle('on', b.dataset.k === S.k));
+    root.querySelector('.cmp-t').textContent = d.t;
+    root.querySelector('.cmp-e').innerHTML = d.e;
+    root.querySelector('.cmp-z').textContent = d.z;
+    root.querySelector('.cmp-w').innerHTML = d.w;
+  };
+  root.querySelectorAll('[data-k]').forEach(b => b.onclick = () => { S.k = b.dataset.k; draw(); });
+  const reset = () => { S = { ...INIT }; draw(); };
+  resets.push(reset);
+  reset();
+}
+
+/* ---------- 练习题 ---------- */
+window.LQ_ITEMS = [
+  { type: '选择', q: 'We are going ______ in Zhangjiajie Forest Park.', opts: ['hike', 'to hike', 'to hiking'], ans: 1,
+    why: 'be going to 后面接 <b>to + 动词原形</b>：to hike。A 漏了 to（就是默写里的错误），C 把原形写成了 -ing。' },
+  { type: '选择', q: 'My parents ______ going to fly to Kunming next week.', opts: ['am', 'is', 'are'], ans: 2,
+    why: '主语 my parents 是复数，be 用 are。四块积木里只有 be 跟着主语变。' },
+  { type: '判断', q: '<span class="en">He going to play football after school.</span> 这句话是对的。', opts: ['对', '错'], ans: 1,
+    why: '误区 2：漏了 be。应该是 He <b>is</b> going to play football after school.' },
+  { type: '选择', q: '改错：<span class="en">She is going visit her grandma this weekend.</span> 错在哪里？', opts: ['is 应改为 are', 'going 后面漏了 to', 'visit 应改为 visits'], ans: 1,
+    why: '和你默写的错误一模一样：going 后面少了箭头 to。she 用 is 没错；to 后面要用原形 visit，不能加 -s。' },
+  { type: '选择', q: 'I\'m going to ______ my homework tonight.', opts: ['doing', 'does', 'do'], ans: 2,
+    why: '误区 3：to 后面永远用原形，主语是谁都一样。人称变化已经体现在 am 上了。' },
+  { type: '填空', q: 'Look at the dark clouds! It ______ rain.（填三个词）', ans: ['is going to', '\'s going to', "'s going to"], placeholder: '三个词',
+    why: '主语 it 用 is，再接 going to，后面 rain 是原形。看到乌云这种迹象推断“要下雨了”，正是 be going to 的典型用法。' },
+  { type: '填空', q: '改成否定句：<span class="en">We are going to climb the mountain.</span> → We ______ going to climb the mountain.', ans: ['are not', 'aren\'t', "aren't"], placeholder: '两个词或缩写',
+    why: '否定句只在 be 后面加 not：are not / aren\'t，going to climb 一个字母都不动（可以回到造句机里选“否定句”看看）。' },
+  { type: '选择', q: '下面哪一句用的是 be going to do（表示“打算做”）？', opts: ['We are going to the zoo now.', 'We are going to have a picnic.', 'We are going home.'], ans: 1,
+    why: '只有 B 的 to 后面是动词原形 have，表示打算。A 的 to 后面是地点 the zoo（“正在去”）；C 的 home 是副词，前面本来就不用 to。' },
+  { type: '选择', q: '______ he going to take a high-speed train to Lijiang?', opts: ['Does', 'Is', 'Will'], ans: 1,
+    why: '疑问句只把 be 提到句首：He is going to … → <b>Is</b> he going to …? 不用 does；will 和 be going to 也不能叠在一起用。' },
+];
+</script>
+<script>
+(() => {
+  const box = document.getElementById('lq');
+  const items = window.LQ_ITEMS || [];
+  const list = box.querySelector('.lq-list'), score = box.querySelector('.lq-score');
+  const norm = s => String(s).trim().toLowerCase().replace(/[’‘]/g, "'").replace(/[−–—]/g, '-').replace(/\s+/g, '');
+  let answered = 0, right = 0;
+
+  function update() {
+    const all = answered === items.length;
+    score.textContent = `已答 ${answered} / ${items.length} · 答对 ${right}` +
+      (all ? (right === items.length ? ' · 全对！' : ' · 看看解析，再重做一次') : '');
+  }
+
+  function render() {
+    answered = 0; right = 0; list.innerHTML = '';
+    items.forEach((it, i) => {
+      const el = document.createElement('div');
+      el.className = 'lq-item';
+      el.innerHTML = `<div class="lq-q"><span class="lq-tag">${it.type}</span>${i + 1}. ${it.q}</div><div class="lq-a"></div><div class="lq-why"></div>`;
+      const a = el.querySelector('.lq-a'), why = el.querySelector('.lq-why');
+      const judge = (ok, answer) => {
+        answered++; if (ok) right++;
+        el.classList.add(ok ? 'lq-is-ok' : 'lq-is-bad');
+        why.innerHTML = (ok ? '<b class="lq-ok">✓ 正确。</b>' : `<b class="lq-bad">✗ 不对，正确答案：${answer}。</b>`) + it.why;
+        update();
+      };
+      if (it.opts) {
+        a.classList.add('lq-opts');
+        it.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'lq-opt'; b.innerHTML = o;
+          b.onclick = () => {
+            a.querySelectorAll('button').forEach(x => x.disabled = true);
+            a.children[it.ans].classList.add('lq-right');
+            if (j !== it.ans) b.classList.add('lq-wrong');
+            judge(j === it.ans, it.opts[it.ans]);
+          };
+          a.append(b);
+        });
+      } else {
+        a.classList.add('lq-fill');
+        a.innerHTML = `<input type="text" autocomplete="off" spellcheck="false" placeholder="${it.placeholder || '输入答案'}" aria-label="第 ${i + 1} 题答案"><button type="button" class="lq-opt">确定</button>`;
+        const inp = a.querySelector('input'), go = a.querySelector('button');
+        const submit = () => {
+          if (!inp.value.trim()) { inp.focus(); return; }
+          inp.disabled = go.disabled = true;
+          const ok = it.ans.some(x => norm(x) === norm(inp.value));
+          inp.classList.add(ok ? 'lq-right' : 'lq-wrong');
+          judge(ok, it.ans[0]);
+        };
+        go.onclick = submit;
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      }
+      list.append(el);
+    });
+    update();
+  }
+
+  box.querySelector('.lq-redo').addEventListener('click', render);
+  window.resetPage = () => {
+    if (typeof window.pageReset === 'function') window.pageReset();
+    render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
