@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>气温列式与角的判断</title>
+<meta name="description" content="两道错题分析：①“每升高 100 米降 0.6℃”怎么列式，为什么 (20−0.6x)/100 不对，用“代入 0 和 100 检验”秒排除；②线段中点、线段与射线、钝角、∠B 表示法四个说法逐个用动画判断。">
+<style>
+:root{
+  --bg:var(--up-bg); --surface:var(--up-surface); --ink:var(--up-ink); --muted:var(--up-muted); --line:var(--up-line);
+  --accent:var(--up-accent); --ok:var(--up-ok); --bad:var(--up-bad);
+  --right:#1c7ed6; --wrong:#e8590c; --cold:#4dabf7; --warm:#fa5252; --mnt:#a9c6a0; --c3:#7048e8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --right:#74c0fc; --wrong:#ffa94d; --cold:#74c0fc; --warm:#ff8787; --mnt:#5c7a55; --c3:#b197fc; }
+}
+:root[data-theme="dark"]{ --right:#74c0fc; --wrong:#ffa94d; --cold:#74c0fc; --warm:#ff8787; --mnt:#5c7a55; --c3:#b197fc; }
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--up-font);padding:24px 16px 96px}
+main{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.25;margin:0 0 8px}
+h2{font-size:1.4rem;margin:0 0 8px}
+h3{font-size:1.1rem;margin:0 0 6px}
+p{margin:0}
+.lead{color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--up-radius);box-shadow:var(--up-shadow);padding:16px}
+.analogy{border-left:4px solid var(--accent)}
+.warn{border-left:4px solid var(--wrong)}
+.sum{border-left:4px solid var(--right)}
+.btn{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn:disabled{opacity:.45;cursor:default}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.stepno{font-family:var(--up-mono);color:var(--muted);font-size:.9rem;min-width:56px;text-align:center}
+.stage{border-radius:10px;background:var(--up-surface-2);margin-top:12px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto}
+.caption{min-height:3.4em;margin-top:10px}
+.qbox{background:var(--up-surface-2);border-radius:10px;padding:12px 14px;margin-top:10px;font-size:15px}
+.mono{font-family:var(--up-mono)}
+.frac{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font-size:.9em;line-height:1.15;margin:0 2px}
+.frac>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.tag{display:inline-block;font-size:12px;border-radius:999px;padding:0 8px;border:1.5px solid currentColor;margin-left:6px;vertical-align:2px}
+.t-right{color:var(--right)} .t-wrong{color:var(--wrong)}
+.stack{display:flex;flex-direction:column;gap:16px}
+input[type=range]{width:min(100%,360px);accent-color:var(--accent)}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin-top:12px}
+.opt{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px;transition:border-color .4s,background .4s}
+.opt b{font-family:var(--up-mono)}
+.opt .v{font-family:var(--up-mono);font-size:1.1rem;display:block}
+.opt.hit{border-color:var(--right);background:color-mix(in srgb,var(--right) 10%,transparent)}
+.opt.miss{opacity:.75}
+.opt.miss .v{color:var(--wrong)}
+.truth{margin-top:10px;font-weight:600}
+.climber{transition:transform .8s ease}
+.tfill{transform-box:fill-box;transform-origin:bottom;transition:transform .8s ease}
+.judge{display:inline-block;font-weight:700;padding:0 8px;border-radius:6px;margin-left:6px}
+.judge.no{color:var(--wrong);border:1.5px solid var(--wrong)}
+.judge.yes{color:var(--right);border:1.5px solid var(--right)}
+.status{margin-top:8px;min-height:3.2em}
+ul{margin:6px 0 0;padding-left:1.3em}
+@media (prefers-reduced-motion: reduce){.climber,.tfill,.opt{transition:none}}
+:root{--lq-surface:var(--surface);--lq-ink:var(--ink);--lq-muted:var(--muted);--lq-line:var(--line);--lq-accent:var(--accent);--lq-ok:var(--ok);--lq-bad:var(--bad)}
+/* ---------- 练习题（learn 通用组件，颜色由上方 --lq-* 映射） ---------- */
+.lq{display:grid;gap:12px;margin-bottom:56px}
+.lq-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.lq-head h2{margin:0;font-size:var(--lq-h2,22px);letter-spacing:normal;color:var(--lq-ink);text-transform:none}
+.lq-sub{margin:0;color:var(--lq-muted);font-size:14px}
+.lq-score{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--lq-muted);font-variant-numeric:tabular-nums}
+.lq-list{display:grid;gap:10px}
+.lq-item{background:var(--lq-surface);border:1.5px solid var(--lq-line);border-radius:10px;padding:12px 16px;display:grid;gap:10px;min-width:0;color:var(--lq-ink);text-align:left}
+.lq-item.lq-is-ok{border-color:var(--lq-ok)}
+.lq-item.lq-is-bad{border-color:var(--lq-bad)}
+.lq-q{font-size:15px;font-weight:600;line-height:1.6}
+.lq-tag{display:inline-block;font-size:11px;font-weight:500;line-height:1.6;color:var(--lq-muted);border:1px solid var(--lq-line);border-radius:999px;padding:0 8px;margin-right:8px;vertical-align:1px}
+.lq-opts,.lq-fill{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lq .lq-opt,.lq .lq-redo{font:inherit;font-size:14px;line-height:1.4;padding:6px 14px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);cursor:pointer;text-align:left;opacity:1}
+.lq .lq-opt:hover:not(:disabled),.lq .lq-redo:hover{border-color:var(--lq-accent)}
+.lq .lq-opt:disabled{cursor:default;opacity:1}
+.lq .lq-opt.lq-right{border-color:var(--lq-ok);color:var(--lq-ok);font-weight:700}
+.lq .lq-opt.lq-wrong{border-color:var(--lq-bad);color:var(--lq-bad);text-decoration:line-through}
+.lq-fill input{font:inherit;font-size:14px;padding:6px 10px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);width:min(100%,200px)}
+.lq-fill input.lq-right{border-color:var(--lq-ok)}
+.lq-fill input.lq-wrong{border-color:var(--lq-bad)}
+.lq-why{font-size:14px;line-height:1.65;color:var(--lq-muted)}
+.lq-why:empty{display:none}
+.lq-why .lq-ok{color:var(--lq-ok)}
+.lq-why .lq-bad{color:var(--lq-bad)}
+
+</style>
+</head>
+<body>
+<!-- up-shell:begin（由 scripts/shell.mjs 自动生成，勿手改） -->
+<nav id="up-nav" aria-label="网站导航">
+<a class="up-home" href="/" title="Up 学习站首页"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="up-nav-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c6ef5"/><stop offset="1" stop-color="#7048e8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#up-nav-g)"/><path d="M12 52V42a2 2 0 0 1 2-2h10V32a2 2 0 0 1 2-2h10v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v30z" fill="#fff"/><circle cx="43" cy="13" r="5.5" fill="#ffa94d"/></svg><span>Up 学习站</span></a>
+<span class="up-sep" aria-hidden="true">›</span><a class="up-cat" href="/math">数学</a>
+<span class="up-sep" aria-hidden="true">›</span><span class="up-title">气温列式与角的判断</span>
+<button id="up-reset" type="button" title="把整页恢复到刚打开时的样子">↺ 重置</button>
+</nav>
+<style>
+:root{--up-bg:#f5f6f8;--up-surface:#ffffff;--up-surface-2:#eef0f4;--up-ink:#1d2127;--up-muted:#626b78;--up-line:#dfe2e8;--up-ok:#2b8a3e;--up-bad:#d6336c;--up-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);--up-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;--up-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--up-radius:12px;--up-accent:#d9480f;--up-accent-soft:#fff1e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#ff8a50;--up-accent-soft:#3a2218;color-scheme:dark}}
+:root[data-theme="dark"]{--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#ff8a50;--up-accent-soft:#3a2218;color-scheme:dark}
+html{padding-top:52px;scroll-padding-top:64px}
+#up-nav{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;
+padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-top:3px solid var(--up-accent);
+border-bottom:1px solid var(--up-line);background:color-mix(in srgb,var(--up-surface) 88%,transparent);
+-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 14px/1.2 var(--up-font);color:var(--up-ink);text-align:left}
+#up-nav a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+#up-nav a:hover{color:var(--up-accent)}
+#up-nav svg{width:24px;height:24px;flex:none;display:block}
+#up-nav .up-home span{font-weight:700}
+#up-nav .up-cat{color:var(--up-accent);font-weight:600}
+#up-nav .up-sep{color:var(--up-muted);flex:none}
+#up-nav .up-title{color:var(--up-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#up-reset{margin:0 0 0 auto;flex:none;font:600 14px/1 var(--up-font);padding:8px 14px;border-radius:999px;cursor:pointer;
+border:1.5px solid var(--up-accent);background:transparent;color:var(--up-accent);transition:background .2s,color .2s}
+#up-reset:hover,#up-reset:focus-visible{background:var(--up-accent);color:var(--up-surface)}
+#up-reset:focus-visible,#up-nav a:focus-visible{outline:2px solid var(--up-accent);outline-offset:2px}
+@media (max-width:560px){#up-nav .up-home span{display:none}}
+@media print{#up-nav{display:none}html{padding-top:0}}
+</style>
+<script>
+document.getElementById('up-reset').addEventListener('click', function () {
+  if (typeof window.resetPage === 'function') window.resetPage();
+  else console.warn('本页没有定义 window.resetPage()，重置按钮无效');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+});
+</script>
+<!-- up-shell:end -->
+<main>
+
+<section>
+  <h1>两道错题：气温列式与角的判断</h1>
+  <p class="lead">第 4 题选了 B（正确答案 D），第 5 题选了 B（正确答案 A）。下面一题一题拆开看：错在哪、怎么想、以后怎么一眼识破。</p>
+</section>
+
+<!-- ================= 第 4 题 ================= -->
+<section class="stack">
+  <h2>第 4 题：山上的气温</h2>
+  <div class="qbox">山上温度从山脚开始<b>每升高 100 米降低 0.6℃</b>，山脚 20℃，比山脚高 x 米处的温度为（　）<br>
+    A. <span class="frac"><span>20 − x</span><span>0.6</span></span>℃
+    B. <span class="frac"><span>20 − 0.6x</span><span>100</span></span>℃ <span class="tag t-wrong">你选的</span>
+    C. (20 − 0.6x)℃
+    D. (20 − <span class="frac"><span>0.6</span><span>100</span></span>x)℃ <span class="tag t-right">正确</span>
+  </div>
+
+  <div class="card analogy">
+    <b>生活比喻：爬楼梯数台阶。</b><br>每爬一层（100 米）冷 0.6℃。想知道冷了多少，先数<b>爬了几层</b>，再乘 0.6。最后从 20℃ 里减掉——<b>20 本身不动</b>。
+  </div>
+
+  <div class="card" id="mnt">
+    <h3>一步一步看：一层一层往上爬</h3>
+    <div class="stage">
+      <svg viewBox="0 0 600 270" role="img" aria-label="登山与温度计">
+        <polygon points="20,250 260,40 470,250" fill="var(--mnt)" opacity=".55"/>
+        <g id="mnt-ticks" font-size="12" fill="var(--up-muted)"></g>
+        <g class="climber" id="mnt-climber">
+          <circle cx="0" cy="-16" r="9" fill="var(--warm)"/>
+          <rect x="-6" y="-8" width="12" height="10" rx="3" fill="var(--warm)"/>
+        </g>
+        <!-- 温度计 -->
+        <rect x="513" y="30" width="22" height="200" rx="11" fill="var(--up-surface)" stroke="var(--up-line)" stroke-width="2"/>
+        <rect class="tfill" id="mnt-fill" x="518" y="40" width="12" height="190" rx="6" fill="var(--cold)"/>
+        <circle cx="524" cy="236" r="18" fill="var(--cold)"/>
+        <text id="mnt-temp" x="524" y="20" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)" font-family="var(--up-mono)">20℃</text>
+      </svg>
+    </div>
+    <p class="caption" id="mnt-cap"></p>
+    <div class="ctrl">
+      <button type="button" class="btn" data-act="prev">◀ 上一步</button>
+      <span class="stepno"></span>
+      <button type="button" class="btn" data-act="next">下一步 ▶</button>
+      <button type="button" class="btn primary" data-act="play">▶ 播放</button>
+      <button type="button" class="btn" data-act="reset">↺ 重置本模块</button>
+    </div>
+  </div>
+
+  <div class="card warn">
+    <h3>你选 B 错在哪？</h3>
+    <p>B 是 <span class="frac"><span>20 − 0.6x</span><span>100</span></span>：分数线把 <b>20 也一起除以了 100</b>。<br>
+      可 20 是山脚的温度，跟“爬了几层”没关系，不该被除。正确的是只把“降低的部分”除以 100：<br>
+      <span class="mono">20 − 0.6 × <span class="frac"><span>x</span><span>100</span></span> = 20 − <span class="frac"><span>0.6</span><span>100</span></span>x</span>。</p>
+  </div>
+
+  <div class="card" id="chk">
+    <h3>自己试试：代入检验，10 秒排除错误选项</h3>
+    <p>拖动滑块选一个高度，看四个选项算出的温度，跟“真实温度”（一层一层数出来的）比一比。</p>
+    <div class="ctrl">
+      <label for="chk-x">高度 x = <b class="mono" id="chk-xv">0</b> 米</label>
+      <input type="range" id="chk-x" min="0" max="2000" step="100">
+    </div>
+    <div class="ctrl">
+      <button type="button" class="btn" data-x="0">试 x = 0（山脚）</button>
+      <button type="button" class="btn" data-x="100">试 x = 100</button>
+      <button type="button" class="btn" data-act="reset">↺ 重置本模块</button>
+    </div>
+    <p class="truth" id="chk-truth"></p>
+    <div class="opts" id="chk-opts"></div>
+    <p class="status" id="chk-tip"></p>
+  </div>
+
+  <div class="card sum">
+    <b>一句话：</b>“每 100 米降 0.6℃”→ 先算<b>有几个 100 米</b>（x÷100），再乘 0.6，最后<b>从 20 里减</b>。拿不准时，代入 x = 0 必须得 20，x = 100 必须得 19.4。
+  </div>
+</section>
+
+<!-- ================= 第 5 题 ================= -->
+<section class="stack">
+  <h2>第 5 题：四个说法，对的有几个</h2>
+  <div class="qbox">
+    ① 如果线段 AB = BC，则 B 是线段 AC 的中点；<br>
+    ② 线段和射线都可看作直线上的一部分；<br>
+    ③ 大于直角的角是钝角；<br>
+    ④ 如图，∠ABD 也可用 ∠B 表示。<br>
+    A. 1 个 <span class="tag t-right">正确</span>　B. 2 个 <span class="tag t-wrong">你选的</span>　C. 3 个　D. 4 个
+  </div>
+  <div class="card warn">
+    <b>从卷面看：</b>你划掉了 ③④，觉得 ①② 对，所以选了 2 个。③④ 判断对了，<b>栽在 ① 上</b>——它少了“A、B、C 在同一条直线上”这个条件。
+  </div>
+
+  <!-- ① -->
+  <div class="card" id="s1">
+    <h3>① AB = BC，B 就是中点吗？<span class="judge no">错</span></h3>
+    <p>拖动滑块转动 BC。BC 一直和 AB 一样长（C 始终在虚线圆上），看 B 是不是 AC 的中点。</p>
+    <div class="stage">
+      <svg viewBox="0 -14 600 190" role="img" aria-label="AB 等于 BC 的不同位置">
+        <circle cx="300" cy="150" r="120" fill="none" stroke="var(--up-line)" stroke-dasharray="5 5"/>
+        <line id="s1-ac" stroke="var(--c3)" stroke-width="2" stroke-dasharray="6 5"/>
+        <line x1="180" y1="150" x2="300" y2="150" stroke="var(--right)" stroke-width="4"/>
+        <line id="s1-bc" x1="300" y1="150" stroke="var(--right)" stroke-width="4"/>
+        <circle cx="180" cy="150" r="5" fill="var(--ink)"/><text x="170" y="172" font-size="16" fill="var(--ink)">A</text>
+        <circle cx="300" cy="150" r="5" fill="var(--ink)"/><text x="294" y="172" font-size="16" fill="var(--ink)">B</text>
+        <circle id="s1-c" r="5" fill="var(--ink)"/><text id="s1-ct" font-size="16" fill="var(--ink)">C</text>
+        <circle id="s1-m" r="5" fill="var(--c3)"/><text id="s1-mt" font-size="14" fill="var(--c3)">M（AC 中点）</text>
+      </svg>
+    </div>
+    <div class="ctrl">
+      <label for="s1-r">∠ABC = <b class="mono" id="s1-rv"></b>°</label>
+      <input type="range" id="s1-r" min="40" max="180" step="5">
+      <button type="button" class="btn" data-act="reset">↺ 重置本模块</button>
+    </div>
+    <p class="status" id="s1-tip"></p>
+  </div>
+
+  <!-- ② -->
+  <div class="card">
+    <h3>② 线段和射线都是直线的一部分<span class="judge yes">对</span></h3>
+    <div class="stage">
+      <svg viewBox="0 0 600 120" role="img" aria-label="直线上截取线段和射线">
+        <defs><marker id="arw" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--up-muted)"/></marker></defs>
+        <line x1="30" y1="40" x2="570" y2="40" stroke="var(--up-muted)" stroke-width="2" marker-start="url(#arw)" marker-end="url(#arw)"/>
+        <line x1="150" y1="40" x2="300" y2="40" stroke="var(--right)" stroke-width="6"/>
+        <circle cx="150" cy="40" r="5" fill="var(--ink)"/><circle cx="300" cy="40" r="5" fill="var(--ink)"/>
+        <text x="225" y="28" text-anchor="middle" font-size="14" fill="var(--right)">线段：两头都截断</text>
+        <line x1="30" y1="90" x2="570" y2="90" stroke="var(--up-muted)" stroke-width="2" marker-start="url(#arw)" marker-end="url(#arw)"/>
+        <line x1="250" y1="90" x2="560" y2="90" stroke="var(--c3)" stroke-width="6"/>
+        <circle cx="250" cy="90" r="5" fill="var(--ink)"/>
+        <text x="400" y="78" text-anchor="middle" font-size="14" fill="var(--c3)">射线：只截断一头</text>
+      </svg>
+    </div>
+    <p class="caption">在一条直线上截掉两头得到线段，截掉一头得到射线，所以都是直线的一部分。</p>
+  </div>
+
+  <!-- ③ -->
+  <div class="card" id="s3">
+    <h3>③ 大于直角的角就是钝角吗？<span class="judge no">错</span></h3>
+    <p>拖动滑块，从 0° 一直转到 360°，看每个范围叫什么角。</p>
+    <div class="stage">
+      <svg viewBox="0 0 600 300" role="img" aria-label="角的分类">
+        <path id="s3-arc" fill="var(--up-accent-soft)" stroke="var(--accent)" stroke-width="2"/>
+        <line x1="300" y1="150" x2="440" y2="150" stroke="var(--ink)" stroke-width="3"/>
+        <line id="s3-ray" x1="300" y1="150" stroke="var(--ink)" stroke-width="3"/>
+        <circle cx="300" cy="150" r="5" fill="var(--ink)"/>
+        <text id="s3-name" x="20" y="34" font-size="22" font-weight="700" fill="var(--accent)"></text>
+      </svg>
+    </div>
+    <div class="ctrl">
+      <label for="s3-r">角度 = <b class="mono" id="s3-rv"></b>°</label>
+      <input type="range" id="s3-r" min="0" max="360" step="5">
+      <button type="button" class="btn" data-a="135">135°</button>
+      <button type="button" class="btn" data-a="180">180°</button>
+      <button type="button" class="btn" data-a="270">270°</button>
+      <button type="button" class="btn" data-act="reset">↺ 重置本模块</button>
+    </div>
+    <p class="status" id="s3-tip"></p>
+  </div>
+
+  <!-- ④ -->
+  <div class="card" id="s4">
+    <h3>④ ∠ABD 能写成 ∠B 吗？<span class="judge no">错</span></h3>
+    <div class="stage">
+      <svg viewBox="0 0 460 200" role="img" aria-label="以 B 为顶点的三个角">
+        <path id="s4-a1" fill="none" stroke="var(--wrong)" stroke-width="3"/>
+        <path id="s4-a2" fill="none" stroke="var(--c3)" stroke-width="3"/>
+        <path id="s4-a3" fill="none" stroke="var(--right)" stroke-width="3"/>
+        <line x1="60" y1="165" x2="330" y2="45" stroke="var(--ink)" stroke-width="2.5"/>
+        <line x1="60" y1="165" x2="360" y2="110" stroke="var(--ink)" stroke-width="2.5"/>
+        <line x1="60" y1="165" x2="390" y2="165" stroke="var(--ink)" stroke-width="2.5"/>
+        <text x="336" y="42" font-size="16" fill="var(--ink)">A</text>
+        <text x="366" y="112" font-size="16" fill="var(--ink)">C</text>
+        <text x="396" y="170" font-size="16" fill="var(--ink)">D</text>
+        <text x="40" y="186" font-size="16" fill="var(--ink)">B</text>
+      </svg>
+    </div>
+    <p class="caption" id="s4-cap"></p>
+    <div class="ctrl">
+      <button type="button" class="btn" data-act="prev">◀ 上一步</button>
+      <span class="stepno"></span>
+      <button type="button" class="btn" data-act="next">下一步 ▶</button>
+      <button type="button" class="btn primary" data-act="play">▶ 播放</button>
+      <button type="button" class="btn" data-act="reset">↺ 重置本模块</button>
+    </div>
+  </div>
+
+  <div class="card sum">
+    <b>结论：</b>只有 ② 对，共 1 个，选 <b>A</b>。<br>
+    <b>记住三个“陷阱条件”：</b>
+    <ul>
+      <li>中点：除了 AB = BC，还要 <b>B 在线段 AC 上</b>（三点共线）。</li>
+      <li>钝角：<b>大于 90° 且小于 180°</b>；180° 是平角，360° 是周角。</li>
+      <li>一个字母表示角：只有这个顶点处<b>只有一个角</b>时才行。</li>
+    </ul>
+  </div>
+</section>
+
+<section class="lq" id="lq" aria-label="练习">
+  <div class="lq-head"><h2>练习</h2><span class="lq-score"></span></div>
+  <p class="lq-sub">同类题换个说法再来。每题作答后马上看到解析；点「重做练习」清空重来。</p>
+  <div class="lq-list"></div>
+  <div><button type="button" class="lq-redo">↻ 重做练习</button></div>
+</section>
+
+</main>
+
+<script>
+const resets = [];
+window.pageReset = () => resets.forEach(f => f());
+const fmt = v => { const r = Math.round(v * 100) / 100; return (Object.is(r, -0) ? 0 : r).toString().replace('-', '−'); };
+const rad = d => d * Math.PI / 180;
+// 从 SVG 角 a1 顺时针（屏幕上）扫到 a2 的圆弧
+const arc = (cx, cy, r, a1, a2, fill) => {
+  const p = a => `${(cx + r * Math.cos(a)).toFixed(2)},${(cy + r * Math.sin(a)).toFixed(2)}`;
+  const large = a2 - a1 > Math.PI ? 1 : 0;
+  return (fill ? `M${cx},${cy}L` : 'M') + `${p(a1)}A${r},${r} 0 ${large} 1 ${p(a2)}` + (fill ? 'Z' : '');
+};
+
+/* 通用分步模块 */
+function stepper(root, n, draw, ms = 1400) {
+  const btn = a => root.querySelector(`[data-act="${a}"]`), no = root.querySelector('.stepno');
+  let step = 0, timer = null;
+  const paint = () => {
+    draw(step); no.textContent = `${step + 1} / ${n}`;
+    btn('prev').disabled = step === 0; btn('next').disabled = step === n - 1;
+    btn('play').textContent = timer ? '⏸ 暂停' : '▶ 播放';
+  };
+  const stop = () => { clearInterval(timer); timer = null; };
+  const go = d => { step = Math.max(0, Math.min(n - 1, step + d)); paint(); };
+  btn('prev').onclick = () => { stop(); go(-1); };
+  btn('next').onclick = () => { stop(); go(1); };
+  btn('play').onclick = () => {
+    if (timer) { stop(); paint(); return; }
+    if (step === n - 1) step = 0;
+    timer = setInterval(() => { go(1); if (step === n - 1) { stop(); paint(); } }, ms);
+    paint();
+  };
+  const reset = () => { stop(); step = 0; paint(); };
+  btn('reset').onclick = reset;
+  resets.push(reset); reset();
+}
+
+/* ---------- 第 4 题：爬山 ---------- */
+{
+  const root = document.getElementById('mnt');
+  const cl = document.getElementById('mnt-climber'), fill = document.getElementById('mnt-fill');
+  const temp = document.getElementById('mnt-temp'), cap = document.getElementById('mnt-cap');
+  const ticks = document.getElementById('mnt-ticks');
+  // 左坡 (20,250) → (260,40)：每 100 米上升 40px、右移 ~45.7px
+  const pos = k => [20 + k * 240 / 5.25, 250 - k * 40];
+  for (let k = 0; k <= 5; k++) {
+    const [x, y] = pos(k);
+    ticks.insertAdjacentHTML('beforeend', `<line x1="${x - 4}" y1="${y}" x2="${x + 4}" y2="${y}" stroke="var(--up-muted)"/>` +
+      `<text x="${x - 10}" y="${y + 4}" text-anchor="end">${k < 5 ? k * 100 + ' 米' : 'x 米'}</text>`);
+  }
+  const S = [
+    { k: 0, t: 20, text: '山脚：高度 0 米，温度 20℃。这是起点，后面每一步都从 20 往下减。' },
+    { k: 1, t: 19.4, text: '升高 100 米 = 1 个“100 米”→ 降 0.6×1 = 0.6℃ → 20 − 0.6 = 19.4℃。' },
+    { k: 2, t: 18.8, text: '升高 200 米 = 2 个“100 米”→ 降 0.6×2 = 1.2℃ → 20 − 1.2 = 18.8℃。' },
+    { k: 3, t: 18.2, text: '升高 300 米 = 3 个“100 米”→ 降 0.6×3 = 1.8℃ → 20 − 1.8 = 18.2℃。' },
+    { k: 4, t: 17.6, text: '规律：几个“100 米”就降几个 0.6。400 米 → 400÷100 = 4 个 → 20 − 0.6×4 = 17.6℃。' },
+    { k: 5, t: null, text: '升高 x 米 → 有 x÷100 个“100 米”→ 降 0.6×x/100 ℃ → 温度 = 20 − 0.6x/100 ℃，就是 D。20 始终没被除。' },
+  ];
+  stepper(root, S.length, i => {
+    const s = S[i], [x, y] = pos(s.k);
+    cl.style.transform = `translate(${x + 14}px, ${y - 2}px)`;
+    const t = s.t ?? 16.9;
+    fill.style.transform = `scaleY(${(t - 14) / 7})`;
+    temp.textContent = s.t == null ? '?℃' : fmt(s.t) + '℃';
+    cap.textContent = s.text;
+  });
+}
+
+/* ---------- 第 4 题：代入检验 ---------- */
+{
+  const root = document.getElementById('chk');
+  const r = document.getElementById('chk-x'), xv = document.getElementById('chk-xv');
+  const truth = document.getElementById('chk-truth'), box = document.getElementById('chk-opts'), tip = document.getElementById('chk-tip');
+  const OPTS = [
+    ['A', '(20 − x) ÷ 0.6', x => (20 - x) / 0.6],
+    ['B', '(20 − 0.6x) ÷ 100', x => (20 - 0.6 * x) / 100],
+    ['C', '20 − 0.6x', x => 20 - 0.6 * x],
+    ['D', '20 − 0.6x ÷ 100', x => 20 - 0.6 * x / 100],
+  ];
+  box.innerHTML = OPTS.map(o => `<div class="opt"><b>${o[0]}.</b> ${o[1]}<span class="v"></span></div>`).join('');
+  const INIT = 0;
+  const draw = () => {
+    const x = +r.value, real = 20 - 0.6 * (x / 100);
+    xv.textContent = x;
+    truth.textContent = `真实温度：${x}÷100 = ${fmt(x / 100)} 个“100 米”，20 − 0.6×${fmt(x / 100)} = ${fmt(real)}℃`;
+    OPTS.forEach((o, i) => {
+      const v = o[2](x), el = box.children[i], ok = Math.abs(v - real) < 1e-9;
+      el.className = 'opt ' + (ok ? 'hit' : 'miss');
+      el.querySelector('.v').textContent = `= ${fmt(v)}℃ ${ok ? '✓' : '✗'}`;
+    });
+    tip.textContent = x === 0 ? '在山脚（x = 0），温度必须是 20℃。A 得 33.33、B 得 0.2，当场排除；B 把 20 也除以了 100，所以山脚都只剩 0.2℃。'
+      : x === 100 ? '再试 x = 100，真实是 19.4℃。C 得 −40 被排除——C 把“每 100 米降 0.6”当成了“每 1 米降 0.6”。只剩 D。'
+      : '随便换几个高度，始终只有 D 和真实温度一致。';
+  };
+  r.oninput = draw;
+  root.querySelectorAll('[data-x]').forEach(b => b.onclick = () => { r.value = b.dataset.x; draw(); });
+  const reset = () => { r.value = INIT; draw(); };
+  root.querySelector('[data-act="reset"]').onclick = reset;
+  resets.push(reset); reset();
+}
+
+/* ---------- ① AB = BC ---------- */
+{
+  const root = document.getElementById('s1'), r = document.getElementById('s1-r');
+  const $ = id => document.getElementById(id);
+  const INIT = 120;
+  const draw = () => {
+    const th = +r.value, cx = 300 - 120 * Math.cos(rad(th)), cy = 150 - 120 * Math.sin(rad(th));
+    const mx = (180 + cx) / 2, my = (150 + cy) / 2, on = th === 180;
+    $('s1-rv').textContent = th;
+    $('s1-bc').setAttribute('x2', cx); $('s1-bc').setAttribute('y2', cy);
+    $('s1-c').setAttribute('cx', cx); $('s1-c').setAttribute('cy', cy);
+    $('s1-ct').setAttribute('x', cx + 8); $('s1-ct').setAttribute('y', cy - 6);
+    const ac = $('s1-ac'); ac.setAttribute('x1', 180); ac.setAttribute('y1', 150); ac.setAttribute('x2', cx); ac.setAttribute('y2', cy);
+    $('s1-m').setAttribute('cx', mx); $('s1-m').setAttribute('cy', my);
+    $('s1-mt').setAttribute('x', mx - 40); $('s1-mt').setAttribute('y', on ? my + 26 : my - 10);
+    $('s1-tip').innerHTML = on
+      ? '∠ABC = 180°：A、B、C 在一条直线上，B 和 AC 的中点 M 重合，<b>这时</b> B 才是中点。'
+      : `∠ABC = ${th}°：AB 和 BC 仍然一样长，但 A、B、C 不在一条直线上，AC 的中点是紫色的 M，<b>B 根本不在线段 AC 上</b>。所以 ① 错。`;
+  };
+  r.oninput = draw;
+  const reset = () => { r.value = INIT; draw(); };
+  root.querySelector('[data-act="reset"]').onclick = reset;
+  resets.push(reset); reset();
+}
+
+/* ---------- ③ 角的分类 ---------- */
+{
+  const root = document.getElementById('s3'), r = document.getElementById('s3-r');
+  const $ = id => document.getElementById(id);
+  const INIT = 120, L = 130;
+  const cls = a => a === 0 ? ['（还没张开）', ''] : a < 90 ? ['锐角', '小于 90°。'] : a === 90 ? ['直角', '等于 90°。']
+    : a < 180 ? ['钝角', '大于 90° 且小于 180°，这才是钝角。'] : a === 180 ? ['平角', '它大于直角，但它是平角，不是钝角！']
+    : a < 360 ? ['大于平角的角', '它也大于直角，但不叫钝角。'] : ['周角', '它也大于直角，但它是周角，不是钝角！'];
+  const draw = () => {
+    const a = +r.value, t = -rad(a);
+    $('s3-rv').textContent = a;
+    $('s3-ray').setAttribute('x2', 300 + L * Math.cos(t)); $('s3-ray').setAttribute('y2', 150 + L * Math.sin(t));
+    $('s3-arc').setAttribute('d', a === 0 ? '' : a === 360 ? 'M250,150a50,50 0 1 0 100,0a50,50 0 1 0 -100,0' : arc(300, 150, 50, t, 0, true));
+    const [name, note] = cls(a);
+    $('s3-name').textContent = `${a}°：${name}`;
+    $('s3-tip').innerHTML = (a > 90 ? '大于直角 ✓。' : '') + note + (a >= 180 ? ' 所以“大于直角的角是钝角”说漏了上限，③ 错。' : '');
+  };
+  r.oninput = draw;
+  root.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { r.value = b.dataset.a; draw(); });
+  const reset = () => { r.value = INIT; draw(); };
+  root.querySelector('[data-act="reset"]').onclick = reset;
+  resets.push(reset); reset();
+}
+
+/* ---------- ④ ∠B ---------- */
+{
+  const root = document.getElementById('s4');
+  const B = [60, 165], ang = p => Math.atan2(p[1] - B[1], p[0] - B[0]);
+  const aA = ang([330, 45]), aC = ang([360, 110]), aD = 0;
+  const arcs = [['s4-a1', 46, aA, aC], ['s4-a2', 70, aC, aD], ['s4-a3', 96, aA, aD]].map(([id, rr, a1, a2]) => {
+    const el = document.getElementById(id); el.setAttribute('d', arc(B[0], B[1], rr, a1, a2)); return el;
+  });
+  const cap = document.getElementById('s4-cap');
+  const S = [
+    { on: [], text: '顶点 B 处伸出三条射线：BA、BC、BD。数一数，以 B 为顶点的角有几个？' },
+    { on: [0], text: '第 1 个：∠ABC（橙色），夹在 BA 和 BC 之间。' },
+    { on: [1], text: '第 2 个：∠CBD（紫色），夹在 BC 和 BD 之间。' },
+    { on: [2], text: '第 3 个：∠ABD（蓝色），夹在 BA 和 BD 之间。' },
+    { on: [0, 1, 2], text: 'B 处有 3 个角，只写“∠B”分不清指哪一个，所以 ④ 错。顶点处只有一个角时，才能用一个字母表示。' },
+  ];
+  stepper(root, S.length, i => {
+    arcs.forEach((el, j) => el.style.opacity = S[i].on.includes(j) ? 1 : 0);
+    cap.textContent = S[i].text;
+  });
+}
+
+window.LQ_ITEMS = [
+  { type: '选择', q: '山脚气温 15℃，每升高 1000 米气温降低 6℃。比山脚高 h 米处的气温是？',
+    opts: ['(15 − 6h/1000)℃', '(15 − 6h)/1000 ℃', '(15 − 6h)℃', '(15 − 1000h/6)℃'], ans: 0,
+    why: 'h 米里有 h÷1000 个“1000 米”，降 6×h/1000 ℃，再从 15 里减。第二个把 15 也除以了 1000（和第 4 题选 B 同一个错）；代入 h = 0 它只得 0.015℃，一看就错。' },
+  { type: '判断', q: '(20 − 0.6x)/100 和 20 − 0.6x/100 是一样的。', opts: ['对', '错'], ans: 1,
+    why: '前者分数线下的 100 除的是整个 (20 − 0.6x)，20 也被除了；后者只有 0.6x 被除。代入 x = 0：前者 0.2，后者 20，不相等。' },
+  { type: '填空', q: '按第 4 题的条件（山脚 20℃，每升高 100 米降 0.6℃），比山脚高 1500 米处的温度是多少℃？', ans: ['11', '11℃'], placeholder: '只填数字',
+    why: '1500÷100 = 15 个“100 米”，降 0.6×15 = 9℃，20 − 9 = 11℃。也可以代入 D：20 − 0.6×1500/100 = 11。' },
+  { type: '选择', q: '一根蜡烛长 20 cm，点燃后每 10 分钟缩短 0.5 cm。点燃 t 分钟后蜡烛长多少？（迁移）',
+    opts: ['(20 − 0.5t) cm', '(20 − 0.5t)/10 cm', '(20 − 0.5t/10) cm', '(20 − 10t/0.5) cm'], ans: 2,
+    why: '和爬山一模一样：t 分钟里有 t÷10 个“10 分钟”，缩短 0.5×t/10 cm，从 20 里减。检验：t = 0 得 20 ✓，t = 10 得 19.5 ✓。' },
+  { type: '判断', q: '如果线段 AB = BC，那么点 B 是线段 AC 的中点。（常见误区）', opts: ['对', '错'], ans: 1,
+    why: 'A、B、C 不一定在一条直线上（看 ① 的动画，把 ∠ABC 调成 120°）。只有 B 在线段 AC 上时才成立。' },
+  { type: '判断', q: '如果点 B 在线段 AC 上，且 AB = BC，那么点 B 是线段 AC 的中点。', opts: ['对', '错'], ans: 0,
+    why: '加上“B 在线段 AC 上”，三点共线，AB = BC 正好把 AC 分成相等的两段，B 就是中点。对比上一题，差的就是这个条件。' },
+  { type: '选择', q: '下面哪个角是钝角？', opts: ['90°', '135°', '180°', '200°'], ans: 1,
+    why: '钝角要大于 90° 且小于 180°。90° 是直角，180° 是平角，200° 大于平角，都不是钝角。' },
+  { type: '填空', q: '第 5 题的图中，以 B 为顶点、小于平角的角一共有几个？', ans: ['3', '3个', '三', '三个'], placeholder: '填数字',
+    why: '∠ABC、∠CBD、∠ABD 共 3 个（看 ④ 的动画）。正因为不止一个，才不能简写成 ∠B。' },
+];
+</script>
+<script>
+/* ---------- 练习题（learn 通用组件） ----------
+   题目来自 window.LQ_ITEMS：{type, q, opts, ans: 选项下标, why} 或填空题 {type, q, ans: [可接受答案…], why}
+   定义 window.resetPage()（导航条「重置」按钮调用）：先调用页面自己的 window.pageReset()，再清空练习 */
+(() => {
+  const box = document.getElementById('lq');
+  const items = window.LQ_ITEMS || [];
+  const list = box.querySelector('.lq-list'), score = box.querySelector('.lq-score');
+  const norm = s => String(s).trim().toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '');
+  let answered = 0, right = 0;
+
+  function update() {
+    const all = answered === items.length;
+    score.textContent = `已答 ${answered} / ${items.length} · 答对 ${right}` +
+      (all ? (right === items.length ? ' · 全对！' : ' · 看看解析，再重做一次') : '');
+  }
+
+  function render() {
+    answered = 0; right = 0; list.innerHTML = '';
+    items.forEach((it, i) => {
+      const el = document.createElement('div');
+      el.className = 'lq-item';
+      el.innerHTML = `<div class="lq-q"><span class="lq-tag">${it.type}</span>${i + 1}. ${it.q}</div><div class="lq-a"></div><div class="lq-why"></div>`;
+      const a = el.querySelector('.lq-a'), why = el.querySelector('.lq-why');
+      const judge = (ok, answer) => {
+        answered++; if (ok) right++;
+        el.classList.add(ok ? 'lq-is-ok' : 'lq-is-bad');
+        why.innerHTML = (ok ? '<b class="lq-ok">✓ 正确。</b>' : `<b class="lq-bad">✗ 不对，正确答案：${answer}。</b>`) + it.why;
+        update();
+      };
+      if (it.opts) {
+        a.classList.add('lq-opts');
+        it.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'lq-opt'; b.innerHTML = o;
+          b.onclick = () => {
+            a.querySelectorAll('button').forEach(x => x.disabled = true);
+            a.children[it.ans].classList.add('lq-right');
+            if (j !== it.ans) b.classList.add('lq-wrong');
+            judge(j === it.ans, it.opts[it.ans]);
+          };
+          a.append(b);
+        });
+      } else {
+        a.classList.add('lq-fill');
+        a.innerHTML = `<input type="text" autocomplete="off" spellcheck="false" placeholder="${it.placeholder || '输入答案'}" aria-label="第 ${i + 1} 题答案"><button type="button" class="lq-opt">确定</button>`;
+        const inp = a.querySelector('input'), go = a.querySelector('button');
+        const submit = () => {
+          if (!inp.value.trim()) { inp.focus(); return; }
+          inp.disabled = go.disabled = true;
+          const ok = it.ans.some(x => norm(x) === norm(inp.value));
+          inp.classList.add(ok ? 'lq-right' : 'lq-wrong');
+          judge(ok, it.ans[0]);
+        };
+        go.onclick = submit;
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      }
+      list.append(el);
+    });
+    update();
+  }
+
+  box.querySelector('.lq-redo').addEventListener('click', render);
+  // 导航条的「重置」按钮调用它：页面各模块 + 练习题一起恢复初始状态
+  window.resetPage = () => {
+    if (typeof window.pageReset === 'function') window.pageReset();
+    render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
