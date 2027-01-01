@@ -1,0 +1,577 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>期末错题归纳</title>
+<meta name="description" content="期末复习 1～4 的错因统计与难题动画讲解：漏情况、列方程、整体代入、中点模型、旋转压轴题；附出题规律和三套仿真复习卷（Word 下载）。">
+<style>
+:root{
+  --bg:var(--up-bg); --surface:var(--up-surface); --ink:var(--up-ink); --muted:var(--up-muted); --line:var(--up-line);
+  --accent:var(--up-accent); --ok:var(--up-ok); --bad:var(--up-bad);
+  --c1:#1c7ed6; --c2:#7048e8; --c3:#0c8599;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ --c1:#74c0fc; --c2:#b197fc; --c3:#66d9e8; } }
+:root[data-theme="dark"]{ --c1:#74c0fc; --c2:#b197fc; --c3:#66d9e8; }
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--up-font);padding:24px 16px 96px}
+main{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:48px}
+main>section{min-width:0}
+h1{font-size:clamp(1.7rem,4.5vw,2.4rem);line-height:1.25;margin:0 0 8px}
+h2{font-size:1.4rem;margin:0 0 8px;line-height:1.35}
+h3{font-size:1.1rem;margin:24px 0 8px}
+p{margin:0}
+.lead,.sub{color:var(--muted)}
+.sub{font-size:14.5px;margin-bottom:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--up-radius);box-shadow:var(--up-shadow);padding:16px}
+.card+.card{margin-top:12px}
+.rule{border-left:4px solid var(--accent)}
+.toc{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.toc a,.dl a{font-size:14px;padding:5px 12px;border-radius:8px;border:1.5px solid var(--line);color:var(--ink);text-decoration:none;background:var(--surface)}
+.toc a:hover,.dl a:hover{border-color:var(--accent);color:var(--accent)}
+a{color:var(--accent)}
+.btn{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.btn:hover:not(:disabled){border-color:var(--accent);color:var(--accent)}
+.btn.primary,.btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--up-surface)}
+.btn:disabled{opacity:.45;cursor:default}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.stepno{font-family:var(--up-mono);color:var(--muted);font-size:.9rem;min-width:52px;text-align:center}
+.stage{border-radius:10px;background:var(--up-surface-2);margin-top:12px;overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-height:280px}
+.stage text{font:15px var(--up-font);fill:var(--ink)}
+.stage .pt{font-style:italic;font-family:Georgia,"Times New Roman",serif;font-size:17px}
+.stage line,.stage path{stroke:var(--ink);stroke-width:2;fill:none}
+.caption{min-height:5.1em;margin-top:10px}
+.q{margin-top:12px}
+.was{font-size:14.5px;color:var(--muted);margin-top:4px}
+.was b{color:var(--bad)}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;font-size:.86em;margin:0 2px}
+.fr>i{font-style:normal;padding:0 3px}.fr>i+i{border-top:1.3px solid currentColor}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:0 10px;align-items:center}
+.bar .nm{grid-column:1/-1;font-size:15px}
+.bar .tr{height:14px;border-radius:0 4px 4px 0;background:var(--up-surface-2)}
+.bar .tr i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--accent)}
+.bar .v{font-family:var(--up-mono);font-size:14px;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.55}
+th,td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:600;white-space:nowrap}
+td.n{white-space:nowrap}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+input[type=range]{width:100%;accent-color:var(--accent);margin:10px 0 0}
+.read{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:10px;font-size:15px;font-variant-numeric:tabular-nums}
+.hit{min-height:1.7em;margin-top:6px;font-weight:600;color:var(--ok)}
+ol,ul{margin:6px 0 0;padding-left:1.4em}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+:root{--lq-surface:var(--surface);--lq-ink:var(--ink);--lq-muted:var(--muted);--lq-line:var(--line);--lq-accent:var(--accent);--lq-ok:var(--ok);--lq-bad:var(--bad)}
+/* ---------- 练习题（learn 通用组件，颜色由上方 --lq-* 映射） ---------- */
+.lq{display:grid;gap:12px;margin-bottom:56px}
+.lq-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 16px}
+.lq-head h2{margin:0;font-size:var(--lq-h2,22px);letter-spacing:normal;color:var(--lq-ink);text-transform:none}
+.lq-sub{margin:0;color:var(--lq-muted);font-size:14px}
+.lq-score{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;color:var(--lq-muted);font-variant-numeric:tabular-nums}
+.lq-list{display:grid;gap:10px}
+.lq-item{background:var(--lq-surface);border:1.5px solid var(--lq-line);border-radius:10px;padding:12px 16px;display:grid;gap:10px;min-width:0;color:var(--lq-ink);text-align:left}
+.lq-item.lq-is-ok{border-color:var(--lq-ok)}
+.lq-item.lq-is-bad{border-color:var(--lq-bad)}
+.lq-q{font-size:15px;font-weight:600;line-height:1.6}
+.lq-tag{display:inline-block;font-size:11px;font-weight:500;line-height:1.6;color:var(--lq-muted);border:1px solid var(--lq-line);border-radius:999px;padding:0 8px;margin-right:8px;vertical-align:1px}
+.lq-opts,.lq-fill{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lq .lq-opt,.lq .lq-redo{font:inherit;font-size:14px;line-height:1.4;padding:6px 14px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);cursor:pointer;text-align:left;opacity:1}
+.lq .lq-opt:hover:not(:disabled),.lq .lq-redo:hover{border-color:var(--lq-accent)}
+.lq .lq-opt:disabled{cursor:default;opacity:1}
+.lq .lq-opt.lq-right{border-color:var(--lq-ok);color:var(--lq-ok);font-weight:700}
+.lq .lq-opt.lq-wrong{border-color:var(--lq-bad);color:var(--lq-bad);text-decoration:line-through}
+.lq-fill input{font:inherit;font-size:14px;padding:6px 10px;margin:0;border-radius:8px;border:1.5px solid var(--lq-line);background:transparent;color:var(--lq-ink);width:min(100%,200px)}
+.lq-fill input.lq-right{border-color:var(--lq-ok)}
+.lq-fill input.lq-wrong{border-color:var(--lq-bad)}
+.lq-why{font-size:14px;line-height:1.65;color:var(--lq-muted)}
+.lq-why:empty{display:none}
+.lq-why .lq-ok{color:var(--lq-ok)}
+.lq-why .lq-bad{color:var(--lq-bad)}
+</style>
+</head>
+<body>
+<!-- up-shell:begin（由 scripts/shell.mjs 自动生成，勿手改） -->
+<nav id="up-nav" aria-label="网站导航">
+<a class="up-home" href="/" title="Up 学习站首页"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="up-nav-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4c6ef5"/><stop offset="1" stop-color="#7048e8"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#up-nav-g)"/><path d="M12 52V42a2 2 0 0 1 2-2h10V32a2 2 0 0 1 2-2h10v-8a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v30z" fill="#fff"/><circle cx="43" cy="13" r="5.5" fill="#ffa94d"/></svg><span>Up 学习站</span></a>
+<span class="up-sep" aria-hidden="true">›</span><a class="up-cat" href="/math">数学</a>
+<span class="up-sep" aria-hidden="true">›</span><span class="up-title">期末错题归纳</span>
+<button id="up-reset" type="button" title="把整页恢复到刚打开时的样子">↺ 重置</button>
+</nav>
+<style>
+:root{--up-bg:#f5f6f8;--up-surface:#ffffff;--up-surface-2:#eef0f4;--up-ink:#1d2127;--up-muted:#626b78;--up-line:#dfe2e8;--up-ok:#2b8a3e;--up-bad:#d6336c;--up-shadow:0 1px 2px rgba(0,0,0,.04),0 4px 16px rgba(0,0,0,.05);--up-font:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans CJK SC","Noto Sans SC",sans-serif;--up-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;--up-radius:12px;--up-accent:#d9480f;--up-accent-soft:#fff1e8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#ff8a50;--up-accent-soft:#3a2218;color-scheme:dark}}
+:root[data-theme="dark"]{--up-bg:#121418;--up-surface:#1b1e24;--up-surface-2:#23272f;--up-ink:#e7e9ec;--up-muted:#9aa3af;--up-line:#2e333c;--up-ok:#69db7c;--up-bad:#ff6b9a;--up-shadow:0 1px 2px rgba(0,0,0,.3);--up-accent:#ff8a50;--up-accent-soft:#3a2218;color-scheme:dark}
+html{padding-top:52px;scroll-padding-top:64px}
+#up-nav{position:fixed;top:0;left:0;right:0;z-index:2147483000;height:52px;box-sizing:border-box;display:flex;align-items:center;gap:8px;
+padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));border-top:3px solid var(--up-accent);
+border-bottom:1px solid var(--up-line);background:color-mix(in srgb,var(--up-surface) 88%,transparent);
+-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font:500 14px/1.2 var(--up-font);color:var(--up-ink);text-align:left}
+#up-nav a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap;flex:none}
+#up-nav a:hover{color:var(--up-accent)}
+#up-nav svg{width:24px;height:24px;flex:none;display:block}
+#up-nav .up-home span{font-weight:700}
+#up-nav .up-cat{color:var(--up-accent);font-weight:600}
+#up-nav .up-sep{color:var(--up-muted);flex:none}
+#up-nav .up-title{color:var(--up-muted);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#up-reset{margin:0 0 0 auto;flex:none;font:600 14px/1 var(--up-font);padding:8px 14px;border-radius:999px;cursor:pointer;
+border:1.5px solid var(--up-accent);background:transparent;color:var(--up-accent);transition:background .2s,color .2s}
+#up-reset:hover,#up-reset:focus-visible{background:var(--up-accent);color:var(--up-surface)}
+#up-reset:focus-visible,#up-nav a:focus-visible{outline:2px solid var(--up-accent);outline-offset:2px}
+@media (max-width:560px){#up-nav .up-home span{display:none}}
+@media print{#up-nav{display:none}html{padding-top:0}}
+</style>
+<script>
+document.getElementById('up-reset').addEventListener('click', function () {
+  if (typeof window.resetPage === 'function') window.resetPage();
+  else console.warn('本页没有定义 window.resetPage()，重置按钮无效');
+  window.scrollTo({ top: 0, behavior: 'auto' });
+});
+</script>
+<!-- up-shell:end -->
+<main>
+<section>
+  <h1>期末错题归纳：复习卷 1～4</h1>
+  <p class="lead">三张做过的卷子（1、2、4）共扣了 100 分。其中 26 分是会做却失误，74 分是情况漏了、关系没列对，或者压轴题没写出来。这一页主要讲后面的 74 分。</p>
+  <nav class="toc" aria-label="本页目录"><a href="#where">分数丢在哪</a><a href="#slip">失误清单</a><a href="#case">漏情况</a><a href="#eq">列方程</a><a href="#whole">整体与规律</a><a href="#final">压轴题</a><a href="#concept">概念与说理</a><a href="#papers">出题规律和三套复习卷</a><a href="#lq">练习</a></nav>
+</section>
+
+<section id="where">
+  <h2>分数丢在哪</h2>
+  <p class="sub">只看黑色的正式作答；蓝色是订正，不算。分数按卷面红笔的扣分合计，同一处扣分里有几道题的，按题目大小分摊。复习 3 是空白卷，只用来分析出题规律。</p>
+  <div class="card">
+    <div class="bars" id="bars"></div>
+  </div>
+  <div class="card scroll"><table>
+    <tr><th>卷子</th><th>扣分</th><th>错在哪些题</th></tr>
+    <tr><td class="n">复习 1</td><td class="n">43 分</td><td>4、5、8、9、10、14、17、19、20、23、24(2)(3)、26(2)、27</td></tr>
+    <tr><td class="n">复习 2</td><td class="n">26 分</td><td>5、6、12、18、19、20(2)(4)、24(3)、25</td></tr>
+    <tr><td class="n">复习 4</td><td class="n">31 分</td><td>4、6、11、12、14、24、25、26(2)(3)、27(2)(3)</td></tr>
+  </table></div>
+  <div class="card rule"><b>最明显的规律：只要题目没给图、或者图形会动，就容易丢分。</b>三道压轴题（复习 1 第 27、复习 2 第 25、复习 4 第 27）正式作答时基本空着，一共 20 分；但订正时大多能写出来，说明方法学得会，缺的是考场上下笔的套路。</div>
+</section>
+
+<section id="slip">
+  <h2>会做，只是失误：26 分</h2>
+  <p class="sub">这些题不用再学一遍，知道自己容易在哪一步滑倒就行。</p>
+  <div class="card scroll"><table>
+    <tr><th>题目</th><th>写成了</th><th>应该是</th><th>滑倒的那一步</th></tr>
+    <tr><td class="n">1 卷 20</td><td>4.75 = <span class="fr"><i>19</i><i>16</i></span></td><td>4.75 = <span class="fr"><i>19</i><i>4</i></span></td><td>小数化分数，分母写错，后面全错</td></tr>
+    <tr><td class="n">1 卷 23</td><td>x = <span class="fr"><i>21</i><i>12</i></span></td><td>x = <span class="fr"><i>7</i><i>4</i></span></td><td>最后没约分</td></tr>
+    <tr><td class="n">1 卷 26(2)</td><td>1600 + 24x</td><td>2560 + 24x</td><td>40×64 算错；第 (3) 问自己又算对了 2560，没回头对一下</td></tr>
+    <tr><td class="n">2 卷 12</td><td>−2 或 0</td><td>0</td><td>(−1)<sup>2024</sup> = 1，偶次方没有负的</td></tr>
+    <tr><td class="n">2 卷 20(2)</td><td>6−9−20+38 = 16</td><td>15，结果 −12</td><td>加减心算</td></tr>
+    <tr><td class="n">2 卷 20(4)</td><td>1 = −<span class="fr"><i>7</i><i>12</i></span>x，x = <span class="fr"><i>12</i><i>7</i></span></td><td>x = −<span class="fr"><i>12</i><i>7</i></span></td><td>除的时候丢了负号</td></tr>
+    <tr><td class="n">4 卷 4</td><td>2</td><td>200</td><td>−25×(−8)，没写中间步骤</td></tr>
+    <tr><td class="n">4 卷 6</td><td>−<span class="fr"><i>9</i><i>4</i></span></td><td>x = −<span class="fr"><i>9</i><i>4</i></span></td><td>“方程的解”要写 x =</td></tr>
+    <tr><td class="n">4 卷 25</td><td>高速用了 80</td><td>100 千米/小时</td><td>抄错数；后面分数乘法也算错了</td></tr>
+  </table></div>
+  <div class="card rule"><b>交卷前三查</b>
+    <ol><li><b>查第一行</b>：数字、负号、平方、小数化分数，和题目逐个对。</li>
+    <li><b>查最后一行</b>：负号在不在，约分没有，有没有写 x =。</li>
+    <li><b>代回去</b>：方程的解代回原方程；应用题看答案合不合理。4 卷 25 算出全程 <span class="fr"><i>1323</i><i>5</i></span> 千米，代回去一看时间就不对。</li></ol></div>
+  <div class="card"><b>两处订正要再看一眼</b>
+    <ul><li>2 卷 25(1)：订正写了 35°，但旁边的算式 45×<span class="fr"><i>2</i><i>3</i></span> 等于 <b>30°</b>。</li>
+    <li>4 卷 25：订正的第一行又写了 <span class="fr"><i>2x</i><i>80</i></span>，应为 <span class="fr"><i>2x</i><i>100</i></span>（下一行的 <span class="fr"><i>x</i><i>50</i></span> 是对的）。</li></ul></div>
+</section>
+
+<section id="case">
+  <h2>漏情况：15 分</h2>
+  <p class="sub">六道题，错法一模一样：画了一种图就停笔。就像找钥匙只翻了左边口袋，右边口袋也要翻。</p>
+  <div class="card" id="m-case"></div>
+  <div class="card rule"><b>看到这些话，先写上“①”和“②”再动笔</b>
+    <ul><li>“直线 AB 上有一点”“在同一条直线上”，没给图：点可能在左、中、右。</li>
+    <li>“沿数轴移动”，没说方向：左、右各一次。</li>
+    <li>“∠AOB 和 ∠BOC”“∠COD = 50°”，没说在哪一侧：内部、外部各一次。</li>
+    <li>“当 a≥b 时……当 a&lt;b 时……”：法则分两段，就算两次，最后检查范围。</li></ul>
+    <p style="margin-top:8px">反过来，情况列完要逐个检查，不成立的要舍去，并不是每题都有两个答案。</p></div>
+</section>
+
+<section id="eq">
+  <h2>列方程卡住：15 分</h2>
+  <p class="sub">解方程基本没问题，丢分在“翻译”这一步：条件没用上，或者一句话翻译错了。</p>
+  <div class="card" id="m-eq"></div>
+  <div class="card rule"><b>列方程前，把题目里的条件一条一条编号；列完以后，检查每个条件是不是都用上了。</b>没用上的那个，往往就是卡住的原因。</div>
+</section>
+
+<section id="whole">
+  <h2>整体代入、找规律、推广：9 分</h2>
+  <p class="sub">这几题的共同点：不需要知道每个量是多少，只要抓住它们合起来的关系。</p>
+  <div class="card" id="m-whole"></div>
+  <h3>动手试：4 卷 26，CD 在 AB 上滑动，EF 变不变？</h3>
+  <div class="card" id="m-mid">
+    <p>E、F 是 AC、BD 的中点。拖动 CD，看 EF 的长度。</p>
+    <div class="stage"></div>
+    <label>CD 的位置<input type="range" data-k="c" min="0" max="8" step="0.5"></label>
+    <label>CD 的长度<input type="range" data-k="n" min="1" max="6" step="1"></label>
+    <div class="read"></div>
+    <p class="caption" style="min-height:0">不管 CD 滑到哪里，AC 与 BD 合起来总是 AB − CD，各取一半就是 <span class="fr"><i>1</i><i>2</i></span>(AB − CD)，再加上中间的 CD，所以 <b>EF = <span class="fr"><i>1</i><i>2</i></span>(AB + CD)</b>。角的题一模一样：把“线段”换成“角”，∠EOF = <span class="fr"><i>1</i><i>2</i></span>(∠AOB + ∠COD)。正式作答写成了 ∠EOF = 4∠COD，这样的固定倍数不成立：把 CD 的长度拖一拖，EF 和 CD 的倍数马上就变了。</p>
+    <div class="ctrl"><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>
+  </div>
+</section>
+
+<section id="final">
+  <h2>压轴题：20 分</h2>
+  <p class="sub">三道都是“射线转起来”加“新定义”。看起来吓人，套路只有四步。</p>
+  <div class="card rule"><ol style="margin-top:0"><li><b>翻译定义</b>：把新词改写成“谁占整个角的几分之几”。</li><li><b>表示角度</b>：每条射线转过的角 = 速度 × 时间，写在图上。</li><li><b>列出全部情况</b>：每种情况一个方程。</li><li><b>检查范围</b>：时间有没有超过停止的时刻，射线在不在角的内部。</li></ol>
+  <p style="margin-top:8px">时间不够时，第 (1) 问和第 (2)① 问也一定要写，它们和普通题一样难。</p></div>
+
+  <h3>1 卷 27：奇妙线</h3>
+  <div class="card" id="m-lucky">
+    <p>射线在角的内部，三个角中有一个是另一个的 2 倍，就是“奇妙线”。翻译：<b>小角占整个角的 <span class="fr"><i>1</i><i>3</i></span>、<span class="fr"><i>1</i><i>2</i></span> 或 <span class="fr"><i>2</i><i>3</i></span></b>。所以角平分线（<span class="fr"><i>1</i><i>2</i></span>）<b>是</b>奇妙线。拖动时间，找出所有亮起的时刻。</p>
+    <div class="ctrl"><button type="button" class="btn" data-mode="1">① 只有 PQ 转</button><button type="button" class="btn" data-mode="2">② PM 也在转</button></div>
+    <div class="stage"></div>
+    <label>时间 t（秒）<input type="range" min="0" max="18" step="any"></label>
+    <div class="read"></div><p class="hit" aria-live="polite"></p>
+    <div class="ctrl"><button type="button" class="btn primary" data-act="play">▶ 播放</button><button type="button" class="btn" data-act="next">跳到下一个奇妙时刻</button><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>
+    <p class="caption"></p>
+  </div>
+
+  <h3>2 卷 25：n+1 分位线</h3>
+  <div class="card" id="m-div">
+    <p>先分清哪一份大。一条 5 分位线把角分成 1 份和 4 份，<b>大份可以靠 OC，也可以靠边</b>。两条分位线各有 2 种，所以一共 2×2 = 4 种。</p>
+    <div class="ctrl"><button type="button" class="btn" data-n="3">第(2)问：4 分位线</button><button type="button" class="btn" data-n="4">第(3)问：5 分位线</button></div>
+    <div class="ctrl"><button type="button" class="btn" data-s="L"></button><button type="button" class="btn" data-s="R"></button></div>
+    <div class="stage"></div>
+    <label>∠AOC 的大小<input type="range" min="10" max="170" step="1"></label>
+    <div class="read"></div><p class="hit" aria-live="polite"></p>
+    <p class="caption"></p>
+    <div class="ctrl"><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>
+  </div>
+
+  <h3>4 卷 27：秒针追分针</h3>
+  <div class="card" id="m-clock">
+    <p>OP 是秒针，每秒转 6°。OQ 是分针，一小时转 360°，每秒只转 360÷3600 = 0.1°。两针同时从 12 出发，<b>每秒拉开 5.9°</b>。什么时候夹角是 108°？</p>
+    <div class="stage"></div>
+    <label>时间 t（秒）<input type="range" min="0" max="60" step="any"></label>
+    <div class="read"></div><p class="hit" aria-live="polite"></p>
+    <div class="ctrl"><button type="button" class="btn primary" data-act="play">▶ 播放</button><button type="button" class="btn" data-act="next">跳到下一个 108°</button><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>
+    <p class="caption" style="min-height:0">第一次：5.9t = 108，t ≈ 18。第二次：秒针快转完一圈，另一边剩下 108°，也就是拉开了 360 − 108 = 252°，5.9t = 252，t ≈ 43。<br>第 (2) 问同理：∠AOP = 90×<span class="fr"><i>3</i><i>2</i></span> = 135°，OP 可以在顺时针 135° 处（∠BOP = 45°），也可以在另一侧（∠BOP = 360 − 135 − 90 = 135°）。</p>
+  </div>
+</section>
+
+<section id="concept">
+  <h2>概念和说理：15 分</h2>
+  <p class="sub">第 4、5 题已有单独的动画页：<a href="/math/temp-formula-angles">气温列式与角的判断</a>。</p>
+  <div class="card scroll"><table>
+    <tr><th>题目</th><th>错在哪</th><th>记住这一句</th></tr>
+    <tr><td class="n">1 卷 5<br>2 卷 5</td><td>“AB = BC，B 就是中点”“AP = BP，P 就是中点”。两张卷都因为多算一个正确说法而选错</td><td>中点要两个条件：<b>在线段上</b>，而且两段相等。复习 3 第 4 题又考了一次</td></tr>
+    <tr><td class="n">1 卷 4</td><td>选了 <span class="fr"><i>20−0.6x</i><i>100</i></span></td><td>代 x = 0，必须等于山脚的 20℃，B 只有 0.2，排除</td></tr>
+    <tr><td class="n">2 卷 6</td><td>月历一列三个数的和，选了 75</td><td>75 ÷ 3 = 25，三个数是 18、25、<b>32</b>，没有 32 号。除得尽以后还要写出来看</td></tr>
+    <tr><td class="n">1 卷 14</td><td>“理由”填了算式 ∠AOC+90 = ∠BOD+90</td><td>理由填文字定理：<b>同角的余角相等</b></td></tr>
+    <tr><td class="n">1 卷 24(2)</td><td>找与 60° 互补的角，只写了 ∠NOB，漏了 ∠AOC</td><td>“所有”的题：把图上每个角的度数都标出来，再逐个找 120°</td></tr>
+  </table></div>
+</section>
+
+<section id="papers">
+  <h2>出题规律和三套复习卷</h2>
+  <p class="sub">四张卷子结构几乎一样：选择 5～6 题、填空 12～14 题、解答 7～9 题，共 25～27 题，4 页。大部分是基础题，每张卷有 3～4 道“陷阱填空”和 1 道压轴。数字经常换，考点基本不换。</p>
+  <div class="card scroll"><table id="topics"></table></div>
+  <h3>下载（Word，A4，每套 4 页）</h3>
+  <div class="card"><b>期末复习 5</b><p class="sub" style="margin:2px 0 0">仿复习 2、3 的格式，26 题。压轴：角的“倍分线”，第 (3) 问要列 4 种情况。</p><div class="dl"><a href="/print/final-review-5.docx" download="期末复习5-题目.docx">⬇ 题目</a><a href="/print/final-review-5-answers.docx" download="期末复习5-答案.docx">⬇ 答案与解析</a></div></div>
+  <div class="card"><b>期末复习 6</b><p class="sub" style="margin:2px 0 0">仿复习 1 的格式，27 题。压轴：旋转的“幸运线”，有两条射线同时转。</p><div class="dl"><a href="/print/final-review-6.docx" download="期末复习6-题目.docx">⬇ 题目</a><a href="/print/final-review-6-answers.docx" download="期末复习6-答案.docx">⬇ 答案与解析</a></div></div>
+  <div class="card"><b>期末复习 7</b><p class="sub" style="margin:2px 0 0">仿复习 4 的格式，27 题。压轴：4 点钟的钟面；第 26 题把中点模型改成了“差的一半”。</p><div class="dl"><a href="/print/final-review-7.docx" download="期末复习7-题目.docx">⬇ 题目</a><a href="/print/final-review-7-answers.docx" download="期末复习7-答案.docx">⬇ 答案与解析</a></div></div>
+  <p class="sub" style="margin-top:12px">每套满分 100 分，建议 90 分钟。原卷没有印分值，这里的分值是参照老师的扣分推算的。</p>
+</section>
+
+<section class="card rule"><b>一句话总结：</b>没给图就先想“还有没有别的位置”，列方程就先数“条件用完没有”，压轴题先翻译定义再动笔，最后留三分钟查第一行和最后一行。</section>
+
+<section class="lq" id="lq" aria-label="练习">
+  <div class="lq-head"><h2>练习</h2><span class="lq-score"></span></div>
+  <p class="lq-sub">11 道题，都换了数字或场景。每题作答后马上看到解析。</p>
+  <div class="lq-list"></div>
+  <div><button type="button" class="lq-redo">↻ 重做练习</button></div>
+</section>
+</main>
+<script>
+const resets=[]; window.pageReset=()=>resets.forEach(f=>f());
+const $=(r,s)=>r.querySelector(s), $$=(r,s)=>[...r.querySelectorAll(s)];
+const fx=s=>s.replace(/\{([^{}\/]+)\/([^{}]+)\}/g,'<span class="fr"><i>$1</i><i>$2</i></span>');
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const RED='var(--accent)',C1='var(--c1)',C2='var(--c2)',C3='var(--c3)';
+
+/* ---------- 错因统计 ---------- */
+document.getElementById('bars').innerHTML=[['会做但失误（抄错、符号、约分、格式）',26],['压轴题没写出来（旋转、新定义）',20],['漏情况（位置不止一种）',15],['列方程时关系没翻译对',15],['概念不严、说理不会写',15],['整体代入、规律、推广',9]]
+ .map(([n,v])=>`<div class="bar"><span class="nm">${n}</span><span class="tr"><i style="width:${v/26*100}%"></i></span><span class="v">${v} 分</span></div>`).join('');
+
+/* ---------- 画图 ---------- */
+const svg=(w,h,c,l='')=>`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${l}">${c}</svg>`;
+const T=(x,y,t,o={})=>`<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}" class="${o.pt?'pt':''}" style="${o.c?`fill:${o.c};`:''}${o.b?'font-weight:700':''}">${t}</text>`;
+// 数轴 / 直线：pts [名, 位置, 颜色]；segs [从, 到, 标注, 颜色, 上/下]
+function lineFig({a,b,pts,segs=[],nums=false,note=''}){
+  const X=v=>40+(v-a)/(b-a)*520; let c=`<line x1="15" y1="80" x2="585" y2="80"/>`;
+  segs.forEach(([p,q,t,col,up])=>{const y=up?-1:1,m=(X(p)+X(q))/2;c+=`<path d="M${X(p)} ${80+y*12}Q${m} ${80+y*46} ${X(q)} ${80+y*12}" style="stroke:${col}"/>`+T(m,80+(up?-38:52),t,{c:col,b:1});});
+  pts.forEach(([n,v,col])=>{c+=`<circle cx="${X(v)}" cy="80" r="5.5" style="fill:${col||'var(--ink)'}"/>`+T(X(v),nums?64:104,n,{pt:1,c:col})+(nums?T(X(v),104,String(v).replace('-','−')):'');});
+  return svg(600,150,c+(note?T(300,142,note,{c:'var(--muted)'}):''),note||'线段示意图');
+}
+const P=(o,r,d)=>[o[0]+r*Math.cos(d*Math.PI/180),o[1]-r*Math.sin(d*Math.PI/180)];
+const arcP=(o,r,a,b)=>{const p=P(o,r,a),q=P(o,r,b);return `M${p[0]} ${p[1]}A${r} ${r} 0 ${b-a>180?1:0} 0 ${q[0]} ${q[1]}`;};
+// 角：rs [名, 度, 颜色, 虚线]；as [从, 到, 半径, 标注, 颜色]
+function rayFig({rs,as=[],o=[300,185],h=215,L=140,base=false,O='O'}){
+  let c=base?`<line x1="${o[0]-L}" y1="${o[1]}" x2="${o[0]+L}" y2="${o[1]}"/>`:'';
+  as.forEach(([a,b,r,t,col])=>{if(b-a<.5)return;c+=`<path d="${arcP(o,r,a,b)}" style="stroke:${col};stroke-width:3"/>`;const p=P(o,r+20,(a+b)/2);c+=T(p[0],p[1]+5,t,{c:col,b:1});});
+  rs.forEach(([n,d,col,dash],i)=>{const near=rs.some(([,e],j)=>j<i&&Math.abs(e-d)<7),p=P(o,L,d),q=P(o,L+(near?36:15),d);c+=`<line x1="${o[0]}" y1="${o[1]}" x2="${p[0]}" y2="${p[1]}" style="stroke:${col||'var(--ink)'}" ${dash?'stroke-dasharray="6 5"':''}/>`+T(q[0],q[1]+5,n,{pt:1,c:col});});
+  return svg(600,h,c+T(o[0]-4,o[1]+20,O,{pt:1}),'角的示意图');
+}
+const words=(...ls)=>svg(600,40+ls.length*34,ls.map(([t,c],i)=>T(300,42+i*34,t,{c,b:!!c})).join(''),ls.map(l=>l[0]).join('；'));
+
+/* ---------- 通用：选题 + 分步 ---------- */
+function stepper(id,Q){
+  const r=document.getElementById(id), INIT={q:0,i:0}; let S={...INIT},tm=null;
+  r.innerHTML=`<div class="ctrl" style="margin-top:0">${Q.map((q,i)=>`<button type="button" class="btn" data-q="${i}">${q.tab}</button>`).join('')}</div><p class="q"></p><p class="was"></p><div class="stage"></div><p class="caption" aria-live="polite"></p>
+  <div class="ctrl"><button type="button" class="btn" data-act="prev">◀ 上一步</button><span class="stepno"></span><button type="button" class="btn" data-act="next">下一步 ▶</button><button type="button" class="btn primary" data-act="play"></button><button type="button" class="btn" data-act="reset">↺ 重置本模块</button></div>`;
+  const b=a=>$(r,`[data-act="${a}"]`);
+  const draw=()=>{const q=Q[S.q],s=q.steps[S.i];$$(r,'[data-q]').forEach((x,i)=>x.setAttribute('aria-pressed',i===S.q));
+    $(r,'.q').innerHTML='<b>题目：</b>'+fx(q.q);$(r,'.was').innerHTML=fx(q.was);$(r,'.stage').innerHTML=s[0];$(r,'.caption').innerHTML=fx(s[1]);
+    $(r,'.stepno').textContent=`${S.i+1} / ${q.steps.length}`;b('prev').disabled=!S.i;b('next').disabled=S.i===q.steps.length-1;b('play').textContent=tm?'⏸ 暂停':'▶ 播放';};
+  const stop=()=>{clearInterval(tm);tm=null;};
+  const go=d=>{S.i=Math.max(0,Math.min(Q[S.q].steps.length-1,S.i+d));};
+  $$(r,'[data-q]').forEach((x,i)=>x.onclick=()=>{stop();S={q:i,i:0};draw();});
+  b('prev').onclick=()=>{stop();go(-1);draw();}; b('next').onclick=()=>{stop();go(1);draw();};
+  b('play').onclick=()=>{if(tm){stop();draw();return;} if(S.i===Q[S.q].steps.length-1)S.i=0; tm=setInterval(()=>{go(1);if(S.i===Q[S.q].steps.length-1)stop();draw();},3200);draw();};
+  const reset=()=>{stop();S={...INIT};draw();}; b('reset').onclick=reset; resets.push(reset); reset();
+}
+
+/* ---------- 漏情况 ---------- */
+stepper('m-case',[
+ {tab:'1 卷 17',q:'直线 AB 上有一点 C，AC = 2AB，AB = 3 cm，求 BC。',was:'正式作答：<b>6 cm</b>（把 AC 当成了 BC，也只想了一种）。正确：3 cm 或 9 cm。',steps:[
+  [lineFig({a:-7,b:7,pts:[['A',0],['B',3]],segs:[[0,3,'3',C1,1]]}),'先只画确定的：A、B 相距 3。C 还不知道在哪，只知道 AC = 6，<b>从 A 出发量 6</b>。'],
+  [lineFig({a:-7,b:7,pts:[['A',0],['B',3],['C',6,RED]],segs:[[0,3,'3',C1,1],[0,6,'AC = 6',RED,0]]}),'① 从 A 往右量 6，C 在 B 的右边。BC = 6 − 3 = <b>3</b>。'],
+  [lineFig({a:-7,b:7,pts:[['A',0],['B',3],['C',-6,RED]],segs:[[0,3,'3',C1,1],[-6,0,'AC = 6',RED,0]]}),'② 从 A 往左量 6，C 跑到 A 的左边。BC = 6 + 3 = <b>9</b>。'],
+  [lineFig({a:-7,b:7,pts:[['A',0],['B',3],['C₁',6,RED],['C₂',-6,C2]],segs:[[3,6,'3',RED,1],[-6,3,'9',C2,0]]}),'两个图都符合“直线 AB 上”，所以 BC = <b>3 cm 或 9 cm</b>。如果题目说的是“线段”的延长线或画了图，才只有一种。']]},
+ {tab:'1 卷 10',q:'点 A 表示 −2，沿数轴移动 4 个单位到 B，求 B 表示的数。',was:'正式作答：<b>2</b>。正确：2 或 −6。',steps:[
+  [lineFig({a:-7,b:3,nums:true,pts:[['A',-2],['B',2,RED]],segs:[[-2,2,'+4',RED,1]]}),'往右移动：−2 + 4 = 2。写到这里先别停。'],
+  [lineFig({a:-7,b:3,nums:true,pts:[['A',-2],['B',2,RED],['B′',-6,C2]],segs:[[-2,2,'+4',RED,1],[-6,-2,'−4',C2,1]]}),'题目没说方向，往左也可以：−2 − 4 = −6。答案是 <b>2 或 −6</b>。']]},
+ {tab:'4 卷 11',q:'A、B、C 在同一条直线上，AB = 3，AC = 5，求 BC。',was:'正式作答：<b>2</b>。正确：2 或 8。和上面的 1 卷 17 是同一个题型。',steps:[
+  [lineFig({a:-6,b:6,pts:[['A',0],['B',3],['C',5,RED]],segs:[[0,3,'3',C1,1],[0,5,'5',RED,0]]}),'① B、C 在 A 的同一侧：BC = 5 − 3 = 2。'],
+  [lineFig({a:-6,b:6,pts:[['A',0],['B',3],['C',-5,C2]],segs:[[0,3,'3',C1,1],[-5,0,'5',C2,1]]}),'② B、C 在 A 的两侧：BC = 5 + 3 = 8。口诀：<b>同侧相减，异侧相加</b>。']]},
+ {tab:'1 卷 19',q:'∠AOB = 70°，∠BOC 与 ∠AOB 互补，OF 平分 ∠AOB，OE 平分 ∠BOC，求 ∠EOF。',was:'正式作答：<b>45°</b>。正确：90° 或 20°。',steps:[
+  [rayFig({rs:[['B',0],['A',70],['F',35,C1,1]],as:[[0,35,55,'35°',C1]]}),'∠BOC = 180 − 70 = 110°，一半是 55°。∠AOB 的一半是 35°。两条平分线都从 <b>公共边 OB</b> 量起。'],
+  [rayFig({rs:[['B',0],['A',70],['F',35,C1,1],['C',-110],['E',-55,C2,1]],as:[[0,35,55,'35°',C1],[-55,0,55,'55°',C2]],o:[300,160],h:325}),'① OC 和 OA 在 OB 的两侧：35 + 55 = <b>90°</b>。'],
+  [rayFig({rs:[['B',0],['A',70],['F',35,C1,1],['C',110],['E',55,C2,1]],as:[[0,35,45,'35°',C1],[0,55,85,'55°',C2]]}),'② OC 和 OA 在 OB 的同侧：55 − 35 = <b>20°</b>。和线段一样：异侧相加，同侧相减。']]},
+ {tab:'2 卷 19',q:'∠AOB = 80°，OC 在内部，∠AOC = 20°，∠COD = 50°，OE、OF 分别平分 ∠BOC、∠COD，求 ∠EOF。',was:'正式作答：<b>35°</b>。正确：55° 或 5°。',steps:[
+  [rayFig({rs:[['B',0],['C',60],['A',80],['E',30,C1,1]],as:[[30,60,60,'30°',C1]]}),'确定的部分：∠BOC = 60°，所以 ∠COE = 30°。∠COD 的一半是 25°。公共边是 <b>OC</b>。'],
+  [rayFig({rs:[['B',0],['C',60],['A',80],['E',30,C1,1],['D',110],['F',85,C2,1]],as:[[30,60,60,'30°',C1],[60,85,60,'25°',C2]]}),'① OD 在 OC 的 A 这一侧：30 + 25 = <b>55°</b>。'],
+  [rayFig({rs:[['B',0],['C',60],['A',80],['E',30,C1,1],['D',10],['F',35,C2,1]],as:[[30,60,45,'30°',C1],[35,60,90,'25°',C2]]}),'② OD 在 OC 的 B 这一侧：30 − 25 = <b>5°</b>。两条线都画了，才算做完。']]},
+ {tab:'4 卷 14',q:'a≥b 时 a＊b = a<sup>b</sup>；a&lt;b 时 a＊b = ab。x 为正整数，解 3＊(3＊x) = 81。',was:'正式作答：<b>12</b>。正确：3 或 9。',steps:[
+  [words(['先看里层 3＊x'],['x ≤ 3：3 的 x 次方',C1],['x > 3：3x',C2]),'法则有两段，里层就要分两种情况。外层先不管。'],
+  [words(['① x ≤ 3',C1],['3＊(3 的 x 次方) = 81'],['3 × (3 的 x 次方) = 81，x = 3',C1]),'x = 2 或 3 时 3<sup>x</sup> 比 3 大，外层用“相乘”：3<sup>x</sup> = 27，x = <b>3</b>。x = 1 时单独算：3＊3 = 27，不是 81，舍去。'],
+  [words(['② x > 3',C2],['3＊(3x) = 81'],['3 × 3x = 81，x = 9',C2]),'3x 比 3 大，外层也用“相乘”：9x = 81，x = <b>9</b>，符合 x > 3。所以 x = <b>3 或 9</b>。']]}
+]);
+
+/* ---------- 列方程 ---------- */
+const road=(a,b,note,col)=>{const X=v=>40+v*0.9;return svg(600,150,`<line x1="40" y1="95" x2="590" y2="95"/>`+T(40,120,'客车起点')+T(X(168),120,'货车起点')+
+  `<path d="M40 70L${X(a)} 70" style="stroke:${C2};stroke-width:6"/><path d="M${X(168)} 50L${X(168)+b*.9} 50" style="stroke:${C1};stroke-width:6"/>`+T(Math.max(70,X(a/2)),88,'客 '+a,{c:C2})+T(X(168)+Math.max(30,b*.45),40,'货 '+b,{c:C1})+T(300,145,note,{c:'var(--muted)'}),note);};
+stepper('m-eq',[
+ {tab:'1 卷 24(3)',q:'O 在直线 AB 上，OC 平分 ∠BON。∠BOC 比 ∠AON 的一半多 15°，求 ∠AON。',was:'正式作答列出了方程却解不动，最后猜了 <b>60°</b>。正确：75°。',steps:[
+  [rayFig({rs:[['A',0],['B',180],['N',75],['C',127.5,C2]],as:[[0,75,45,'x',C1]],base:true}),'设 ∠AON = x，则 ∠BOC = {1/2}x + 15。这一步写对了。'],
+  [words(['x + (½x+15) + [180 − x − (½x+15)] = 180',RED],['化简：180 = 180',RED]),'当时把 ∠CON 写成“180 减去另外两个角”，再把三个角加起来等于 180。<b>同一个条件用了两次</b>，左右必然相等，x 是多少都成立，等于什么都没说。'],
+  [rayFig({rs:[['A',0],['B',180],['N',75],['C',127.5,C2]],as:[[0,75,45,'x',C1],[75,127.5,55,'½x+15',C2],[127.5,180,55,'½x+15',C2]],base:true}),'没用上的条件是“<b>OC 平分 ∠BON</b>”。用它表示 ∠CON：∠CON = ∠BOC = {1/2}x + 15。'],
+  [words(['x + 2(½x + 15) = 180'],['2x + 30 = 180'],['x = 75',C1]),'x = 75，∠AON = <b>75°</b>。以后解到“180 = 180”“0 = 0”，别猜答案，回去找哪个条件没用。']]},
+ {tab:'1 卷 8',q:'方程 {x−1/3} = k 的解比方程 5y + k = 2 的解大 2，求 k。',was:'正式作答：<b>8</b>。正确：{7/16}。',steps:[
+  [words(['第一个方程：x = 3k + 1',C1],['第二个方程：y = (2 − k) ÷ 5',C2]),'两个方程里都有 k。先把 k 当成一个普通的数，<b>各自解出 x 和 y</b>。'],
+  [words(['“x 比 y 大 2”'],['x = y + 2　或　x − 2 = y',RED]),'翻译“大 2”：大的那个减 2，才和小的相等。加在哪边最容易反，可以用 5 比 3 大 2 来试：5 − 2 = 3。'],
+  [words(['3k + 1 − 2 = (2 − k) ÷ 5'],['15k − 5 = 2 − k'],['16k = 7，k = 7/16',C1]),'代进去就是只含 k 的方程，k = <b>{7/16}</b>。']]},
+ {tab:'4 卷 12',q:'两块三角尺的直角顶点重合于 O，∠AOB 是 ∠COD 的 4 倍，求 ∠1（∠AOC）。',was:'正式作答：<b>45</b>（看着像就填了）。正确：54。',steps:[
+  [rayFig({rs:[['A',180],['C',126,C2],['D',90,C1],['B',36]],as:[[126,180,45,'∠1',C2],[36,90,45,'∠2',C1]]}),'∠AOD = ∠BOC = 90°，中间重叠的是 ∠COD。设 ∠1 = x。'],
+  [rayFig({rs:[['A',180],['C',126,C2],['D',90,C1],['B',36]],as:[[126,180,45,'x',C2],[90,126,65,'90−x',RED],[36,90,45,'x',C1]]}),'∠COD = 90 − x，∠2 = 90 − (90 − x) = x。所以 ∠AOB = x + (90 − x) + x = 90 + x。'],
+  [words(['90 + x = 4(90 − x)'],['5x = 270'],['x = 54',C1]),'“是 4 倍”：大的 = 4 × 小的。∠1 = <b>54°</b>。图只能帮忙看位置，不能用眼睛估度数。']]},
+ {tab:'2 卷 24(3)',q:'两站相距 168 千米。客车（48 千米/时）先开 1 小时，货车（36 千米/时）再开，同向而行，客车在后，客车开出几小时追上货车？',was:'正式作答只写了“设”。正确：11 小时。',steps:[
+  [road(0,0,'客车在后面 168 千米'),'追及题先画线段图：起点、方向、谁在前面。'],
+  [road(48,0,'客车先开 1 小时，走了 48 千米，货车还没动'),'“先开 1 小时”只影响客车。设客车一共开了 x 小时，货车就开了 <b>(x − 1)</b> 小时。'],
+  [road(528,360,'追上时：客车走的路 = 168 + 货车走的路'),'追上 = 在同一个地方：<b>48x = 168 + 36(x − 1)</b>。'],
+  [words(['48x = 168 + 36x − 36'],['12x = 132'],['x = 11',C1]),'客车开出 <b>11 小时</b>。检验：48×11 = 528，168 + 36×10 = 528。']]},
+ {tab:'4 卷 24',q:'每 3 人共乘一车，剩余 2 辆空车；每 2 人共乘一车，剩余 9 人无车可乘。问多少人、多少车？',was:'正式作答：<b>3x = 2x + 9</b>，27 人 9 车。正确：39 人，15 辆车。',steps:[
+  [words(['设有 x 辆车'],['用总人数来列方程',C1]),'人数不变，用两种方法表示人数，中间写等号。'],
+  [words(['每 3 人一车，空了 2 辆'],['坐了人的车：x − 2 辆',C2],['人数：3(x − 2)',C2]),'错在这里：写成 3x 等于把空车也坐满了。<b>空 2 辆，就只有 (x − 2) 辆坐人</b>。'],
+  [words(['每 2 人一车，还多 9 人'],['人数：2x + 9',C1]),'车全用上了，坐了 2x 人，再加上没车坐的 9 人。'],
+  [words(['3(x − 2) = 2x + 9'],['x = 15'],['人数：2×15 + 9 = 39',C1]),'检验：39 人每车 3 人，用 13 辆，15 − 13 = 2 辆空车，对。当时的答案 27 人 9 车，每车 3 人正好坐满，没有空车，代回题目就能发现。']]}
+]);
+
+/* ---------- 整体代入、规律 ---------- */
+const tri=(x,n)=>{const A=[x,20],B=[x-65,135],C=[x+65,135];let c='',t=[A,B,C];const m=(p,q)=>[(p[0]+q[0])/2,(p[1]+q[1])/2];
+  for(let i=0;i<n;i++){c+=`<path d="M${t[0]}L${t[1]}L${t[2]}Z" style="stroke:${[ 'var(--ink)',RED,C1][i]}"/>`;t=[m(t[1],t[2]),m(t[0],t[2]),m(t[0],t[1])];}return c;};
+stepper('m-whole',[
+ {tab:'1 卷 9',q:'新运算 x＊y = {a/x} + {b/y}。若 1＊(−1) = 2，求 (−2)＊2。',was:'正式作答：<b>4</b>。正确：−1。',steps:[
+  [words(['1＊(−1) = a − b'],['所以 a − b = 2',C1]),'照定义代入。只有一个等式，<b>求不出 a 和 b 各是多少</b>，也不需要求。'],
+  [words(['(−2)＊2 = −½a + ½b'],['提出 −½：= −½(a − b)',C2]),'把要求的式子也写出来，想办法凑出已知的 <b>a − b</b>。'],
+  [words(['−½ × (a − b)'],['= −½ × 2 = −1',C1]),'把 a − b 整个换成 2，得 <b>−1</b>。可以随便取 a = 3、b = 1 验算：−1.5 + 0.5 = −1。']]},
+ {tab:'2 卷 18',q:'连接三角形三边中点得到图 (2)，再连接中间小三角形三边中点得到图 (3)……第 n 个图形中有几个三角形？',was:'正式作答空着。正确：4n − 3。',steps:[
+  [svg(600,170,tri(110,1)+T(110,160,'1 个')),'第 1 个图：1 个三角形。'],
+  [svg(600,170,tri(110,1)+tri(300,2)+T(110,160,'1 个')+T(300,160,'5 个')),'第 2 个图：里面多了 4 个小三角形，大的还在，1 + 4 = 5 个。'],
+  [svg(600,170,tri(110,1)+tri(300,2)+tri(490,3)+T(110,160,'1 个')+T(300,160,'5 个')+T(490,160,'9 个')),'第 3 个图：中间那个又多出 4 个，5 + 4 = 9 个。每次都 <b>+4</b>。'],
+  [words(['第 n 个图，加了 (n − 1) 次 4',C1],['1 + 4(n − 1) = 4n − 3',C1]),'第 2 个图只加了 1 次，第 3 个图加了 2 次，所以是 (n − 1) 次。写完代 n = 1 检验：4 − 3 = <b>1</b>，对。']]}
+]);
+
+/* ---------- 中点模型 ---------- */
+{const r=document.getElementById('m-mid'),INIT={c:2,n:4};let S;const inp=$$(r,'input');
+ const draw=()=>{const max=12-S.n;S.c=Math.min(S.c,max);inp[0].max=max;inp[0].value=S.c;inp[1].value=S.n;const C=S.c,D=S.c+S.n,E=C/2,F=(D+12)/2;
+  $(r,'.stage').innerHTML=lineFig({a:0,b:12,pts:[['A',0],['B',12],['C',C,C1],['D',D,C1],['E',E,RED],['F',F,RED]],segs:[[C,D,'CD = '+S.n,C1,1],[E,F,'EF = '+(F-E),RED,0]]});
+  $(r,'.read').innerHTML=`<span>AB = 12</span><span>AC = ${C}</span><span>CD = ${S.n}</span><span>BD = ${12-D}</span><b style="color:var(--accent)">EF = ${C/2} + ${S.n} + ${(12-D)/2} = ${F-E}</b>`;};
+ inp.forEach(x=>x.oninput=()=>{S[x.dataset.k]=+x.value;draw();});
+ const reset=()=>{S={...INIT};draw();};$(r,'[data-act="reset"]').onclick=reset;resets.push(reset);reset();}
+
+/* ---------- 带时间轴的压轴模块：slider + 播放 + 跳到下一个时刻 ---------- */
+function timeline(r,max,hits,draw,speed){ // hits() 返回时刻数组
+  let t=0,raf=0,last=0;const inp=$(r,'input[type=range]'),pb=$(r,'[data-act="play"]');
+  const show=()=>{inp.value=t;const h=hits().find(x=>Math.abs(x-t)<max/130);draw(h===undefined?t:h,h);};
+  const stop=()=>{cancelAnimationFrame(raf);raf=0;pb.textContent='▶ 播放';};
+  const set=v=>{stop();t=v;show();};
+  inp.oninput=()=>set(+inp.value);
+  pb.onclick=()=>{if(raf){stop();return;}if(t>=max)t=0;pb.textContent='⏸ 暂停';last=performance.now();
+    const f=n=>{t=Math.min(max,t+(n-last)/1000*speed);last=n;show();if(t<max)raf=requestAnimationFrame(f);else stop();};raf=requestAnimationFrame(f);};
+  $(r,'[data-act="next"]').onclick=()=>{const h=hits();set(h.find(x=>x>t+max/130)??h[0]);};
+  return {set};
+}
+/* 奇妙线 */
+{const r=document.getElementById('m-lucky');let mode=1;
+ const H=()=>mode===1?[9,12,18]:[2.5,30/7,20/3], NAME={9:'9',12:'12',18:'18',2.5:'{5/2}',[30/7]:'{30/7}',[20/3]:'{20/3}'};
+ const f1=x=>(Math.round(x*10)/10)+'°';
+ const draw=(t,h)=>{const q=10*t,m=mode===1?60:60+6*t;$$(r,'[data-mode]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mode===mode));
+  const big=mode===1?q:m,small=mode===1?m:q,inside=small<big-1e-9&&small>0;
+  $(r,'.stage').innerHTML=rayFig({O:'P',base:false,rs:[['N',0],['M',m,C1],['Q',q,C2]],as:inside?[[0,small,45,'',h!==undefined?'var(--ok)':C1],[small,big,70,'',h!==undefined?'var(--ok)':C2]]:[],o:[300,180],h:215});
+  $(r,'.read').innerHTML=fx(`<span>t = ${h!==undefined?NAME[h]:t.toFixed(1)}</span><span style="color:var(--c2)">∠QPN = 10t = ${f1(q)}</span><span style="color:var(--c1)">∠MPN = ${mode===1?'':'60 + 6t = '}${f1(m)}</span>${inside?`<span>小角 ÷ 整个角 = ${(small/big).toFixed(2)}</span>`:`<span>${mode===1?'PM 还不在 ∠QPN 内部':'PQ 不在 ∠MPN 内部'}</span>`}`);
+  const R=h===undefined?'':small/big>.6?'{2/3}':small/big>.4?'{1/2}':'{1/3}';
+  $(r,'.hit').innerHTML=h===undefined?'':fx(`奇妙时刻：占了 ${R}，t = ${NAME[h]}`);
+  $(r,'.caption').innerHTML=fx(mode===1?'<b>①</b> 整个角是 ∠QPN = 10t，中间的是 PM，60° 占它的 {2/3}、{1/2}、{1/3}，所以 10t = 90、120、180，<b>t = 9、12 或 18</b>。18 秒正好是停止的时刻，也算。':'<b>②</b> 角色换了：整个角是 ∠MPN = 60 + 6t，中间的是 PQ。10t = {1/3}(60+6t)，{1/2}(60+6t)，{2/3}(60+6t)，<b>t = {5/2}、{30/7} 或 {20/3}</b>，都没超过 18 秒。');};
+ const tl=timeline(r,18,H,draw,calm?1:2);
+ $$(r,'[data-mode]').forEach(b=>b.onclick=()=>{mode=+b.dataset.mode;tl.set(0);});
+ const reset=()=>{mode=1;tl.set(0);};$(r,'[data-act="reset"]').onclick=reset;resets.push(reset);reset();}
+/* 分位线 */
+{const r=document.getElementById('m-div'),INIT={n:3,L:1,R:1,a:120};let S;const inp=$(r,'input');
+ const draw=()=>{const k=S.n+1,b=180-S.a,cl=(S.L?S.n:1)*S.a/k,cr=(S.R?S.n:1)*b/k,C=180-S.a,sum=cl+cr,[u,v]=S.n===3?['P','Q']:['M','N'];inp.value=S.a;
+  $$(r,'[data-n]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.n===S.n));
+  const lb=(s,nm)=>`${nm}：${s?'大份':'小份'}靠 OC`;$(r,'[data-s="L"]').textContent='O'+lb(S.L,u);$(r,'[data-s="R"]').textContent='O'+lb(S.R,v);
+  $$(r,'[data-s]').forEach(x=>x.disabled=S.n===3);
+  $(r,'.stage').innerHTML=rayFig({base:true,rs:[['A',180],['B',0],['C',C],[u,C+cl,C1],[v,C-cr,C2]],as:[[C,C+cl,50,Math.round(cl*100)/100+'°',C1],[C-cr,C,50,Math.round(cr*100)/100+'°',C2]],o:[300,180]});
+  $(r,'.read').innerHTML=`<span>∠AOC = ${S.a}°</span><span>∠BOC = ${b}°</span><b style="color:var(--accent)">∠${u}O${v} = ${Math.round(sum*100)/100}°</b>`;
+  const ok=S.n===4&&Math.abs(sum-87)<.01;
+  $(r,'.hit').textContent=S.n===3?'拖动 ∠AOC：∠POQ 一直是 135°':ok?`找到了：∠AOC = ${S.a}° 时，∠MON = 87°`:'';
+  $(r,'.caption').innerHTML=fx(S.n===3?'第 (2) 问规定了大份都靠 OC：∠POQ = {3/4}∠AOC + {3/4}∠BOC = {3/4} × 180° = <b>135°</b>，和 ∠AOC 无关，所以不变。过程就写这一行。':
+   S.L===S.R?`两边${S.L?'都是大份':'都是小份'}靠 OC：∠MON = ${S.L?'{4/5}':'{1/5}'} × 180° = <b>${S.L?144:36}°</b>，固定不变，不可能是 87°，舍去。点上面的按钮换一种。`:
+   `一大一小。设 ∠AOC = 5x，∠BOC = 5y，x + y = 36，${S.L?'4x + y':'x + 4y'} = 87，相减得 ${S.L?'3x = 51，x = 17，∠AOC = <b>85°</b>':'3y = 51，y = 17，∠BOC = 85°，∠AOC = <b>95°</b>'}。拖动滑块验证一下。`);};
+ inp.oninput=()=>{S.a=+inp.value;draw();};
+ $$(r,'[data-n]').forEach(x=>x.onclick=()=>{S.n=+x.dataset.n;S.L=S.R=1;draw();});
+ $$(r,'[data-s]').forEach(x=>x.onclick=()=>{S[x.dataset.s]^=1;draw();});
+ const reset=()=>{S={...INIT};draw();};$(r,'[data-act="reset"]').onclick=reset;resets.push(reset);reset();}
+/* 钟面 */
+{const r=document.getElementById('m-clock'),H=()=>[108/5.9,252/5.9];
+ const draw=(t,h)=>{const o=[300,125],p=90-6*t,q=90-.1*t,g=5.9*t,ang=g<=180?g:360-g;let c=`<circle cx="300" cy="125" r="100" style="fill:none;stroke:var(--line);stroke-width:3"/>`;
+  for(let i=0;i<12;i++){const a=P(o,100,i*30),b=P(o,i%3?94:88,i*30);c+=`<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;}
+  const col=h!==undefined?'var(--ok)':'var(--muted)';if(ang>1)c+=`<path d="${g<=180?arcP(o,38,p,q):arcP(o,38,q,p+360)}" style="stroke:${col};stroke-width:4"/>`;
+  [[q,C1,'Q'],[p,C2,'P']].forEach(([d,k,n])=>{const a=P(o,82,d),b=P(o,116,d);c+=`<line x1="300" y1="125" x2="${a[0]}" y2="${a[1]}" style="stroke:${k};stroke-width:3"/>`+T(b[0]+(n==='Q'?10:0),b[1]+5,n,{pt:1,c:k});});
+  $(r,'.stage').innerHTML=svg(600,250,c,'钟面');
+  $(r,'.read').innerHTML=`<span>t = ${t.toFixed(1)} 秒</span><span>拉开了 5.9t = ${g.toFixed(0)}°</span><b style="color:var(--accent)">∠POQ = ${ang.toFixed(0)}°</b>`;
+  $(r,'.hit').textContent=h===undefined?'':`∠POQ = 108°，t ≈ ${Math.round(h)} 秒`;};
+ const tl=timeline(r,60,H,draw,calm?4:7);const reset=()=>tl.set(0);$(r,'[data-act="reset"]').onclick=reset;resets.push(reset);reset();}
+
+/* ---------- 出题规律表 ---------- */
+document.getElementById('topics').innerHTML='<tr><th>必考点</th><th>复习 1</th><th>复习 2</th><th>复习 3</th><th>复习 4</th><th>新卷里的位置</th></tr>'+[
+ ['线段、射线、中点的说法判断','5','5','4、14','','5 卷 4；6 卷 5'],
+ ['含参数的一次方程','7','9','9','','5 卷 9；6 卷 7'],
+ ['整体代入','9','13','2','8','5 卷 2、11；6 卷 9；7 卷 8'],
+ ['度分秒','12','','13','9','5 卷 10；6 卷 12；7 卷 9'],
+ ['余角、补角','11','16','','13、18','5 卷 13；6 卷 11；7 卷 13、18'],
+ ['数轴、线段分类讨论','10、17','','16','11','5 卷 15、22；6 卷 10、17；7 卷 11'],
+ ['角分类讨论','19','19','18','27(2)','5 卷 18；6 卷 19；7 卷 12'],
+ ['钟面角','16','','15','27','5 卷 14；6 卷 16；7 卷 27'],
+ ['三角尺','','11','6、18','12','5 卷 16；7 卷 12'],
+ ['工程问题列方程','','','5、25','20','5 卷 5；7 卷 20'],
+ ['有理数混合运算','20、21','20','19','21','5 卷 19；6 卷 20、21；7 卷 21'],
+ ['解方程','22、23','20','20、23','22','5 卷 20；6 卷 22、23；7 卷 22'],
+ ['作图','24','21','21','','5 卷 22；6 卷 24'],
+ ['应用题两道左右','25、26','24','24、25','24、25','5 卷 24、25；6 卷 25、26；7 卷 24、25'],
+ ['角的综合或压轴','27','25','26','26、27','5 卷 26；6 卷 27；7 卷 26、27']
+].map(r=>'<tr>'+r.map((c,i)=>`<td${i&&i<5?' class="n"':''}>${c||'—'}</td>`).join('')+'</tr>').join('');
+
+/* ---------- 练习 ---------- */
+window.LQ_ITEMS=[
+ {type:'计算',q:'−4² × (−1)³ = ？',ans:['16','+16'],why:'−4² = −16，(−1)³ = −1，(−16)×(−1) = 16。先写中间两个数，再乘。'},
+ {type:'判断 · 常见误区',q:'如果 MA = MB，那么点 M 一定是线段 AB 的中点。',opts:['对','错'],ans:1,why:'M 可能不在线段 AB 上，例如等腰三角形的顶点。缺了“在线段上”这个条件。'},
+ {type:'选择',q:'点 C 在直线 AB 上，AB = 6，BC = 2，则 AC = ？',opts:['4','8','4 或 8','3'],ans:2,why:'从 B 往左量 2，AC = 4；往右量 2，AC = 8。同侧相减，异侧相加。'},
+ {type:'选择',q:'∠AOB = 90°，∠BOC = 40°，OM、ON 分别平分 ∠AOB、∠BOC，则 ∠MON = ？',opts:['65°','25°','65° 或 25°','45°'],ans:2,why:'两个一半是 45° 和 20°。异侧 45 + 20 = 65，同侧 45 − 20 = 25。'},
+ {type:'填空',q:'已知 2a − 3b = 5，则 1 − 4a + 6b 的值是？',ans:['-9'],why:'1 − 2(2a − 3b) = 1 − 10 = −9。把 2a − 3b 整个换成 5。'},
+ {type:'选择',q:'若干人乘车，每 3 人一车，空出 3 辆；每 2 人一车，4 人没车坐。设有 x 辆车，方程是？',opts:['3x − 3 = 2x + 4','3(x − 3) = 2x + 4','3(x + 3) = 2x − 4','3x = 2x + 4'],ans:1,why:'空 3 辆，坐人的只有 (x − 3) 辆，人数是 3(x − 3)。A 是“少了 3 个人”，不是空了 3 辆车。'},
+ {type:'填空',q:'O 在直线 AB 上，OC 平分 ∠BON，∠BOC 比 ∠AON 小 15°。∠AON 是多少度？',ans:['70','70°','70度'],placeholder:'只写数字',why:'设 ∠AON = x，∠BOC = ∠CON = x − 15，x + 2(x − 15) = 180，x = 70。“平分”这个条件一定要用上。'},
+ {type:'选择',q:'一列图形里三角形的个数依次是 1，4，7，10……第 n 个图形有几个？',opts:['3n','3n + 1','3n − 2','n + 3'],ans:2,why:'1 + 3(n − 1) = 3n − 2。代 n = 1 得 1，代 n = 2 得 4，都对。'},
+ {type:'填空 · 迁移',q:'线段 AB = 10，CD = 2 在 AB 上滑动，E、F 是 AC、BD 的中点，EF = ？',ans:['6','6cm'],why:'EF = {1/2}(AB + CD) = {1/2} × 12 = 6，与 CD 的位置无关。'},
+ {type:'选择 · 压轴',q:'∠MPN = 40°，PQ 从 PN 出发每秒逆时针转 10°，转到 180° 停。PM 是 ∠QPN 的奇妙线时，t = ？',opts:['8','6 或 12','6、8 或 12','4、8 或 12'],ans:2,why:'40° 占 10t 的 {2/3}、{1/2}、{1/3}，10t = 60、80、120，t = 6、8、12，都没超过 18。t = 4 时 PQ 与 PM 重合，不在内部。'},
+ {type:'选择 · 压轴',q:'秒针和分针同时从 12 出发，秒针转一圈之内，第二次夹角为 60° 时，应列哪个方程？',opts:['5.9t = 60','5.9t = 120','5.9t = 300','6t = 300'],ans:2,why:'第二次是拉开 360 − 60 = 300° 的时候。D 忘了分针也在动。'}
+].map(x=>({...x,q:fx(x.q),why:fx(x.why),opts:x.opts&&x.opts.map(fx)}));
+</script>
+<script>
+/* ---------- 练习题（learn 通用组件） ----------
+   题目来自 window.LQ_ITEMS：{type, q, opts, ans: 选项下标, why} 或填空题 {type, q, ans: [可接受答案…], why}
+   定义 window.resetPage()（导航条「重置」按钮调用）：先调用页面自己的 window.pageReset()，再清空练习 */
+(() => {
+  const box = document.getElementById('lq');
+  const items = window.LQ_ITEMS || [];
+  const list = box.querySelector('.lq-list'), score = box.querySelector('.lq-score');
+  const norm = s => String(s).trim().toLowerCase().replace(/[−–—]/g, '-').replace(/\s+/g, '');
+  let answered = 0, right = 0;
+
+  function update() {
+    const all = answered === items.length;
+    score.textContent = `已答 ${answered} / ${items.length} · 答对 ${right}` +
+      (all ? (right === items.length ? ' · 全对！' : ' · 看看解析，再重做一次') : '');
+  }
+
+  function render() {
+    answered = 0; right = 0; list.innerHTML = '';
+    items.forEach((it, i) => {
+      const el = document.createElement('div');
+      el.className = 'lq-item';
+      el.innerHTML = `<div class="lq-q"><span class="lq-tag">${it.type}</span>${i + 1}. ${it.q}</div><div class="lq-a"></div><div class="lq-why"></div>`;
+      const a = el.querySelector('.lq-a'), why = el.querySelector('.lq-why');
+      const judge = (ok, answer) => {
+        answered++; if (ok) right++;
+        el.classList.add(ok ? 'lq-is-ok' : 'lq-is-bad');
+        why.innerHTML = (ok ? '<b class="lq-ok">✓ 正确。</b>' : `<b class="lq-bad">✗ 不对，正确答案：${answer}。</b>`) + it.why;
+        update();
+      };
+      if (it.opts) {
+        a.classList.add('lq-opts');
+        it.opts.forEach((o, j) => {
+          const b = document.createElement('button');
+          b.type = 'button'; b.className = 'lq-opt'; b.innerHTML = o;
+          b.onclick = () => {
+            a.querySelectorAll('button').forEach(x => x.disabled = true);
+            a.children[it.ans].classList.add('lq-right');
+            if (j !== it.ans) b.classList.add('lq-wrong');
+            judge(j === it.ans, it.opts[it.ans]);
+          };
+          a.append(b);
+        });
+      } else {
+        a.classList.add('lq-fill');
+        a.innerHTML = `<input type="text" autocomplete="off" spellcheck="false" placeholder="${it.placeholder || '输入答案'}" aria-label="第 ${i + 1} 题答案"><button type="button" class="lq-opt">确定</button>`;
+        const inp = a.querySelector('input'), go = a.querySelector('button');
+        const submit = () => {
+          if (!inp.value.trim()) { inp.focus(); return; }
+          inp.disabled = go.disabled = true;
+          const ok = it.ans.some(x => norm(x) === norm(inp.value));
+          inp.classList.add(ok ? 'lq-right' : 'lq-wrong');
+          judge(ok, it.ans[0]);
+        };
+        go.onclick = submit;
+        inp.addEventListener('keydown', e => { if (e.key === 'Enter') submit(); });
+      }
+      list.append(el);
+    });
+    update();
+  }
+
+  box.querySelector('.lq-redo').addEventListener('click', render);
+  // 导航条的「重置」按钮调用它：页面各模块 + 练习题一起恢复初始状态
+  window.resetPage = () => {
+    if (typeof window.pageReset === 'function') window.pageReset();
+    render();
+  };
+  render();
+})();
+</script>
+</body>
+</html>
